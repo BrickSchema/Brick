@@ -1,0 +1,56 @@
+@prefix : <http://example.com/domestic-hot-water#> .
+@prefix rec: <https://w3id.org/rec#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<http://example.com/domestic-hot-water> a owl:Ontology ;
+    owl:imports <https://brickschema.org/schema/1.5/Brick> .
+
+# Domestic water heaters are classified by storage configuration (storage,
+# tankless, indirect) and heat source. Where a heater gets its heat from, solar
+# preheat, and split heat pumps are expressed with brick:feeds rather than with
+# additional classes.
+
+:mech-room a rec:Room .
+
+:dhw-system a brick:Domestic_Hot_Water_System ;
+    rec:includes :dhw-plant, :hpwh-1, :hpwh-1-tank, :solar-collector-1 .
+
+# The central DHW plant: two staged gas heaters and a boiler-fed indirect heater
+:dhw-plant a brick:Domestic_Hot_Water_Plant ;
+    rec:locatedIn :mech-room ;
+    rec:includes :wh-1, :wh-2, :iwh-1 ;
+    brick:hasPoint :dhw-plant-supply-temp .
+
+:dhw-plant-supply-temp a brick:Leaving_Domestic_Hot_Water_Temperature_Sensor ;
+    brick:hasUnit unit:DEG_F .
+
+:wh-1 a brick:Condensing_Gas_Tankless_Water_Heater .
+
+:wh-2 a brick:Gas_Storage_Water_Heater .
+
+# A semi-instantaneous heater supplied with heating hot water by the boiler
+# plant. A steam-fed heater would instead be fed by the steam source.
+:boiler-plant a brick:Boiler_Plant ;
+    brick:feeds :iwh-1 .
+
+:iwh-1 a brick:Semi-Instantaneous_Water_Heater ;
+    brick:hasPoint :iwh-1-leaving-temp, :iwh-1-setpoint .
+
+:iwh-1-leaving-temp a brick:Leaving_Domestic_Hot_Water_Temperature_Sensor ;
+    brick:hasUnit unit:DEG_F .
+
+:iwh-1-setpoint a brick:Domestic_Hot_Water_Temperature_Setpoint ;
+    brick:hasUnit unit:DEG_F .
+
+# A split heat pump water heater: the heat pump and its storage tank are
+# separate pieces of equipment connected by feeds. A solar thermal collector
+# preheats the same tank.
+:hpwh-1 a brick:Heat_Pump_Water_Heater ;
+    brick:feeds :hpwh-1-tank .
+
+:solar-collector-1 a brick:Solar_Thermal_Collector ;
+    brick:feeds :hpwh-1-tank .
+
+:hpwh-1-tank a brick:Water_Storage_Tank .

@@ -468,11 +468,17 @@ equipment_subclasses = {
                     TAG.Equipment,
                 ],
             },
+            # Domestic (potable) water heaters are classified by storage
+            # configuration and heat source. Hybrid indirect heaters take a second
+            # parent instead of duplicating branches. Fuel source for indirect
+            # heaters, solar preheat and split heat pumps are modeled with feeds
+            # rather than classes (see #604, #777).
             "Domestic_Water_Heater": {
                 "tags": [TAG.Domestic, TAG.Water, TAG.Heater, TAG.Equipment],
                 "subclasses": {
                     "Storage_Water_Heater": {
                         "tags": [
+                            TAG.Domestic,
                             TAG.Storage,
                             TAG.Water,
                             TAG.Heater,
@@ -481,6 +487,7 @@ equipment_subclasses = {
                         "subclasses": {
                             "Gas_Storage_Water_Heater": {
                                 "tags": [
+                                    TAG.Domestic,
                                     TAG.Gas,
                                     TAG.Storage,
                                     TAG.Water,
@@ -488,20 +495,12 @@ equipment_subclasses = {
                                     TAG.Equipment,
                                 ],
                                 "subclasses": {
-                                    "Atmospheric_Gas_Water_Heater": {
+                                    "Condensing_Gas_Storage_Water_Heater": {
                                         "tags": [
-                                            TAG.Atmospheric,
+                                            TAG.Domestic,
+                                            TAG.Condensing,
                                             TAG.Gas,
-                                            TAG.Water,
-                                            TAG.Heater,
-                                            TAG.Equipment,
-                                        ],
-                                    },
-                                    "Power_Vent_Gas_Water_Heater": {
-                                        "tags": [
-                                            TAG.Power,
-                                            TAG.Vent,
-                                            TAG.Gas,
+                                            TAG.Storage,
                                             TAG.Water,
                                             TAG.Heater,
                                             TAG.Equipment,
@@ -511,6 +510,7 @@ equipment_subclasses = {
                             },
                             "Electric_Storage_Water_Heater": {
                                 "tags": [
+                                    TAG.Domestic,
                                     TAG.Electric,
                                     TAG.Storage,
                                     TAG.Water,
@@ -520,16 +520,10 @@ equipment_subclasses = {
                             },
                             "Heat_Pump_Water_Heater": {
                                 "tags": [
+                                    TAG.Domestic,
                                     TAG.Heat,
                                     TAG.Pump,
-                                    TAG.Water,
-                                    TAG.Heater,
-                                    TAG.Equipment,
-                                ],
-                            },
-                            "Solar_Water_Heater": {
-                                "tags": [
-                                    TAG.Solar,
+                                    TAG.Storage,
                                     TAG.Water,
                                     TAG.Heater,
                                     TAG.Equipment,
@@ -539,6 +533,7 @@ equipment_subclasses = {
                     },
                     "Tankless_Water_Heater": {
                         "tags": [
+                            TAG.Domestic,
                             TAG.Tankless,
                             TAG.Water,
                             TAG.Heater,
@@ -547,15 +542,30 @@ equipment_subclasses = {
                         "subclasses": {
                             "Gas_Tankless_Water_Heater": {
                                 "tags": [
+                                    TAG.Domestic,
                                     TAG.Gas,
                                     TAG.Tankless,
                                     TAG.Water,
                                     TAG.Heater,
                                     TAG.Equipment,
                                 ],
+                                "subclasses": {
+                                    "Condensing_Gas_Tankless_Water_Heater": {
+                                        "tags": [
+                                            TAG.Domestic,
+                                            TAG.Condensing,
+                                            TAG.Gas,
+                                            TAG.Tankless,
+                                            TAG.Water,
+                                            TAG.Heater,
+                                            TAG.Equipment,
+                                        ],
+                                    },
+                                },
                             },
                             "Electric_Tankless_Water_Heater": {
                                 "tags": [
+                                    TAG.Domestic,
                                     TAG.Electric,
                                     TAG.Tankless,
                                     TAG.Water,
@@ -567,20 +577,47 @@ equipment_subclasses = {
                     },
                     "Indirect_Water_Heater": {
                         "tags": [
+                            TAG.Domestic,
                             TAG.Indirect,
                             TAG.Water,
                             TAG.Heater,
                             TAG.Equipment,
                         ],
-                    },
-                    "Semi_Instantaneous_Water_Heater": {
-                        "tags": [
-                            TAG.Semi,
-                            TAG.Instantaneous,
-                            TAG.Water,
-                            TAG.Heater,
-                            TAG.Equipment,
-                        ],
+                        "subclasses": {
+                            "Storage_Indirect_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Storage,
+                                    TAG.Indirect,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                                "parents": [BRICK.Storage_Water_Heater],
+                            },
+                            "Instantaneous_Indirect_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Instantaneous,
+                                    TAG.Tankless,
+                                    TAG.Indirect,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                                "parents": [BRICK.Tankless_Water_Heater],
+                            },
+                            "Semi-Instantaneous_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG["Semi-Instantaneous"],
+                                    TAG.Indirect,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                            },
+                        },
                     },
                 },
             },
