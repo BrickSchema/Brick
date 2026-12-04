@@ -636,7 +636,7 @@ bsh:AddDefaultEVSEChargerDirection a sh:NodeShape ;
             }
             # ...and none of its ports has one either
             FILTER NOT EXISTS {
-                $this brick:hasPart ?port .
+                $this (brick:hasPart|rec:includes) ?port .
                 ?port a brick:Electric_Vehicle_Charging_Port .
                 ?port brick:electricVehicleChargerDirectionality ?other_direction .
             }
@@ -645,7 +645,8 @@ bsh:AddDefaultEVSEChargerDirection a sh:NodeShape ;
     ] ;
 .
 
-# inherit the directionality of the EVSE charger to the ports
+# inherit the directionality of the EVSE charger to the ports, whether the ports
+# are attached with brick:hasPart or rec:includes
 bsh:InheritEVSEChargerDirection a sh:NodeShape ;
     sh:targetClass brick:Electric_Vehicle_Charging_Port ;
     sh:rule [
@@ -657,7 +658,7 @@ bsh:InheritEVSEChargerDirection a sh:NodeShape ;
         } WHERE {
             # the station this port is part of, and its directionality...
             $this rdf:type brick:Electric_Vehicle_Charging_Port .
-            $this brick:isPartOf ?charger .
+            $this (brick:isPartOf|^rec:includes) ?charger .
             ?charger a brick:Electric_Vehicle_Charging_Station .
             ?charger brick:electricVehicleChargerDirectionality ?direction .
             # ...unless the port declares its own
