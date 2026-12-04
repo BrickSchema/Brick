@@ -1,4 +1,5 @@
 .PHONY: format
+.DEFAULT_GOAL := Brick.ttl
 
 # TEMPORARY: REC's checked-in SHACL Turtle (rec/Source/SHACL/RealEstateCore/rec.ttl) lags
 # its DTDL source. Until REC regenerates that Turtle, we run a Python port of
