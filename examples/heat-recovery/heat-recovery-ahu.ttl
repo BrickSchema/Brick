@@ -1,0 +1,58 @@
+# AHU with a heat recovery system (HRS). See issue #827.
+#
+#            Exhaust_Air_Humidity_Sensor (AHU)
+#            Leaving_Exhaust_Air_Temperature_Sensor
+#              |      |                          Entering_Exhaust_Air_Temperature_Sensor
+#              H      T                                      T
+#              |      |      +---------------+               |
+#   exhaust <==+======+======|  exhaust coil |===============+====== from building
+#                            +---------------+
+#                              |  P  Exhaust_Air_Differential_Pressure_Sensor
+#                              |
+#                    [ HRS (brick:Heat_Exchanger) ]
+#                              |
+#                            +---------------+
+#   outside ======+==========|  supply coil  |========+=============> to building
+#   + bypass      |          +---------------+        |
+#                 T                                   T
+#   Entering_Supply_Air_Temperature_Sensor   Leaving_Supply_Air_Temperature_Sensor
+#
+@prefix : <http://example.com/heat-recovery-ahu#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+<http://example.com/heat-recovery-ahu> a owl:Ontology ;
+    owl:imports <https://brickschema.org/schema/1.5/Brick> .
+
+:ahu a brick:Air_Handling_Unit ;
+    brick:hasPart :hrs ;
+    brick:hasPoint :exhaust-air-humidity .
+
+:hrs a brick:Heat_Exchanger ;
+    rdfs:label "Heat recovery system (run-around coil)" ;
+    brick:hasPoint
+        :hrs-entering-exhaust-air-temp,
+        :hrs-leaving-exhaust-air-temp,
+        :hrs-entering-supply-air-temp,
+        :hrs-leaving-supply-air-temp,
+        :hrs-exhaust-air-dp .
+
+:hrs-entering-exhaust-air-temp a brick:Entering_Exhaust_Air_Temperature_Sensor ;
+    brick:hasUnit unit:DEG_C .
+
+:hrs-leaving-exhaust-air-temp a brick:Leaving_Exhaust_Air_Temperature_Sensor ;
+    brick:hasUnit unit:DEG_C .
+
+:hrs-entering-supply-air-temp a brick:Entering_Supply_Air_Temperature_Sensor ;
+    brick:hasUnit unit:DEG_C .
+
+:hrs-leaving-supply-air-temp a brick:Leaving_Supply_Air_Temperature_Sensor ;
+    brick:hasUnit unit:DEG_C .
+
+:hrs-exhaust-air-dp a brick:Exhaust_Air_Differential_Pressure_Sensor ;
+    brick:hasUnit unit:PA .
+
+:exhaust-air-humidity a brick:Exhaust_Air_Humidity_Sensor ;
+    brick:hasUnit unit:PERCENT_RH .
