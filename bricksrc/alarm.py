@@ -209,9 +209,11 @@ alarm_definitions = {
                 "subclasses": {
                     "High_Pressure_Alarm": {
                         "tags": [TAG.Point, TAG.High, TAG.Pressure, TAG.Alarm],
+                        "parents": [BRICK.High_Alarm],
                     },
                     "Low_Pressure_Alarm": {
                         "tags": [TAG.Point, TAG.Low, TAG.Pressure, TAG.Alarm],
+                        "parents": [BRICK.Low_Alarm],
                     },
                     "High_Head_Pressure_Alarm": {
                         "tags": [

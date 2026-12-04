@@ -1602,7 +1602,7 @@ sensor_definitions = {
                     TAG.Cycle,
                     TAG.Count,
                 ],
-                BRICK.hasQuantity: QUDTQK.Dimensionless,
+                BRICK.hasQuantity: [QUDTQK.Dimensionless, QUDTQK.Count],
                 "subclasses": {
                     "Power_Cycle_Count_Sensor": {
                         BRICK.ofProcess: BRICK.Power_Cycle,
