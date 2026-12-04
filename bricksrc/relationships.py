@@ -72,6 +72,16 @@ relationships = {
         "range": BRICK.Phenomenon,
         "domain": BRICK.Point,
     },
+    "ofConstituent": {
+        A: [OWL.ObjectProperty, OWL.AsymmetricProperty, OWL.IrreflexiveProperty],
+        RDFS.label: Literal("Of Constituent", lang="en"),
+        SKOS.definition: Literal(
+            "Relates a Point to the constituent (e.g. CO2 or particulate matter) of its substance that it measures, commands, or reports.",
+            lang="en",
+        ),
+        "range": BRICK.Substance,
+        "domain": BRICK.Point,
+    },
     "inMode": {
         A: [OWL.ObjectProperty, OWL.AsymmetricProperty, OWL.IrreflexiveProperty],
         RDFS.label: Literal("In Mode", lang="en"),

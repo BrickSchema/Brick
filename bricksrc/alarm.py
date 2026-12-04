@@ -21,8 +21,6 @@ alarm_definitions = {
                 "tags": [TAG.Point, TAG.Loss, TAG.Alarm],
             },
             "Low_Battery_Alarm": {
-                BRICK.ofEquipment: BRICK.Battery,
-                "parents": [BRICK.Low_Alarm],
                 "tags": [TAG.Point, TAG.Alarm, TAG.Low, TAG.Battery],
             },
             "Air_Alarm": {
@@ -30,13 +28,13 @@ alarm_definitions = {
                 "tags": [TAG.Point, TAG.Air, TAG.Alarm],
                 "subclasses": {
                     "Air_Flow_Alarm": {
-                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                         BRICK.hasSubstance: BRICK.Air,
+                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                         "tags": [TAG.Point, TAG.Air, TAG.Alarm, TAG.Flow],
                         "subclasses": {
                             "Air_Flow_Loss_Alarm": {
-                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 BRICK.hasSubstance: BRICK.Air,
+                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 "parents": [BRICK.Loss_Alarm],
                                 "tags": [
                                     TAG.Point,
@@ -47,8 +45,8 @@ alarm_definitions = {
                                 ],
                             },
                             "High_Air_Flow_Alarm": {
-                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 BRICK.hasSubstance: BRICK.Air,
+                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 "parents": [BRICK.High_Alarm],
                                 "tags": [
                                     TAG.Point,
@@ -59,8 +57,8 @@ alarm_definitions = {
                                 ],
                             },
                             "Low_Air_Flow_Alarm": {
-                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 BRICK.hasSubstance: BRICK.Air,
+                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 "parents": [BRICK.Low_Alarm],
                                 "tags": [
                                     TAG.Point,
@@ -71,8 +69,8 @@ alarm_definitions = {
                                 ],
                                 "subclasses": {
                                     "Low_Supply_Air_Flow_Alarm": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "parents": [BRICK.Low_Alarm],
                                         "aliases": [
                                             BRICK["Low_Discharge_Air_Flow_Alarm"]
@@ -94,11 +92,15 @@ alarm_definitions = {
                 },
             },
             "CO2_Alarm": {
-                # TODO(Brick 2.0): BRICK.hasSubstance: BRICK.CO2,  # spreadsheet puts the measured constituent here; 1.x uses hasSubstance for the medium
+                BRICK.hasSubstance: BRICK.Air,
+                BRICK.ofConstituent: BRICK.CO2,
+                BRICK.hasQuantity: QUDTQK.AmountOfSubstanceFraction,
                 "tags": [TAG.Point, TAG.CO2, TAG.Alarm],
                 "subclasses": {
                     "High_CO2_Alarm": {
-                        # TODO(Brick 2.0): BRICK.hasSubstance: BRICK.CO2,  # spreadsheet puts the measured constituent here; 1.x uses hasSubstance for the medium
+                        BRICK.hasSubstance: BRICK.Air,
+                        BRICK.ofConstituent: BRICK.CO2,
+                        BRICK.hasQuantity: QUDTQK.AmountOfSubstanceFraction,
                         "parents": [BRICK.High_Alarm],
                         "tags": [TAG.Point, TAG.High, TAG.CO2, TAG.Alarm],
                     },
@@ -117,14 +119,13 @@ alarm_definitions = {
             },
             "Valve_Position_Alarm": {
                 BRICK.ofEquipment: BRICK.Valve,
+                BRICK.hasQuantity: QUDTQK.OpeningRatio,
                 "tags": [TAG.Point, TAG.Valve, TAG.Position, TAG.Alarm],
             },
             "Change_Filter_Alarm": {
                 "tags": [TAG.Point, TAG.Change, TAG.Filter, TAG.Alarm],
             },
             "Communication_Loss_Alarm": {
-                BRICK.hasEnumeration: BRICK["EnumerationKind-CommunicationState"],
-                "parents": [BRICK.Loss_Alarm],
                 "tags": [TAG.Point, TAG.Communication, TAG.Loss, TAG.Alarm],
             },
             "Cycle_Alarm": {
@@ -155,15 +156,18 @@ alarm_definitions = {
                 },
             },
             "Humidity_Alarm": {
+                BRICK.hasSubstance: BRICK.Air,
                 BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                 "tags": [TAG.Point, TAG.Humidity, TAG.Alarm],
                 "subclasses": {
                     "High_Humidity_Alarm": {
+                        BRICK.hasSubstance: BRICK.Air,
                         BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                         "parents": [BRICK.High_Alarm],
                         "tags": [TAG.Point, TAG.High, TAG.Humidity, TAG.Alarm],
                     },
                     "Low_Humidity_Alarm": {
+                        BRICK.hasSubstance: BRICK.Air,
                         BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                         "parents": [BRICK.Low_Alarm],
                         "tags": [TAG.Point, TAG.Low, TAG.Humidity, TAG.Alarm],
@@ -180,7 +184,6 @@ alarm_definitions = {
                 },
             },
             "Liquid_Detection_Alarm": {
-                BRICK.ofProcess: BRICK.Liquid_Detection,
                 "tags": [TAG.Point, TAG.Liquid, TAG.Detection, TAG.Alarm],
             },
             "Luminance_Alarm": {
@@ -188,7 +191,6 @@ alarm_definitions = {
                 "tags": [TAG.Point, TAG.Luminance, TAG.Alarm],
             },
             "Maintenance_Required_Alarm": {
-                BRICK.hasEnumeration: BRICK["EnumerationKind-Maintenance_Required"],
                 "tags": [TAG.Point, TAG.Maintenance, TAG.Required, TAG.Alarm],
             },
             "Overload_Alarm": {"tags": [TAG.Point, TAG.Overload, TAG.Alarm]},
@@ -197,8 +199,6 @@ alarm_definitions = {
                 "tags": [TAG.Point, TAG.Power, TAG.Alarm],
                 "subclasses": {
                     "Power_Loss_Alarm": {
-                        BRICK.hasQuantity: QUDTQK.Power,
-                        "parents": [BRICK.Loss_Alarm],
                         "tags": [TAG.Point, TAG.Power, TAG.Loss, TAG.Alarm],
                     },
                 },
@@ -248,14 +248,14 @@ alarm_definitions = {
                         "tags": [TAG.Point, TAG.Low, TAG.Temperature, TAG.Alarm],
                     },
                     "Water_Temperature_Alarm": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
                         BRICK.hasSubstance: BRICK.Water,
+                        BRICK.hasQuantity: QUDTQK.Temperature,
                         "tags": [TAG.Point, TAG.Water, TAG.Temperature, TAG.Alarm],
                         "parents": [BRICK.Water_Alarm],
                         "subclasses": {
                             "Entering_Water_Temperature_Alarm": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Entering_Water,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Entering,
@@ -265,8 +265,8 @@ alarm_definitions = {
                                 ],
                             },
                             "Leaving_Water_Temperature_Alarm": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Leaving_Water,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Leaving,
@@ -278,14 +278,14 @@ alarm_definitions = {
                         },
                     },
                     "Air_Temperature_Alarm": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
                         BRICK.hasSubstance: BRICK.Air,
+                        BRICK.hasQuantity: QUDTQK.Temperature,
                         "tags": [TAG.Point, TAG.Air, TAG.Temperature, TAG.Alarm],
                         "parents": [BRICK.Air_Alarm],
                         "subclasses": {
                             "Supply_Air_Temperature_Alarm": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Supply_Air,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "aliases": [BRICK["Discharge_Air_Temperature_Alarm"]],
                                 "tags": [
                                     TAG.Point,
@@ -297,8 +297,8 @@ alarm_definitions = {
                                 ],
                                 "subclasses": {
                                     "High_Supply_Air_Temperature_Alarm": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "aliases": [
                                             BRICK[
                                                 "High_Discharge_Air_Temperature_Alarm"
@@ -319,8 +319,8 @@ alarm_definitions = {
                                         ],
                                     },
                                     "Low_Supply_Air_Temperature_Alarm": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "aliases": [
                                             BRICK["Low_Discharge_Air_Temperature_Alarm"]
                                         ],
@@ -341,8 +341,8 @@ alarm_definitions = {
                                 },
                             },
                             "Return_Air_Temperature_Alarm": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Return_Air,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Return,
@@ -352,8 +352,8 @@ alarm_definitions = {
                                 ],
                                 "subclasses": {
                                     "High_Return_Air_Temperature_Alarm": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Return_Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "tags": [
                                             TAG.Point,
                                             TAG.High,
@@ -368,8 +368,8 @@ alarm_definitions = {
                                         ],
                                     },
                                     "Low_Return_Air_Temperature_Alarm": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Return_Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Low,
@@ -390,16 +390,13 @@ alarm_definitions = {
                 },
             },
             "Smoke_Alarm": {
-                BRICK.hasSubstance: BRICK.Smoke,
                 "tags": [TAG.Point, TAG.Smoke, TAG.Alarm],
                 "subclasses": {
                     "Smoke_Detection_Alarm": {
-                        BRICK.ofProcess: BRICK.Smoke_Detection,
                         "tags": [TAG.Point, TAG.Smoke, TAG.Detection, TAG.Alarm],
                         "subclasses": {
                             "Supply_Air_Smoke_Detection_Alarm": {
                                 BRICK.hasSubstance: BRICK.Supply_Air,
-                                BRICK.ofProcess: BRICK.Smoke_Detection,
                                 "aliases": [
                                     BRICK["Discharge_Air_Smoke_Detection_Alarm"]
                                 ],
@@ -420,10 +417,12 @@ alarm_definitions = {
             },
             "Water_Alarm": {
                 BRICK.hasSubstance: BRICK.Water,
+                "parents": [BRICK.Leak_Alarm],
                 "tags": [TAG.Point, TAG.Water, TAG.Alarm],
                 "subclasses": {
                     "Deionized_Water_Alarm": {
                         BRICK.hasSubstance: BRICK.Deionized_Water,
+                        "parents": [BRICK.Leak_Alarm],
                         "tags": [TAG.Point, TAG.Deionized, TAG.Water, TAG.Alarm],
                     },
                     "No_Water_Alarm": {
@@ -431,15 +430,17 @@ alarm_definitions = {
                     },
                     "Water_Loss_Alarm": {
                         BRICK.hasSubstance: BRICK.Water,
-                        "parents": [BRICK.Loss_Alarm],
+                        "parents": [BRICK.Leak_Alarm],
                         "tags": [TAG.Point, TAG.Loss, TAG.Water, TAG.Alarm],
                     },
                     "Water_Level_Alarm": {
                         BRICK.hasSubstance: BRICK.Water,
+                        BRICK.hasQuantity: QUDTQK.LiquidLevel,
                         "tags": [TAG.Water, TAG.Level, TAG.Alarm, TAG.Point],
                         "subclasses": {
                             "Collection_Basin_Water_Level_Alarm": {
                                 BRICK.hasSubstance: BRICK.Collection_Basin_Water,
+                                BRICK.hasQuantity: QUDTQK.LiquidLevel,
                                 "tags": [
                                     TAG.Collection,
                                     TAG.Basin,
@@ -451,6 +452,7 @@ alarm_definitions = {
                             },
                             "Max_Water_Level_Alarm": {
                                 BRICK.hasSubstance: BRICK.Water,
+                                BRICK.hasQuantity: QUDTQK.LiquidLevel,
                                 "parents": [BRICK.Max_Alarm],
                                 "tags": [
                                     TAG.Point,
@@ -462,6 +464,7 @@ alarm_definitions = {
                             },
                             "Min_Water_Level_Alarm": {
                                 BRICK.hasSubstance: BRICK.Water,
+                                BRICK.hasQuantity: QUDTQK.LiquidLevel,
                                 "parents": [BRICK.Min_Alarm],
                                 "tags": [
                                     TAG.Point,

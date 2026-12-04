@@ -12,18 +12,6 @@ setpoint_definitions = {
             "Effective_Setpoint": {
                 "tags": [TAG.Point, TAG.Effective, TAG.Setpoint],
             },
-            "Max_Setpoint": {
-                "tags": [TAG.Point, TAG.Max, TAG.Setpoint],
-            },
-            "Min_Setpoint": {
-                "tags": [TAG.Point, TAG.Min, TAG.Setpoint],
-            },
-            "Enable_Setpoint": {
-                "tags": [TAG.Point, TAG.Enable, TAG.Setpoint],
-            },
-            "Disable_Setpoint": {
-                "tags": [TAG.Point, TAG.Disable, TAG.Setpoint],
-            },
             "High_Reset_Setpoint": {
                 "tags": [TAG.Point, TAG.High, TAG.Reset, TAG.Setpoint],
                 "parents": [BRICK.Reset_Setpoint],
@@ -37,7 +25,7 @@ setpoint_definitions = {
                 "tags": [TAG.Point, TAG.Setpoint, TAG.Current, TAG.Electric, TAG.Ratio],
             },
             "Voltage_Ratio_Setpoint": {
-                BRICK.hasQuantity: QUDTQK.Voltage,
+                BRICK.hasQuantity: [QUDTQK.Voltage, QUDTQK.VoltageRatio],
                 "tags": [TAG.Point, TAG.Setpoint, TAG.Voltage, TAG.Electric, TAG.Ratio],
             },
             "Frequency_Setpoint": {
@@ -108,7 +96,7 @@ setpoint_definitions = {
             },
             "Damper_Position_Setpoint": {
                 BRICK.ofEquipment: BRICK.Damper,
-                BRICK.hasQuantity: BRICK.Position,
+                BRICK.hasQuantity: [BRICK.Position, QUDTQK.OpeningRatio],
                 "tags": [TAG.Point, TAG.Damper, TAG.Position, TAG.Setpoint],
             },
             "Deadband_Setpoint": {
@@ -116,6 +104,7 @@ setpoint_definitions = {
                 BRICK.hasQuantity: QUDTQK.Dimensionless,
                 "subclasses": {
                     "Humidity_Deadband_Setpoint": {
+                        BRICK.hasSubstance: BRICK.Air,
                         BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                         "tags": [TAG.Point, TAG.Deadband, TAG.Setpoint, TAG.Humidity],
                     },
@@ -198,7 +187,10 @@ setpoint_definitions = {
                                             ]
                                         ],
                                         BRICK.hasQuantity: QUDTQK.Temperature,
-                                        BRICK.hasSubstance: BRICK.Discharge_Air,
+                                        BRICK.hasSubstance: [
+                                            BRICK.Discharge_Air,
+                                            BRICK.Supply_Air,
+                                        ],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Heat,
@@ -222,7 +214,10 @@ setpoint_definitions = {
                                             ]
                                         ],
                                         BRICK.hasQuantity: QUDTQK.Temperature,
-                                        BRICK.hasSubstance: BRICK.Discharge_Air,
+                                        BRICK.hasSubstance: [
+                                            BRICK.Discharge_Air,
+                                            BRICK.Supply_Air,
+                                        ],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Cool,
@@ -294,6 +289,7 @@ setpoint_definitions = {
                         "subclasses": {
                             "Exhaust_Air_Stack_Flow_Deadband_Setpoint": {
                                 # TODO(Brick 2.0): BRICK.ofEquipment: BRICK.Exhaust_Air_Stack,  # Exhaust_Air_Stack is not defined in Brick yet
+                                BRICK.hasSubstance: BRICK.Air,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Exhaust,
@@ -380,6 +376,7 @@ setpoint_definitions = {
                                 "subclasses": {
                                     "Exhaust_Air_Stack_Flow_Setpoint": {
                                         # TODO(Brick 2.0): BRICK.ofEquipment: BRICK.Exhaust_Air_Stack,  # Exhaust_Air_Stack is not defined in Brick yet
+                                        BRICK.hasSubstance: BRICK.Air,
                                         BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "tags": [
                                             TAG.Point,
@@ -433,8 +430,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Occupied_Supply_Air_Flow_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.inMode: BRICK.Occupied,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         "aliases": [
                                             BRICK[
                                                 "Occupied_Discharge_Air_Flow_Setpoint"
@@ -442,9 +439,9 @@ setpoint_definitions = {
                                         ],
                                         "subclasses": {
                                             "Occupied_Cooling_Supply_Air_Flow_Setpoint": {
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Occupied,
                                                 BRICK.ofProcess: BRICK.Cooling,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 "aliases": [
                                                     BRICK[
                                                         "Occupied_Cooling_Discharge_Air_Flow_Setpoint"
@@ -466,9 +463,9 @@ setpoint_definitions = {
                                                 ],
                                             },
                                             "Occupied_Heating_Supply_Air_Flow_Setpoint": {
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Occupied,
                                                 BRICK.ofProcess: BRICK.Heating,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 "aliases": [
                                                     BRICK[
                                                         "Occupied_Heating_Discharge_Air_Flow_Setpoint"
@@ -501,8 +498,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Unoccupied_Supply_Air_Flow_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.inMode: BRICK.Unoccupied,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         "aliases": [
                                             BRICK[
                                                 "Unoccupied_Discharge_Air_Flow_Setpoint"
@@ -510,9 +507,9 @@ setpoint_definitions = {
                                         ],
                                         "subclasses": {
                                             "Unoccupied_Cooling_Supply_Air_Flow_Setpoint": {
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Unoccupied,
                                                 BRICK.ofProcess: BRICK.Cooling,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 "aliases": [
                                                     BRICK[
                                                         "Unoccupied_Cooling_Discharge_Air_Flow_Setpoint"
@@ -534,9 +531,9 @@ setpoint_definitions = {
                                                 ],
                                             },
                                             "Unoccupied_Heating_Supply_Air_Flow_Setpoint": {
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Unoccupied,
                                                 BRICK.ofProcess: BRICK.Heating,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 "aliases": [
                                                     BRICK[
                                                         "Unoccupied_Heating_Discharge_Air_Flow_Setpoint"
@@ -569,8 +566,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Cooling_Supply_Air_Flow_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Cooling,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         "aliases": [
                                             BRICK["Cooling_Discharge_Air_Flow_Setpoint"]
                                         ],
@@ -585,8 +582,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Heating_Supply_Air_Flow_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Heating,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         "aliases": [
                                             BRICK["Heating_Discharge_Air_Flow_Setpoint"]
                                         ],
@@ -749,16 +746,19 @@ setpoint_definitions = {
                 },
             },
             "Humidity_Setpoint": {
+                BRICK.hasSubstance: BRICK.Air,
                 "tags": [TAG.Point, TAG.Humidity, TAG.Setpoint],
                 BRICK.hasQuantity: [QUDTQK.PressureRatio, QUDTQK.RelativeHumidity],
                 "subclasses": {
                     "Unoccupied_Humidity_Setpoint": {
                         BRICK.inMode: BRICK.Unoccupied,
+                        BRICK.hasSubstance: BRICK.Air,
                         BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                         "tags": [TAG.Point, TAG.Humidity, TAG.Setpoint, TAG.Unoccupied],
                     },
                     "Occupied_Humidity_Setpoint": {
                         BRICK.inMode: BRICK.Occupied,
+                        BRICK.hasSubstance: BRICK.Air,
                         BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                         "tags": [TAG.Point, TAG.Humidity, TAG.Setpoint, TAG.Occupied],
                     },
@@ -858,13 +858,11 @@ setpoint_definitions = {
                 BRICK.hasQuantity: QUDTQK.Power,
                 "subclasses": {
                     "Load_Shed_Setpoint": {
-                        BRICK.ofProcess: BRICK.Load_Shed,
                         "tags": [TAG.Point, TAG.Shed, TAG.Load, TAG.Setpoint],
                         "subclasses": {
                             "Leaving_Medium_Temperature_Hot_Water_Temperature_Load_Shed_Setpoint": {
-                                # TODO(Brick 2.0): BRICK.hasQuantity: QUDTQK.Temperature,  # spreadsheet value; conflicts with current qk:Power
+                                # TODO(Brick 2.0): BRICK.hasQuantity: QUDTQK.Temperature,  # conflicts with current QUDTQK.Power
                                 BRICK.hasSubstance: BRICK.Leaving_Medium_Temperature_Hot_Water,
-                                BRICK.ofProcess: BRICK.Load_Shed,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Medium,
@@ -879,9 +877,8 @@ setpoint_definitions = {
                                 ],
                             },
                             "Entering_Medium_Temperature_Hot_Water_Temperature_Load_Shed_Setpoint": {
-                                # TODO(Brick 2.0): BRICK.hasQuantity: QUDTQK.Temperature,  # spreadsheet value; conflicts with current qk:Power
+                                # TODO(Brick 2.0): BRICK.hasQuantity: QUDTQK.Temperature,  # conflicts with current QUDTQK.Power
                                 BRICK.hasSubstance: BRICK.Entering_Medium_Temperature_Hot_Water,
-                                BRICK.ofProcess: BRICK.Load_Shed,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Medium,
@@ -1032,7 +1029,7 @@ setpoint_definitions = {
                 "subclasses": {
                     "Supply_Air_Flow_Reset_Setpoint": {
                         "aliases": [BRICK["Discharge_Air_Flow_Reset_Setpoint"]],
-                        BRICK.hasSubstance: BRICK.Discharge_Air,
+                        BRICK.hasSubstance: [BRICK.Discharge_Air, BRICK.Supply_Air],
                         BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                         "tags": [
                             TAG.Point,
@@ -1376,8 +1373,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Occupied_Return_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Return_Air,
                                         BRICK.inMode: BRICK.Occupied,
+                                        BRICK.hasSubstance: BRICK.Return_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Return,
@@ -1392,8 +1389,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Unoccupied_Return_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Return_Air,
                                         BRICK.inMode: BRICK.Unoccupied,
+                                        BRICK.hasSubstance: BRICK.Return_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Return,
@@ -1437,8 +1434,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Occupied_Room_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Room_Air,
                                         BRICK.inMode: BRICK.Occupied,
+                                        BRICK.hasSubstance: BRICK.Room_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Room,
@@ -1453,8 +1450,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Unoccupied_Room_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Room_Air,
                                         BRICK.inMode: BRICK.Unoccupied,
+                                        BRICK.hasSubstance: BRICK.Room_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Room,
@@ -1499,8 +1496,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Occupied_Target_Zone_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         BRICK.inMode: BRICK.Occupied,
+                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Occupied,
@@ -1515,8 +1512,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Unoccupied_Target_Zone_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         BRICK.inMode: BRICK.Unoccupied,
+                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Unoccupied,
@@ -1557,8 +1554,8 @@ setpoint_definitions = {
                                 ],
                                 "subclasses": {
                                     "Effective_Cooling_Zone_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         BRICK.ofProcess: BRICK.Cooling,
+                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Effective,
@@ -1574,9 +1571,9 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Occupied_Cooling_Zone_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         BRICK.inMode: BRICK.Occupied,
                                         BRICK.ofProcess: BRICK.Cooling,
+                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Occupied,
@@ -1591,9 +1588,9 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Unoccupied_Cooling_Zone_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         BRICK.inMode: BRICK.Unoccupied,
                                         BRICK.ofProcess: BRICK.Cooling,
+                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Unoccupied,
@@ -1634,8 +1631,8 @@ setpoint_definitions = {
                                 ],
                                 "subclasses": {
                                     "Effective_Heating_Zone_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         BRICK.ofProcess: BRICK.Heating,
+                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Effective,
@@ -1651,9 +1648,9 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Occupied_Heating_Zone_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         BRICK.inMode: BRICK.Occupied,
                                         BRICK.ofProcess: BRICK.Heating,
+                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Occupied,
@@ -1668,9 +1665,9 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Unoccupied_Heating_Zone_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         BRICK.inMode: BRICK.Unoccupied,
                                         BRICK.ofProcess: BRICK.Heating,
+                                        BRICK.hasSubstance: BRICK.Zone_Air,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Unoccupied,
@@ -1713,9 +1710,6 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Disable_Hot_Water_System_Outside_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Outside_Air,
-                                        BRICK.ofSystem: BRICK.Hot_Water_System,
-                                        "parents": [BRICK.Disable_Setpoint],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Disable,
@@ -1729,9 +1723,6 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Enable_Hot_Water_System_Outside_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Outside_Air,
-                                        BRICK.ofSystem: BRICK.Hot_Water_System,
-                                        "parents": [BRICK.Enable_Setpoint],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Enable,
@@ -1777,8 +1768,8 @@ setpoint_definitions = {
                                 ],
                             },
                             "Unoccupied_Air_Temperature_Setpoint": {
-                                BRICK.hasSubstance: BRICK.Air,
                                 BRICK.inMode: BRICK.Unoccupied,
+                                BRICK.hasSubstance: BRICK.Air,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Unoccupied,
@@ -1828,8 +1819,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Occupied_Supply_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.inMode: BRICK.Occupied,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         "aliases": [
                                             BRICK[
                                                 "Occupied_Discharge_Air_Temperature_Setpoint"
@@ -1850,8 +1841,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Unoccupied_Supply_Air_Temperature_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.inMode: BRICK.Unoccupied,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         "aliases": [
                                             BRICK[
                                                 "Unoccupied_Discharge_Air_Temperature_Setpoint"
@@ -1872,8 +1863,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Supply_Air_Temperature_Heating_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Heating,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         "aliases": [
                                             BRICK[
                                                 "Discharge_Air_Temperature_Heating_Setpoint"
@@ -1891,8 +1882,8 @@ setpoint_definitions = {
                                         ],
                                     },
                                     "Supply_Air_Temperature_Cooling_Setpoint": {
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Cooling,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         "aliases": [
                                             BRICK[
                                                 "Discharge_Air_Temperature_Cooling_Setpoint"
@@ -1912,26 +1903,22 @@ setpoint_definitions = {
                                 },
                             },
                             "Min_Air_Temperature_Setpoint": {
-                                BRICK.hasSubstance: BRICK.Air,
-                                "parents": [BRICK.Min_Setpoint],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
                                     TAG.Air,
                                     TAG.Temperature,
                                     TAG.Setpoint,
-                                ],
+                                ]
                             },
                             "Max_Air_Temperature_Setpoint": {
-                                BRICK.hasSubstance: BRICK.Air,
-                                "parents": [BRICK.Max_Setpoint],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
                                     TAG.Air,
                                     TAG.Temperature,
                                     TAG.Setpoint,
-                                ],
+                                ]
                             },
                         },
                     },
@@ -2340,7 +2327,6 @@ setpoint_definitions = {
                                 },
                             },
                             "Min_Water_Temperature_Setpoint": {
-                                "parents": [BRICK.Min_Setpoint],
                                 BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Water,
                                 "tags": [
@@ -2352,7 +2338,6 @@ setpoint_definitions = {
                                 ],
                             },
                             "Max_Water_Temperature_Setpoint": {
-                                "parents": [BRICK.Max_Setpoint],
                                 BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Water,
                                 "tags": [
@@ -2369,12 +2354,20 @@ setpoint_definitions = {
                 },
             },
             "CO2_Setpoint": {
-                # TODO(Brick 2.0): BRICK.hasSubstance: BRICK.CO2,  # spreadsheet puts the measured constituent here; 1.x uses hasSubstance for the medium
-                BRICK.hasQuantity: BRICK.CO2_Concentration,
+                BRICK.hasSubstance: BRICK.Air,
+                BRICK.ofConstituent: BRICK.CO2,
+                BRICK.hasQuantity: [
+                    BRICK.CO2_Concentration,
+                    QUDTQK.AmountOfSubstanceFraction,
+                ],
                 "subclasses": {
                     "Return_Air_CO2_Setpoint": {
                         BRICK.hasSubstance: BRICK.Return_Air,
-                        BRICK.hasQuantity: BRICK.CO2_Concentration,
+                        BRICK.ofConstituent: BRICK.CO2,
+                        BRICK.hasQuantity: [
+                            BRICK.CO2_Concentration,
+                            QUDTQK.AmountOfSubstanceFraction,
+                        ],
                         "tags": [TAG.Point, TAG.Return, TAG.Air, TAG.CO2, TAG.Setpoint],
                     }
                 },
@@ -2402,7 +2395,10 @@ setpoint_definitions = {
                 "subclasses": {
                     "Differential_Temperature_Setpoint": {
                         BRICK.isDifferential: Literal(True),
-                        BRICK.hasQuantity: BRICK.Differential_Temperature,
+                        BRICK.hasQuantity: [
+                            BRICK.Differential_Temperature,
+                            QUDTQK.Temperature,
+                        ],
                         "tags": [
                             TAG.Point,
                             TAG.Differential,
@@ -2412,7 +2408,10 @@ setpoint_definitions = {
                         "subclasses": {
                             "Water_Differential_Temperature_Setpoint": {
                                 BRICK.isDifferential: Literal(True),
-                                BRICK.hasQuantity: BRICK.Differential_Temperature,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Temperature,
+                                    QUDTQK.Temperature,
+                                ],
                                 BRICK.hasSubstance: BRICK.Water,
                                 "tags": [
                                     TAG.Point,
@@ -2425,7 +2424,10 @@ setpoint_definitions = {
                             "Differential_Air_Temperature_Setpoint": {
                                 BRICK.hasSubstance: BRICK.Air,
                                 BRICK.isDifferential: Literal(True),
-                                BRICK.hasQuantity: BRICK.Differential_Temperature,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Temperature,
+                                    QUDTQK.Temperature,
+                                ],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Differential,
@@ -2444,7 +2446,10 @@ setpoint_definitions = {
                     "Temperature_Differential_Reset_Setpoint": {
                         BRICK.isDifferential: Literal(True),
                         "parents": [BRICK.Reset_Setpoint],
-                        BRICK.hasQuantity: BRICK.Differential_Temperature,
+                        BRICK.hasQuantity: [
+                            BRICK.Differential_Temperature,
+                            QUDTQK.Temperature,
+                        ],
                         "tags": [
                             TAG.Point,
                             TAG.Temperature,
@@ -2460,7 +2465,10 @@ setpoint_definitions = {
                                     BRICK.Supply_Air,
                                     BRICK.Discharge_Air,
                                 ],
-                                BRICK.hasQuantity: BRICK.Differential_Temperature,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Temperature,
+                                    QUDTQK.Temperature,
+                                ],
                                 "aliases": [
                                     BRICK[
                                         "Discharge_Air_Temperature_Reset_Differential_Setpoint"
@@ -2497,7 +2505,7 @@ setpoint_definitions = {
                                             TAG.High,
                                         ],
                                         "parents": [
-                                            BRICK["Temperature_High_Reset_Setpoint"],
+                                            BRICK.Temperature_High_Reset_Setpoint,
                                             BRICK.High_Reset_Setpoint,
                                         ],
                                     },
@@ -2521,7 +2529,7 @@ setpoint_definitions = {
                                             TAG.Low,
                                         ],
                                         "parents": [
-                                            BRICK["Temperature_Low_Reset_Setpoint"],
+                                            BRICK.Temperature_Low_Reset_Setpoint,
                                             BRICK.Low_Reset_Setpoint,
                                         ],
                                     },
@@ -2531,12 +2539,18 @@ setpoint_definitions = {
                     },
                     "Differential_Pressure_Setpoint": {
                         BRICK.isDifferential: Literal(True),
-                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                        BRICK.hasQuantity: [
+                            BRICK.Differential_Pressure,
+                            QUDTQK.Pressure,
+                        ],
                         "subclasses": {
                             "Air_Differential_Pressure_Setpoint": {
                                 BRICK.isDifferential: Literal(True),
                                 BRICK.hasSubstance: BRICK.Air,
-                                BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Pressure,
+                                    QUDTQK.Pressure,
+                                ],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Air,
@@ -2548,7 +2562,10 @@ setpoint_definitions = {
                                     "Exhaust_Air_Differential_Pressure_Setpoint": {
                                         BRICK.isDifferential: Literal(True),
                                         BRICK.hasSubstance: BRICK.Exhaust_Air,
-                                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                        BRICK.hasQuantity: [
+                                            BRICK.Differential_Pressure,
+                                            QUDTQK.Pressure,
+                                        ],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Exhaust,
@@ -2561,7 +2578,10 @@ setpoint_definitions = {
                                     "Return_Air_Differential_Pressure_Setpoint": {
                                         BRICK.isDifferential: Literal(True),
                                         BRICK.hasSubstance: BRICK.Return_Air,
-                                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                        BRICK.hasQuantity: [
+                                            BRICK.Differential_Pressure,
+                                            QUDTQK.Pressure,
+                                        ],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Return,
@@ -2574,7 +2594,10 @@ setpoint_definitions = {
                                     "Supply_Air_Differential_Pressure_Setpoint": {
                                         BRICK.isDifferential: Literal(True),
                                         BRICK.hasSubstance: BRICK.Supply_Air,
-                                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                        BRICK.hasQuantity: [
+                                            BRICK.Differential_Pressure,
+                                            QUDTQK.Pressure,
+                                        ],
                                         "aliases": [
                                             BRICK[
                                                 "Discharge_Air_Differential_Pressure_Setpoint"
@@ -2595,7 +2618,10 @@ setpoint_definitions = {
                             "Water_Differential_Pressure_Setpoint": {
                                 BRICK.isDifferential: Literal(True),
                                 BRICK.hasSubstance: BRICK.Water,
-                                BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Pressure,
+                                    QUDTQK.Pressure,
+                                ],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Water,
@@ -2607,7 +2633,10 @@ setpoint_definitions = {
                                     "Chilled_Water_Differential_Pressure_Setpoint": {
                                         BRICK.isDifferential: Literal(True),
                                         BRICK.hasSubstance: BRICK.Chilled_Water,
-                                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                        BRICK.hasQuantity: [
+                                            BRICK.Differential_Pressure,
+                                            QUDTQK.Pressure,
+                                        ],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Chilled,
@@ -2620,7 +2649,10 @@ setpoint_definitions = {
                                     "Hot_Water_Differential_Pressure_Setpoint": {
                                         BRICK.isDifferential: Literal(True),
                                         BRICK.hasSubstance: BRICK.Hot_Water,
-                                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                        BRICK.hasQuantity: [
+                                            BRICK.Differential_Pressure,
+                                            QUDTQK.Pressure,
+                                        ],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Hot,
@@ -2633,7 +2665,10 @@ setpoint_definitions = {
                                             "Medium_Temperature_Hot_Water_Differential_Pressure_Setpoint": {
                                                 BRICK.hasSubstance: BRICK.Medium_Temperature_Hot_Water,
                                                 BRICK.isDifferential: Literal(True),
-                                                BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                                BRICK.hasQuantity: [
+                                                    BRICK.Differential_Pressure,
+                                                    QUDTQK.Pressure,
+                                                ],
                                                 "tags": [
                                                     TAG.Point,
                                                     TAG.Medium,
@@ -2648,6 +2683,10 @@ setpoint_definitions = {
                                             "Domestic_Hot_Water_Differential_Pressure_Setpoint": {
                                                 BRICK.hasSubstance: BRICK.Domestic_Hot_Water,
                                                 BRICK.isDifferential: Literal(True),
+                                                BRICK.hasQuantity: [
+                                                    BRICK.Differential_Pressure,
+                                                    QUDTQK.Pressure,
+                                                ],
                                                 "tags": [
                                                     TAG.Point,
                                                     TAG.Domestic,
@@ -2664,16 +2703,20 @@ setpoint_definitions = {
                                 },
                             },
                             "Load_Shed_Differential_Pressure_Setpoint": {
-                                BRICK.ofProcess: BRICK.Load_Shed,
                                 BRICK.isDifferential: Literal(True),
-                                BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Pressure,
+                                    QUDTQK.Pressure,
+                                ],
                                 "parents": [BRICK.Load_Shed_Setpoint],
                                 "subclasses": {
                                     "Chilled_Water_Differential_Pressure_Load_Shed_Setpoint": {
                                         BRICK.hasSubstance: BRICK.Chilled_Water,
-                                        BRICK.ofProcess: BRICK.Load_Shed,
                                         BRICK.isDifferential: Literal(True),
-                                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                        BRICK.hasQuantity: [
+                                            BRICK.Differential_Pressure,
+                                            QUDTQK.Pressure,
+                                        ],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Chilled,
@@ -2708,9 +2751,12 @@ setpoint_definitions = {
                     },
                     "Medium_Temperature_Hot_Water_Differential_Pressure_Load_Shed_Setpoint": {
                         BRICK.hasSubstance: BRICK.Medium_Temperature_Hot_Water,
-                        BRICK.ofProcess: BRICK.Load_Shed,
                         BRICK.isDifferential: Literal(True),
-                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                        "parents": [BRICK.Load_Shed_Setpoint],
+                        BRICK.hasQuantity: [
+                            BRICK.Differential_Pressure,
+                            QUDTQK.Pressure,
+                        ],
                         "tags": [
                             TAG.Point,
                             TAG.Medium,
@@ -2727,7 +2773,10 @@ setpoint_definitions = {
                     "Differential_Pressure_Deadband_Setpoint": {
                         BRICK.isDifferential: Literal(True),
                         "parents": [BRICK.Deadband_Setpoint],
-                        BRICK.hasQuantity: BRICK.Differential_Pressure,
+                        BRICK.hasQuantity: [
+                            BRICK.Differential_Pressure,
+                            QUDTQK.Pressure,
+                        ],
                         "tags": [
                             TAG.Point,
                             TAG.Differential,
@@ -2740,7 +2789,10 @@ setpoint_definitions = {
                                 BRICK.isDifferential: Literal(True),
                                 "parents": [BRICK.Deadband_Setpoint],
                                 BRICK.hasSubstance: BRICK.Hot_Water,
-                                BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Pressure,
+                                    QUDTQK.Pressure,
+                                ],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Hot,
@@ -2755,7 +2807,10 @@ setpoint_definitions = {
                                 BRICK.isDifferential: Literal(True),
                                 "parents": [BRICK.Deadband_Setpoint],
                                 BRICK.hasSubstance: BRICK.Chilled_Water,
-                                BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Pressure,
+                                    QUDTQK.Pressure,
+                                ],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Chilled,
@@ -2770,7 +2825,10 @@ setpoint_definitions = {
                                 BRICK.isDifferential: Literal(True),
                                 "parents": [BRICK.Deadband_Setpoint],
                                 BRICK.hasSubstance: BRICK.Leaving_Water,
-                                BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Pressure,
+                                    QUDTQK.Pressure,
+                                ],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Leaving,
@@ -2785,7 +2843,10 @@ setpoint_definitions = {
                                 BRICK.isDifferential: Literal(True),
                                 "parents": [BRICK.Deadband_Setpoint],
                                 BRICK.hasSubstance: BRICK.Entering_Water,
-                                BRICK.hasQuantity: BRICK.Differential_Pressure,
+                                BRICK.hasQuantity: [
+                                    BRICK.Differential_Pressure,
+                                    QUDTQK.Pressure,
+                                ],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Entering,

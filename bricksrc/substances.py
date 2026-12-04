@@ -5,7 +5,6 @@ substances = {
     "Light": {
         "tags": [TAG.Light],
     },
-    "Smoke": {},
     "Fluid": {
         SKOS.narrower: {
             "Refrigerant": {},
@@ -21,8 +20,6 @@ substances = {
                             "Mixed_Air": {},
                             "Return_Air": {},
                             "Exhaust_Air": {},
-                            "Fresh_Air": {},
-                            "Intake_Air": {},
                             "Supply_Air": {
                                 OWL.sameAs: BRICK.Discharge_Air,
                             },

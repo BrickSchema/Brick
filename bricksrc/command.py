@@ -5,13 +5,6 @@ command_definitions = {
     "Command": {
         "tags": [TAG.Point, TAG.Command],
         "subclasses": {
-            # intermediate classes introduced by the Brick 2.0 point attribute work
-            "Max_Command": {
-                "tags": [TAG.Point, TAG.Max, TAG.Command],
-            },
-            "Min_Command": {
-                "tags": [TAG.Point, TAG.Min, TAG.Command],
-            },
             "Boiler_Command": {
                 BRICK.ofEquipment: BRICK.Boiler,
                 "tags": [TAG.Boiler, TAG.Command, TAG.Point],
@@ -25,8 +18,8 @@ command_definitions = {
                 "tags": [TAG.Fan, TAG.Command, TAG.Point],
                 "subclasses": {
                     "Fan_Speed_Command": {
-                        BRICK.hasQuantity: QUDTQK.Speed,
                         BRICK.ofEquipment: BRICK.Fan,
+                        BRICK.hasQuantity: QUDTQK.Speed,
                         "tags": [TAG.Fan, TAG.Command, TAG.Point, TAG.Speed],
                     }
                 },
@@ -43,8 +36,8 @@ command_definitions = {
                 "tags": [TAG.Point, TAG.Lighting, TAG.Level, TAG.Command],
             },
             "Lighting_Correlated_Color_Temperature_Command": {
-                BRICK.hasQuantity: QUDTQK.CorrelatedColorTemperature,
                 BRICK.ofEquipment: BRICK.Lighting,
+                BRICK.hasQuantity: QUDTQK.CorrelatedColorTemperature,
                 "tags": [
                     TAG.Point,
                     TAG.Lighting,
@@ -85,45 +78,45 @@ command_definitions = {
                 "subclasses": {
                     "Damper_Position_Command": {
                         BRICK.ofEquipment: BRICK.Damper,
-                        BRICK.hasQuantity: BRICK.Position,
+                        BRICK.hasQuantity: [BRICK.Position, QUDTQK.OpeningRatio],
                         "tags": [TAG.Point, TAG.Damper, TAG.Position, TAG.Command],
                         "parents": [BRICK.Position_Command],
                     },
                 },
             },
             "Dehumidify_Command": {
+                # TODO(Brick 2.0): "parents": [BRICK.Enable_Command],  # points.csv moves this under Enable_Command, which changes its meaning
                 BRICK.ofProcess: BRICK.Dehumidification,
-                # TODO(Brick 2.0): "parents": [BRICK.Enable_Command],  # spreadsheet moves this under Enable_Command, which changes its meaning
                 "tags": [TAG.Point, TAG.Dehumidify, TAG.Command],
                 BRICK.hasSubstance: BRICK.Air,
             },
             "Humidify_Command": {
+                # TODO(Brick 2.0): "parents": [BRICK.Enable_Command],  # points.csv moves this under Enable_Command, which changes its meaning
                 BRICK.ofProcess: BRICK.Humidification,
-                # TODO(Brick 2.0): "parents": [BRICK.Enable_Command],  # spreadsheet moves this under Enable_Command, which changes its meaning
                 "tags": [TAG.Point, TAG.Humidify, TAG.Command],
                 BRICK.hasSubstance: BRICK.Air,
             },
             "Position_Command": {
                 "tags": [TAG.Point, TAG.Position, TAG.Command],
-                BRICK.hasQuantity: BRICK.Position,
+                BRICK.hasQuantity: [BRICK.Position, QUDTQK.OpeningRatio],
             },
             "Direction_Command": {
                 "tags": [TAG.Point, TAG.Direction, TAG.Command],
                 BRICK.hasQuantity: BRICK.Direction,
             },
             "Pump_Command": {
-                BRICK.ofEquipment: BRICK.Pump,
                 # TODO: position?
+                BRICK.ofEquipment: BRICK.Pump,
                 "tags": [TAG.Point, TAG.Pump, TAG.Command],
             },
             "Valve_Command": {
-                BRICK.ofEquipment: BRICK.Valve,
                 # TODO: position?
+                BRICK.ofEquipment: BRICK.Valve,
                 "tags": [TAG.Point, TAG.Valve, TAG.Command],
                 "subclasses": {
                     "Valve_Position_Command": {
                         BRICK.ofEquipment: BRICK.Valve,
-                        BRICK.hasQuantity: BRICK.Position,
+                        BRICK.hasQuantity: [BRICK.Position, QUDTQK.OpeningRatio],
                         "tags": [TAG.Point, TAG.Valve, TAG.Position, TAG.Command],
                         "parents": [BRICK.Position_Command],
                     },
@@ -199,8 +192,7 @@ command_definitions = {
                         "tags": [TAG.Point, TAG.Enable, TAG.Command, TAG.Run],
                     },
                     "Enable_Differential_Enthalpy_Command": {
-                        BRICK.hasQuantity: QUDTQK.Enthalpy,
-                        BRICK.isDifferential: Literal(True),
+                        # TODO(Brick 2.0): BRICK.ofProcess: BRICK.Differential_Enthalpy,  # economizer control strategies are not Processes in Brick yet
                         "tags": [
                             TAG.Point,
                             TAG.Enable,
@@ -210,8 +202,7 @@ command_definitions = {
                         ],
                     },
                     "Enable_Differential_Temperature_Command": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
-                        BRICK.isDifferential: Literal(True),
+                        # TODO(Brick 2.0): BRICK.ofProcess: BRICK.Differential_Temperature,  # economizer control strategies are not Processes in Brick yet
                         "tags": [
                             TAG.Point,
                             TAG.Enable,
@@ -221,7 +212,7 @@ command_definitions = {
                         ],
                     },
                     "Enable_Fixed_Enthalpy_Command": {
-                        BRICK.hasQuantity: QUDTQK.Enthalpy,
+                        # TODO(Brick 2.0): BRICK.ofProcess: BRICK.Fixed_Enthalpy,  # economizer control strategies are not Processes in Brick yet
                         "tags": [
                             TAG.Point,
                             TAG.Enable,
@@ -231,7 +222,7 @@ command_definitions = {
                         ],
                     },
                     "Enable_Fixed_Temperature_Command": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
+                        # TODO(Brick 2.0): BRICK.ofProcess: BRICK.Fixed_Temperature,  # economizer control strategies are not Processes in Brick yet
                         "tags": [
                             TAG.Point,
                             TAG.Enable,
@@ -258,8 +249,7 @@ command_definitions = {
                 "tags": [TAG.Point, TAG.Disable, TAG.Command],
                 "subclasses": {
                     "Disable_Differential_Enthalpy_Command": {
-                        BRICK.hasQuantity: QUDTQK.Enthalpy,
-                        BRICK.isDifferential: Literal(True),
+                        # TODO(Brick 2.0): BRICK.ofProcess: BRICK.Differential_Enthalpy,  # economizer control strategies are not Processes in Brick yet
                         "tags": [
                             TAG.Point,
                             TAG.Disable,
@@ -269,8 +259,7 @@ command_definitions = {
                         ],
                     },
                     "Disable_Differential_Temperature_Command": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
-                        BRICK.isDifferential: Literal(True),
+                        # TODO(Brick 2.0): BRICK.ofProcess: BRICK.Differential_Temperature,  # economizer control strategies are not Processes in Brick yet
                         "tags": [
                             TAG.Point,
                             TAG.Disable,
@@ -280,7 +269,7 @@ command_definitions = {
                         ],
                     },
                     "Disable_Fixed_Enthalpy_Command": {
-                        BRICK.hasQuantity: QUDTQK.Enthalpy,
+                        # TODO(Brick 2.0): BRICK.ofProcess: BRICK.Fixed_Enthalpy,  # economizer control strategies are not Processes in Brick yet
                         "tags": [
                             TAG.Point,
                             TAG.Disable,
@@ -290,7 +279,7 @@ command_definitions = {
                         ],
                     },
                     "Disable_Fixed_Temperature_Command": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
+                        # TODO(Brick 2.0): BRICK.ofProcess: BRICK.Fixed_Temperature,  # economizer control strategies are not Processes in Brick yet
                         "tags": [
                             TAG.Point,
                             TAG.Disable,
@@ -303,7 +292,6 @@ command_definitions = {
             },
             "Lead_Lag_Command": {"tags": [TAG.Point, TAG.Lead, TAG.Lag, TAG.Command]},
             "Load_Shed_Command": {
-                BRICK.ofProcess: BRICK.Load_Shed,
                 "tags": [TAG.Point, TAG.Load, TAG.Shed, TAG.Command],
                 "subclasses": {
                     "Standby_Load_Shed_Command": {
@@ -329,7 +317,6 @@ command_definitions = {
                     },
                     "Unoccupied_Load_Shed_Command": {
                         BRICK.inMode: BRICK.Unoccupied,
-                        BRICK.ofProcess: BRICK.Load_Shed,
                         "tags": [
                             TAG.Point,
                             TAG.Unoccupied,
@@ -352,7 +339,6 @@ command_definitions = {
                     },
                     "Occupied_Load_Shed_Command": {
                         BRICK.inMode: BRICK.Occupied,
-                        BRICK.ofProcess: BRICK.Load_Shed,
                         "tags": [
                             TAG.Point,
                             TAG.Occupied,
@@ -397,11 +383,9 @@ command_definitions = {
                 BRICK.hasQuantity: QUDTQK.Frequency,
                 "subclasses": {
                     "Max_Frequency_Command": {
-                        "parents": [BRICK.Max_Command],
                         "tags": [TAG.Point, TAG.Max, TAG.Frequency, TAG.Command],
                     },
                     "Min_Frequency_Command": {
-                        "parents": [BRICK.Min_Command],
                         "tags": [TAG.Point, TAG.Min, TAG.Frequency, TAG.Command],
                     },
                 },
@@ -415,11 +399,11 @@ command_definitions = {
                 "tags": [TAG.Point, TAG.On, TAG.Off, TAG.Command],
                 "subclasses": {
                     "Off_Command": {
-                        BRICK.hasEnumeration: BRICK["On_Off-Off"],
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-Off"],
                         "tags": [TAG.Point, TAG.Off, TAG.Command],
                     },
                     "On_Command": {
-                        BRICK.hasEnumeration: BRICK["On_Off-On"],
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-On"],
                         "tags": [TAG.Point, TAG.On, TAG.Command],
                     },
                     "Open_Close_Command": {
@@ -431,8 +415,8 @@ command_definitions = {
                         "tags": [TAG.Point, TAG.Lead, TAG.On, TAG.Off, TAG.Command],
                     },
                     "Steam_On_Off_Command": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                         BRICK.hasSubstance: BRICK.Steam,
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                         "tags": [TAG.Point, TAG.Steam, TAG.On, TAG.Off, TAG.Command],
                     },
                     "Start_Stop_Command": {

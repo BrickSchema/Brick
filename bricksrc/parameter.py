@@ -38,22 +38,26 @@ parameter_definitions = {
                         ],
                     },
                     "CO2_Alarm_Sensitivity_Parameter": {
-                        # TODO(Brick 2.0): BRICK.hasSubstance: BRICK.CO2,  # spreadsheet puts the measured constituent here; 1.x uses hasSubstance for the medium
+                        BRICK.hasSubstance: BRICK.Air,
+                        BRICK.ofConstituent: BRICK.CO2,
+                        BRICK.hasQuantity: QUDTQK.AmountOfSubstanceFraction,
                         "tags": [
                             TAG.Point,
                             TAG.Alarm,
                             TAG.Sensitivity,
                             TAG.Parameter,
                             TAG.CO2,
-                        ]
+                        ],
                     },
                 },
             },
             "Humidity_Parameter": {
+                BRICK.hasSubstance: BRICK.Air,
                 BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                 "tags": [TAG.Point, TAG.Humidity, TAG.Parameter],
                 "subclasses": {
                     "High_Humidity_Alarm_Parameter": {
+                        BRICK.hasSubstance: BRICK.Air,
                         BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                         "parents": [BRICK.High_Alarm_Parameter],
                         "tags": [
@@ -65,6 +69,7 @@ parameter_definitions = {
                         ],
                     },
                     "Low_Humidity_Alarm_Parameter": {
+                        BRICK.hasSubstance: BRICK.Air,
                         BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                         "parents": [BRICK.Low_Alarm_Parameter],
                         "tags": [
@@ -265,13 +270,13 @@ parameter_definitions = {
                         "tags": [TAG.Point, TAG.Parameter, TAG.Step],
                         "subclasses": {
                             "Differential_Pressure_Step_Parameter": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "subclasses": {
                                     "Chilled_Water_Differential_Pressure_Step_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.hasSubstance: BRICK.Chilled_Water,
                                         BRICK.isDifferential: Literal(True),
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Chilled,
@@ -295,8 +300,8 @@ parameter_definitions = {
                                 BRICK.hasQuantity: QUDTQK.StaticPressure,
                                 "subclasses": {
                                     "Air_Static_Pressure_Step_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.StaticPressure,
                                         BRICK.hasSubstance: BRICK.Air,
+                                        BRICK.hasQuantity: QUDTQK.StaticPressure,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Air,
@@ -307,8 +312,8 @@ parameter_definitions = {
                                         ],
                                         "subclasses": {
                                             "Supply_Air_Static_Pressure_Step_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                                 BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                                 "aliases": [
                                                     BRICK[
                                                         "Discharge_Air_Static_Pressure_Step_Parameter"
@@ -340,8 +345,8 @@ parameter_definitions = {
                                 BRICK.hasQuantity: QUDTQK.Temperature,
                                 "subclasses": {
                                     "Air_Temperature_Step_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Air,
@@ -351,8 +356,8 @@ parameter_definitions = {
                                         ],
                                         "subclasses": {
                                             "Supply_Air_Temperature_Step_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.Temperature,
                                                 BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.Temperature,
                                                 "aliases": [
                                                     BRICK[
                                                         "Discharge_Air_Temperature_Step_Parameter"
@@ -382,7 +387,6 @@ parameter_definitions = {
                         },
                     },
                     "Time_Parameter": {
-                        BRICK.hasQuantity: QUDTQK.Time,
                         "tags": [TAG.Point, TAG.Parameter, TAG.Time],
                         "subclasses": {
                             "Integral_Time_Parameter": {
@@ -395,8 +399,8 @@ parameter_definitions = {
                                 ],
                                 "subclasses": {
                                     "Air_Temperature_Integral_Time_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Air,
@@ -409,9 +413,9 @@ parameter_definitions = {
                                         "parents": [BRICK.Temperature_Parameter],
                                         "subclasses": {
                                             "Cooling_Supply_Air_Temperature_Integral_Time_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.Temperature,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.ofProcess: BRICK.Cooling,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.Temperature,
                                                 "aliases": [
                                                     BRICK[
                                                         "Cooling_Discharge_Air_Temperature_Integral_Time_Parameter"
@@ -431,9 +435,9 @@ parameter_definitions = {
                                                 ],
                                             },
                                             "Heating_Supply_Air_Temperature_Integral_Time_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.Temperature,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.ofProcess: BRICK.Heating,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.Temperature,
                                                 "aliases": [
                                                     BRICK[
                                                         "Heating_Discharge_Air_Temperature_Integral_Time_Parameter"
@@ -455,8 +459,8 @@ parameter_definitions = {
                                         },
                                     },
                                     "Differential_Pressure_Integral_Time_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.isDifferential: Literal(True),
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Differential,
@@ -468,9 +472,9 @@ parameter_definitions = {
                                         ],
                                         "subclasses": {
                                             "Hot_Water_Differential_Pressure_Integral_Time_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.Pressure,
                                                 BRICK.hasSubstance: BRICK.Hot_Water,
                                                 BRICK.isDifferential: Literal(True),
+                                                BRICK.hasQuantity: QUDTQK.Pressure,
                                                 "tags": [
                                                     TAG.Point,
                                                     TAG.Hot,
@@ -484,9 +488,9 @@ parameter_definitions = {
                                                 ],
                                             },
                                             "Chilled_Water_Differential_Pressure_Integral_Time_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.Pressure,
                                                 BRICK.hasSubstance: BRICK.Chilled_Water,
                                                 BRICK.isDifferential: Literal(True),
+                                                BRICK.hasQuantity: QUDTQK.Pressure,
                                                 "tags": [
                                                     TAG.Point,
                                                     TAG.Chilled,
@@ -500,9 +504,9 @@ parameter_definitions = {
                                                 ],
                                             },
                                             "Leaving_Water_Differential_Pressure_Integral_Time_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.Pressure,
                                                 BRICK.hasSubstance: BRICK.Leaving_Water,
                                                 BRICK.isDifferential: Literal(True),
+                                                BRICK.hasQuantity: QUDTQK.Pressure,
                                                 "tags": [
                                                     TAG.Point,
                                                     TAG.Leaving,
@@ -516,9 +520,9 @@ parameter_definitions = {
                                                 ],
                                             },
                                             "Entering_Water_Differential_Pressure_Integral_Time_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.Pressure,
                                                 BRICK.hasSubstance: BRICK.Entering_Water,
                                                 BRICK.isDifferential: Literal(True),
+                                                BRICK.hasQuantity: QUDTQK.Pressure,
                                                 "tags": [
                                                     TAG.Point,
                                                     TAG.Entering,
@@ -534,12 +538,13 @@ parameter_definitions = {
                                         },
                                     },
                                     "Exhaust_Air_Flow_Integral_Time_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         BRICK.hasSubstance: BRICK.Exhaust_Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "subclasses": {
                                             "Exhaust_Air_Stack_Flow_Integral_Time_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 # TODO(Brick 2.0): BRICK.ofEquipment: BRICK.Exhaust_Air_Stack,  # Exhaust_Air_Stack is not defined in Brick yet
+                                                BRICK.hasSubstance: BRICK.Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "tags": [
                                                     TAG.Point,
                                                     TAG.Exhaust,
@@ -577,8 +582,8 @@ parameter_definitions = {
                                         ],
                                         "subclasses": {
                                             "Supply_Air_Static_Pressure_Integral_Time_Parameter": {
-                                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                                 BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                                 "aliases": [
                                                     BRICK[
                                                         "Discharge_Air_Static_Pressure_Integral_Time_Parameter"
@@ -600,8 +605,8 @@ parameter_definitions = {
                                         },
                                     },
                                     "Entering_Water_Temperature_Integral_Time_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Entering_Water,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "parents": [BRICK.Temperature_Parameter],
                                         "tags": [
                                             TAG.Point,
@@ -615,8 +620,8 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Leaving_Water_Temperature_Integral_Time_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Leaving_Water,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "parents": [BRICK.Temperature_Parameter],
                                         "tags": [
                                             TAG.Point,
@@ -652,8 +657,8 @@ parameter_definitions = {
                         ],
                         "subclasses": {
                             "Differential_Pressure_Proportional_Band": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Differential,
@@ -664,9 +669,9 @@ parameter_definitions = {
                                 ],
                                 "subclasses": {
                                     "Hot_Water_Differential_Pressure_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.hasSubstance: BRICK.Hot_Water,
                                         BRICK.isDifferential: Literal(True),
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Hot,
@@ -680,9 +685,9 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Chilled_Water_Differential_Pressure_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.hasSubstance: BRICK.Chilled_Water,
                                         BRICK.isDifferential: Literal(True),
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Chilled,
@@ -696,9 +701,9 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Leaving_Water_Differential_Pressure_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.hasSubstance: BRICK.Leaving_Water,
                                         BRICK.isDifferential: Literal(True),
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Leaving,
@@ -712,9 +717,9 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Entering_Water_Differential_Pressure_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.hasSubstance: BRICK.Entering_Water,
                                         BRICK.isDifferential: Literal(True),
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Entering,
@@ -730,8 +735,8 @@ parameter_definitions = {
                                 },
                             },
                             "Supply_Air_Temperature_Proportional_Band_Parameter": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Supply_Air,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "aliases": [
                                     BRICK[
                                         "Discharge_Air_Temperature_Proportional_Band_Parameter"
@@ -751,9 +756,9 @@ parameter_definitions = {
                                 "parents": [BRICK.Temperature_Parameter],
                                 "subclasses": {
                                     "Cooling_Supply_Air_Temperature_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Cooling,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "aliases": [
                                             BRICK[
                                                 "Cooling_Discharge_Air_Temperature_Proportional_Band_Parameter"
@@ -773,9 +778,9 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Heating_Supply_Air_Temperature_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Heating,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "aliases": [
                                             BRICK[
                                                 "Heating_Discharge_Air_Temperature_Proportional_Band_Parameter"
@@ -797,8 +802,8 @@ parameter_definitions = {
                                 },
                             },
                             "Exhaust_Air_Flow_Proportional_Band_Parameter": {
-                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 BRICK.hasSubstance: BRICK.Exhaust_Air,
+                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Exhaust,
@@ -811,8 +816,9 @@ parameter_definitions = {
                                 ],
                                 "subclasses": {
                                     "Exhaust_Air_Stack_Flow_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         # TODO(Brick 2.0): BRICK.ofEquipment: BRICK.Exhaust_Air_Stack,  # Exhaust_Air_Stack is not defined in Brick yet
+                                        BRICK.hasSubstance: BRICK.Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Exhaust,
@@ -831,8 +837,8 @@ parameter_definitions = {
                                 BRICK.hasQuantity: QUDTQK.StaticPressure,
                                 "subclasses": {
                                     "Exhaust_Air_Static_Pressure_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.StaticPressure,
                                         BRICK.hasSubstance: BRICK.Exhaust_Air,
+                                        BRICK.hasQuantity: QUDTQK.StaticPressure,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Exhaust,
@@ -846,8 +852,8 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Supply_Air_Static_Pressure_Proportional_Band_Parameter": {
-                                        BRICK.hasQuantity: QUDTQK.StaticPressure,
                                         BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.StaticPressure,
                                         "aliases": [
                                             BRICK[
                                                 "Discharge_Air_Static_Pressure_Proportional_Band_Parameter"
@@ -878,8 +884,8 @@ parameter_definitions = {
                                 ],
                             },
                             "Entering_Water_Temperature_Proportional_Band_Parameter": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Entering_Water,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "parents": [BRICK.Temperature_Parameter],
                                 "tags": [
                                     TAG.Point,
@@ -893,8 +899,8 @@ parameter_definitions = {
                                 ],
                             },
                             "Leaving_Water_Temperature_Proportional_Band_Parameter": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Leaving_Water,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "parents": [BRICK.Temperature_Parameter],
                                 "tags": [
                                     TAG.Point,
@@ -915,6 +921,7 @@ parameter_definitions = {
                 "tags": [TAG.Point, TAG.Tolerance, TAG.Parameter],
                 "subclasses": {
                     "Humidity_Tolerance_Parameter": {
+                        BRICK.hasSubstance: BRICK.Air,
                         BRICK.hasQuantity: QUDTQK.RelativeHumidity,
                         "tags": [TAG.Point, TAG.Tolerance, TAG.Parameter, TAG.Humidity],
                         "parents": [BRICK.Humidity_Parameter],
@@ -975,8 +982,8 @@ parameter_definitions = {
                         },
                     },
                     "Air_Temperature_Setpoint_Limit": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
                         BRICK.hasSubstance: BRICK.Air,
+                        BRICK.hasQuantity: QUDTQK.Temperature,
                         "tags": [
                             TAG.Point,
                             TAG.Air,
@@ -987,8 +994,8 @@ parameter_definitions = {
                         "parents": [BRICK.Temperature_Parameter, BRICK.Setpoint_Limit],
                         "subclasses": {
                             "Supply_Air_Temperature_Setpoint_Limit": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Supply_Air,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "parents": [BRICK.Setpoint_Limit],
                                 "aliases": [
                                     BRICK["Discharge_Air_Temperature_Setpoint_Limit"]
@@ -1004,8 +1011,8 @@ parameter_definitions = {
                                 ],
                                 "subclasses": {
                                     "Max_Supply_Air_Temperature_Setpoint_Limit": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "aliases": [
                                             BRICK[
                                                 "Max_Discharge_Air_Temperature_Setpoint_Limit"
@@ -1026,8 +1033,8 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Min_Supply_Air_Temperature_Setpoint_Limit": {
-                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
                                         "aliases": [
                                             BRICK[
                                                 "Min_Discharge_Air_Temperature_Setpoint_Limit"
@@ -1052,8 +1059,8 @@ parameter_definitions = {
                         },
                     },
                     "Air_Flow_Setpoint_Limit": {
-                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                         BRICK.hasSubstance: BRICK.Air,
+                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                         "parents": [BRICK.Setpoint_Limit],
                         "tags": [
                             TAG.Point,
@@ -1065,6 +1072,8 @@ parameter_definitions = {
                         ],
                         "subclasses": {
                             "Max_Air_Flow_Setpoint_Limit": {
+                                BRICK.hasSubstance: BRICK.Air,
+                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1076,6 +1085,8 @@ parameter_definitions = {
                                 ],
                             },
                             "Min_Air_Flow_Setpoint_Limit": {
+                                BRICK.hasSubstance: BRICK.Air,
+                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1090,12 +1101,16 @@ parameter_definitions = {
                     },
                     "Current_Limit": {
                         BRICK.hasQuantity: QUDTQK.ElectricCurrent,
+                        "parents": [BRICK.Setpoint_Limit],
                         "tags": [TAG.Point, TAG.Current, TAG.Limit, TAG.Parameter],
                     },
                     "Position_Limit": {
+                        BRICK.hasQuantity: QUDTQK.OpeningRatio,
+                        "parents": [BRICK.Setpoint_Limit],
                         "tags": [TAG.Point, TAG.Position, TAG.Limit],
                         "subclasses": {
                             "Max_Position_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.OpeningRatio,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1106,6 +1121,7 @@ parameter_definitions = {
                                 "parents": [BRICK.Max_Limit],
                             },
                             "Min_Position_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.OpeningRatio,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1118,8 +1134,8 @@ parameter_definitions = {
                         },
                     },
                     "Differential_Pressure_Setpoint_Limit": {
-                        BRICK.hasQuantity: QUDTQK.Pressure,
                         BRICK.isDifferential: Literal(True),
+                        BRICK.hasQuantity: QUDTQK.Pressure,
                         "parents": [BRICK.Setpoint_Limit],
                         "tags": [
                             TAG.Point,
@@ -1131,9 +1147,9 @@ parameter_definitions = {
                         ],
                         "subclasses": {
                             "Max_Chilled_Water_Differential_Pressure_Setpoint_Limit": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.hasSubstance: BRICK.Chilled_Water,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1147,9 +1163,9 @@ parameter_definitions = {
                                 ],
                             },
                             "Min_Chilled_Water_Differential_Pressure_Setpoint_Limit": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.hasSubstance: BRICK.Chilled_Water,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1163,9 +1179,9 @@ parameter_definitions = {
                                 ],
                             },
                             "Max_Hot_Water_Differential_Pressure_Setpoint_Limit": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.hasSubstance: BRICK.Hot_Water,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1179,9 +1195,9 @@ parameter_definitions = {
                                 ],
                             },
                             "Min_Hot_Water_Differential_Pressure_Setpoint_Limit": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.hasSubstance: BRICK.Hot_Water,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1197,8 +1213,6 @@ parameter_definitions = {
                         },
                     },
                     "Fresh_Air_Setpoint_Limit": {
-                        BRICK.hasSubstance: BRICK.Fresh_Air,
-                        "parents": [BRICK.Setpoint_Limit],
                         "tags": [
                             TAG.Point,
                             TAG.Fresh,
@@ -1208,7 +1222,6 @@ parameter_definitions = {
                         ],
                         "subclasses": {
                             "Min_Fresh_Air_Setpoint_Limit": {
-                                BRICK.hasSubstance: BRICK.Fresh_Air,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1220,7 +1233,6 @@ parameter_definitions = {
                                 "parents": [BRICK.Min_Limit],
                             },
                             "Max_Fresh_Air_Setpoint_Limit": {
-                                BRICK.hasSubstance: BRICK.Fresh_Air,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1255,6 +1267,7 @@ parameter_definitions = {
                         ],
                         "subclasses": {
                             "Min_Static_Pressure_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1266,6 +1279,7 @@ parameter_definitions = {
                                 ],
                             },
                             "Max_Static_Pressure_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1293,6 +1307,7 @@ parameter_definitions = {
                         "tags": [TAG.Point, TAG.Max, TAG.Limit, TAG.Parameter],
                         "subclasses": {
                             "Max_Speed_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.Speed,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1303,8 +1318,8 @@ parameter_definitions = {
                                 ],
                             },
                             "Max_Supply_Air_Static_Pressure_Setpoint_Limit": {
-                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                 BRICK.hasSubstance: BRICK.Supply_Air,
+                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                 "aliases": [
                                     BRICK[
                                         "Max_Discharge_Air_Static_Pressure_Setpoint_Limit"
@@ -1324,6 +1339,7 @@ parameter_definitions = {
                                 ],
                             },
                             "Max_Chilled_Water_Differential_Pressure_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1337,6 +1353,7 @@ parameter_definitions = {
                                 ],
                             },
                             "Max_Hot_Water_Differential_Pressure_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1362,6 +1379,7 @@ parameter_definitions = {
                                 ],
                                 "subclasses": {
                                     "Max_Supply_Air_Static_Pressure_Setpoint_Limit": {
+                                        BRICK.hasQuantity: QUDTQK.StaticPressure,
                                         "aliases": [
                                             BRICK[
                                                 "Max_Discharge_Air_Static_Pressure_Setpoint_Limit"
@@ -1395,7 +1413,6 @@ parameter_definitions = {
                             },
                             "Max_Air_Flow_Setpoint_Limit": {
                                 BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                BRICK.hasSubstance: BRICK.Air,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Max,
@@ -1407,8 +1424,8 @@ parameter_definitions = {
                                 ],
                                 "subclasses": {
                                     "Max_Outside_Air_Flow_Setpoint_Limit": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         BRICK.hasSubstance: BRICK.Outside_Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Max,
@@ -1421,9 +1438,9 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Max_Cooling_Supply_Air_Flow_Setpoint_Limit": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Cooling,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "aliases": [
                                             BRICK[
                                                 "Max_Cooling_Discharge_Air_Flow_Setpoint_Limit"
@@ -1443,10 +1460,10 @@ parameter_definitions = {
                                         ],
                                         "subclasses": {
                                             "Max_Occupied_Cooling_Supply_Air_Flow_Setpoint_Limit": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Occupied,
                                                 BRICK.ofProcess: BRICK.Cooling,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "aliases": [
                                                     BRICK[
                                                         "Max_Occupied_Cooling_Discharge_Air_Flow_Setpoint_Limit"
@@ -1467,10 +1484,10 @@ parameter_definitions = {
                                                 ],
                                             },
                                             "Max_Unoccupied_Cooling_Supply_Air_Flow_Setpoint_Limit": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Unoccupied,
                                                 BRICK.ofProcess: BRICK.Cooling,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "aliases": [
                                                     BRICK[
                                                         "Max_Unoccupied_Cooling_Discharge_Air_Flow_Setpoint_Limit"
@@ -1493,9 +1510,9 @@ parameter_definitions = {
                                         },
                                     },
                                     "Max_Heating_Supply_Air_Flow_Setpoint_Limit": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Heating,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "aliases": [
                                             BRICK[
                                                 "Max_Heating_Discharge_Air_Flow_Setpoint_Limit"
@@ -1515,10 +1532,10 @@ parameter_definitions = {
                                         ],
                                         "subclasses": {
                                             "Max_Occupied_Heating_Supply_Air_Flow_Setpoint_Limit": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Occupied,
                                                 BRICK.ofProcess: BRICK.Heating,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "aliases": [
                                                     BRICK[
                                                         "Max_Occupied_Heating_Discharge_Air_Flow_Setpoint_Limit"
@@ -1539,10 +1556,10 @@ parameter_definitions = {
                                                 ],
                                             },
                                             "Max_Unoccupied_Heating_Supply_Air_Flow_Setpoint_Limit": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Unoccupied,
                                                 BRICK.ofProcess: BRICK.Heating,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "aliases": [
                                                     BRICK[
                                                         "Max_Unoccupied_Heating_Discharge_Air_Flow_Setpoint_Limit"
@@ -1572,6 +1589,7 @@ parameter_definitions = {
                         "tags": [TAG.Point, TAG.Min, TAG.Limit, TAG.Parameter],
                         "subclasses": {
                             "Min_Speed_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.Speed,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1582,6 +1600,7 @@ parameter_definitions = {
                                 ],
                             },
                             "Min_Hot_Water_Differential_Pressure_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1595,6 +1614,7 @@ parameter_definitions = {
                                 ],
                             },
                             "Min_Chilled_Water_Differential_Pressure_Setpoint_Limit": {
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1608,8 +1628,8 @@ parameter_definitions = {
                                 ],
                             },
                             "Min_Supply_Air_Static_Pressure_Setpoint_Limit": {
-                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                 BRICK.hasSubstance: BRICK.Supply_Air,
+                                BRICK.hasQuantity: QUDTQK.StaticPressure,
                                 "aliases": [
                                     BRICK[
                                         "Min_Discharge_Air_Static_Pressure_Setpoint_Limit"
@@ -1652,6 +1672,7 @@ parameter_definitions = {
                                 ],
                                 "subclasses": {
                                     "Min_Supply_Air_Static_Pressure_Setpoint_Limit": {
+                                        BRICK.hasQuantity: QUDTQK.StaticPressure,
                                         "aliases": [
                                             BRICK[
                                                 "Min_Discharge_Air_Static_Pressure_Setpoint_Limit"
@@ -1674,7 +1695,6 @@ parameter_definitions = {
                             },
                             "Min_Air_Flow_Setpoint_Limit": {
                                 BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                BRICK.hasSubstance: BRICK.Air,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Min,
@@ -1686,8 +1706,8 @@ parameter_definitions = {
                                 ],
                                 "subclasses": {
                                     "Min_Outside_Air_Flow_Setpoint_Limit": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         BRICK.hasSubstance: BRICK.Outside_Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Min,
@@ -1700,9 +1720,9 @@ parameter_definitions = {
                                         ],
                                     },
                                     "Min_Cooling_Supply_Air_Flow_Setpoint_Limit": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Cooling,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "aliases": [
                                             BRICK[
                                                 "Min_Cooling_Discharge_Air_Flow_Setpoint_Limit"
@@ -1722,10 +1742,10 @@ parameter_definitions = {
                                         ],
                                         "subclasses": {
                                             "Min_Occupied_Cooling_Supply_Air_Flow_Setpoint_Limit": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Occupied,
                                                 BRICK.ofProcess: BRICK.Cooling,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "aliases": [
                                                     BRICK[
                                                         "Min_Occupied_Cooling_Discharge_Air_Flow_Setpoint_Limit"
@@ -1746,10 +1766,10 @@ parameter_definitions = {
                                                 ],
                                             },
                                             "Min_Unoccupied_Cooling_Supply_Air_Flow_Setpoint_Limit": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Unoccupied,
                                                 BRICK.ofProcess: BRICK.Cooling,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "aliases": [
                                                     BRICK[
                                                         "Min_Unoccupied_Cooling_Discharge_Air_Flow_Setpoint_Limit"
@@ -1772,9 +1792,9 @@ parameter_definitions = {
                                         },
                                     },
                                     "Min_Heating_Supply_Air_Flow_Setpoint_Limit": {
-                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                        BRICK.hasSubstance: BRICK.Supply_Air,
                                         BRICK.ofProcess: BRICK.Heating,
+                                        BRICK.hasSubstance: BRICK.Supply_Air,
+                                        BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                         "aliases": [
                                             BRICK[
                                                 "Min_Heating_Discharge_Air_Flow_Setpoint_Limit"
@@ -1794,10 +1814,10 @@ parameter_definitions = {
                                         ],
                                         "subclasses": {
                                             "Min_Occupied_Heating_Supply_Air_Flow_Setpoint_Limit": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Occupied,
                                                 BRICK.ofProcess: BRICK.Heating,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "aliases": [
                                                     BRICK[
                                                         "Min_Occupied_Heating_Discharge_Air_Flow_Setpoint_Limit"
@@ -1818,10 +1838,10 @@ parameter_definitions = {
                                                 ],
                                             },
                                             "Min_Unoccupied_Heating_Supply_Air_Flow_Setpoint_Limit": {
-                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
-                                                BRICK.hasSubstance: BRICK.Supply_Air,
                                                 BRICK.inMode: BRICK.Unoccupied,
                                                 BRICK.ofProcess: BRICK.Heating,
+                                                BRICK.hasSubstance: BRICK.Supply_Air,
+                                                BRICK.hasQuantity: QUDTQK.VolumeFlowRate,
                                                 "aliases": [
                                                     BRICK[
                                                         "Min_Unoccupied_Heating_Discharge_Air_Flow_Setpoint_Limit"

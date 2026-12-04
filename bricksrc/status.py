@@ -5,10 +5,6 @@ status_definitions = {
     "Status": {
         "tags": [TAG.Point, TAG.Status],
         "subclasses": {
-            # intermediate classes introduced by the Brick 2.0 point attribute work
-            "Reset_Status": {
-                "tags": [TAG.Point, TAG.Reset, TAG.Status],
-            },
             "Pump_Status": {
                 BRICK.ofEquipment: BRICK.Pump,
                 "tags": [TAG.Point, TAG.Status, TAG.Pump],
@@ -28,13 +24,13 @@ status_definitions = {
             "Damper_Position_Status": {
                 BRICK.ofEquipment: BRICK.Damper,
                 "tags": [TAG.Point, TAG.Damper, TAG.Position, TAG.Status],
-                BRICK.hasQuantity: BRICK.Position,
+                BRICK.hasQuantity: [BRICK.Position, QUDTQK.OpeningRatio],
             },
             "Direction_Status": {
                 BRICK.hasQuantity: BRICK.Direction,
                 "subclasses": {
                     "Motor_Direction_Status": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-Forward_Reverse"],
+                        # TODO(Brick 2.0): BRICK.hasEnumeration: BRICK["EnumerationKind-Forward_Reverse"],  # a point has a quantity or an enumeration, not both; 1.x has hasQuantity BRICK.Direction
                         BRICK.ofEquipment: BRICK.Motor,
                         "tags": [TAG.Point, TAG.Motor, TAG.Direction, TAG.Status],
                     },
@@ -104,12 +100,14 @@ status_definitions = {
             "Freeze_Status": {"tags": [TAG.Point, TAG.Freeze, TAG.Status]},
             "Hold_Status": {"tags": [TAG.Point, TAG.Hold, TAG.Status]},
             "Load_Shed_Status": {
-                BRICK.ofProcess: BRICK.Load_Shed,
                 "subclasses": {
+                    # intermediate class introduced by the Brick 2.0 point attribute work
+                    "Load_Shed_Reset_Status": {
+                        "tags": [TAG.Point, TAG.Load, TAG.Shed, TAG.Reset, TAG.Status],
+                    },
                     "Entering_Hot_Water_Temperature_Load_Shed_Status": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
                         BRICK.hasSubstance: BRICK.Entering_Hot_Water,
-                        BRICK.ofProcess: BRICK.Load_Shed,
+                        BRICK.hasQuantity: QUDTQK.Temperature,
                         "tags": [
                             TAG.Point,
                             TAG.Hot,
@@ -122,9 +120,8 @@ status_definitions = {
                         ],
                         "subclasses": {
                             "Entering_Medium_Temperature_Hot_Water_Temperature_Load_Shed_Status": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Entering_Medium_Temperature_Hot_Water,
-                                BRICK.ofProcess: BRICK.Load_Shed,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Medium,
@@ -141,9 +138,8 @@ status_definitions = {
                         },
                     },
                     "Leaving_Hot_Water_Temperature_Load_Shed_Status": {
-                        BRICK.hasQuantity: QUDTQK.Temperature,
                         BRICK.hasSubstance: BRICK.Leaving_Hot_Water,
-                        BRICK.ofProcess: BRICK.Load_Shed,
+                        BRICK.hasQuantity: QUDTQK.Temperature,
                         "tags": [
                             TAG.Point,
                             TAG.Hot,
@@ -156,9 +152,8 @@ status_definitions = {
                         ],
                         "subclasses": {
                             "Leaving_Medium_Temperature_Hot_Water_Temperature_Load_Shed_Status": {
-                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 BRICK.hasSubstance: BRICK.Leaving_Medium_Temperature_Hot_Water,
-                                BRICK.ofProcess: BRICK.Load_Shed,
+                                BRICK.hasQuantity: QUDTQK.Temperature,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Medium,
@@ -175,15 +170,13 @@ status_definitions = {
                         },
                     },
                     "Differential_Pressure_Load_Shed_Status": {
-                        BRICK.hasQuantity: QUDTQK.Pressure,
-                        BRICK.ofProcess: BRICK.Load_Shed,
                         BRICK.isDifferential: Literal(True),
+                        BRICK.hasQuantity: QUDTQK.Pressure,
                         "subclasses": {
                             "Medium_Temperature_Hot_Water_Differential_Pressure_Load_Shed_Status": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.hasSubstance: BRICK.Medium_Temperature_Hot_Water,
-                                BRICK.ofProcess: BRICK.Load_Shed,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Medium,
@@ -196,11 +189,10 @@ status_definitions = {
                                 ],
                                 "subclasses": {
                                     "Medium_Temperature_Hot_Water_Differential_Pressure_Load_Shed_Reset_Status": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.hasSubstance: BRICK.Medium_Temperature_Hot_Water,
-                                        BRICK.ofProcess: BRICK.Load_Shed,
                                         BRICK.isDifferential: Literal(True),
-                                        "parents": [BRICK.Reset_Status],
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
+                                        "parents": [BRICK.Load_Shed_Reset_Status],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Medium,
@@ -216,10 +208,9 @@ status_definitions = {
                                 },
                             },
                             "Chilled_Water_Differential_Pressure_Load_Shed_Status": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.hasSubstance: BRICK.Chilled_Water,
-                                BRICK.ofProcess: BRICK.Load_Shed,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Chilled,
@@ -232,11 +223,10 @@ status_definitions = {
                                 ],
                                 "subclasses": {
                                     "Chilled_Water_Differential_Pressure_Load_Shed_Reset_Status": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.hasSubstance: BRICK.Chilled_Water,
-                                        BRICK.ofProcess: BRICK.Load_Shed,
                                         BRICK.isDifferential: Literal(True),
-                                        "parents": [BRICK.Reset_Status],
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
+                                        "parents": [BRICK.Load_Shed_Reset_Status],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Chilled,
@@ -252,10 +242,9 @@ status_definitions = {
                                 },
                             },
                             "Hot_Water_Differential_Pressure_Load_Shed_Status": {
-                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 BRICK.hasSubstance: BRICK.Hot_Water,
-                                BRICK.ofProcess: BRICK.Load_Shed,
                                 BRICK.isDifferential: Literal(True),
+                                BRICK.hasQuantity: QUDTQK.Pressure,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Hot,
@@ -268,11 +257,10 @@ status_definitions = {
                                 ],
                                 "subclasses": {
                                     "Hot_Water_Differential_Pressure_Load_Shed_Reset_Status": {
-                                        BRICK.hasQuantity: QUDTQK.Pressure,
                                         BRICK.hasSubstance: BRICK.Hot_Water,
-                                        BRICK.ofProcess: BRICK.Load_Shed,
                                         BRICK.isDifferential: Literal(True),
-                                        "parents": [BRICK.Reset_Status],
+                                        BRICK.hasQuantity: QUDTQK.Pressure,
+                                        "parents": [BRICK.Load_Shed_Reset_Status],
                                         "tags": [
                                             TAG.Point,
                                             TAG.Hot,
@@ -321,9 +309,8 @@ status_definitions = {
                     },
                     "Zone_Air_Conditioning_Mode_Status": {
                         BRICK.hasEnumeration: BRICK[
-                            "EnumerationKind-Conditioning_Mode"
+                            "EnumerationKind-Air_Conditioning_Mode"
                         ],
-                        BRICK.hasSubstance: BRICK.Zone_Air,
                         "tags": [
                             TAG.Point,
                             TAG.Air,
@@ -334,14 +321,14 @@ status_definitions = {
                         ],
                     },
                     "Heating_Mode_Status": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                         BRICK.ofProcess: BRICK.Heating,
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                         "tags": [TAG.Point, TAG.Heat, TAG.Mode, TAG.Status],
                         "subclasses": {
                             "Occupied_Heating_Mode_Status": {
-                                BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                                 BRICK.inMode: BRICK.Occupied,
                                 BRICK.ofProcess: BRICK.Heating,
+                                BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Heat,
@@ -352,9 +339,9 @@ status_definitions = {
                                 "parents": [BRICK.Occupied_Mode_Status],
                             },
                             "Unoccupied_Heating_Mode_Status": {
-                                BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                                 BRICK.inMode: BRICK.Unoccupied,
                                 BRICK.ofProcess: BRICK.Heating,
+                                BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Heat,
@@ -367,14 +354,14 @@ status_definitions = {
                         },
                     },
                     "Cooling_Mode_Status": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                         BRICK.ofProcess: BRICK.Cooling,
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                         "tags": [TAG.Point, TAG.Cool, TAG.Mode, TAG.Status],
                         "subclasses": {
                             "Occupied_Cooling_Mode_Status": {
-                                BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                                 BRICK.inMode: BRICK.Occupied,
                                 BRICK.ofProcess: BRICK.Cooling,
+                                BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Cool,
@@ -385,9 +372,9 @@ status_definitions = {
                                 "parents": [BRICK.Occupied_Mode_Status],
                             },
                             "Unoccupied_Cooling_Mode_Status": {
-                                BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                                 BRICK.inMode: BRICK.Unoccupied,
                                 BRICK.ofProcess: BRICK.Cooling,
+                                BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                                 "tags": [
                                     TAG.Point,
                                     TAG.Cool,
@@ -400,13 +387,13 @@ status_definitions = {
                         },
                     },
                     "Occupied_Mode_Status": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                         BRICK.inMode: BRICK.Occupied,
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                         "tags": [TAG.Point, TAG.Occupied, TAG.Mode, TAG.Status],
                     },
                     "Unoccupied_Mode_Status": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                         BRICK.inMode: BRICK.Unoccupied,
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-Mode"],
                         "tags": [TAG.Point, TAG.Unoccupied, TAG.Mode, TAG.Status],
                     },
                     "Operating_Mode_Status": {
@@ -444,19 +431,19 @@ status_definitions = {
                 BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                 "subclasses": {
                     "Fan_On_Off_Status": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                         BRICK.ofEquipment: BRICK.Fan,
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                         "tags": [TAG.Point, TAG.Fan, TAG.On, TAG.Off, TAG.Status],
                         "parents": [BRICK.Fan_Status],
                     },
                     "Motor_On_Off_Status": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                         BRICK.ofEquipment: BRICK.Motor,
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                         "tags": [TAG.Point, TAG.Motor, TAG.On, TAG.Off, TAG.Status],
                     },
                     "Pump_On_Off_Status": {
-                        BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                         BRICK.ofEquipment: BRICK.Pump,
+                        BRICK.hasEnumeration: BRICK["EnumerationKind-On_Off"],
                         "tags": [TAG.Point, TAG.Pump, TAG.On, TAG.Off, TAG.Status],
                     },
                     "Locally_On_Off_Status": {
@@ -492,10 +479,10 @@ status_definitions = {
                         BRICK.hasEnumeration: BRICK["EnumerationKind-Start_Stop"],
                         "subclasses": {
                             "Cooling_Start_Stop_Status": {
+                                BRICK.ofProcess: BRICK.Cooling,
                                 BRICK.hasEnumeration: BRICK[
                                     "EnumerationKind-Start_Stop"
                                 ],
-                                BRICK.ofProcess: BRICK.Cooling,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Cool,
@@ -505,10 +492,10 @@ status_definitions = {
                                 ],
                             },
                             "Dehumidification_Start_Stop_Status": {
+                                BRICK.ofProcess: BRICK.Dehumidification,
                                 BRICK.hasEnumeration: BRICK[
                                     "EnumerationKind-Start_Stop"
                                 ],
-                                BRICK.ofProcess: BRICK.Dehumidification,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Dehumidification,
@@ -527,10 +514,10 @@ status_definitions = {
                                 ],
                             },
                             "Heating_Start_Stop_Status": {
+                                BRICK.ofProcess: BRICK.Heating,
                                 BRICK.hasEnumeration: BRICK[
                                     "EnumerationKind-Start_Stop"
                                 ],
-                                BRICK.ofProcess: BRICK.Heating,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Heat,
@@ -540,10 +527,10 @@ status_definitions = {
                                 ],
                             },
                             "Humidification_Start_Stop_Status": {
+                                BRICK.ofProcess: BRICK.Humidification,
                                 BRICK.hasEnumeration: BRICK[
                                     "EnumerationKind-Start_Stop"
                                 ],
-                                BRICK.ofProcess: BRICK.Humidification,
                                 "tags": [
                                     TAG.Point,
                                     TAG.Humidification,
@@ -557,7 +544,6 @@ status_definitions = {
                                 "tags": [TAG.Point, TAG.Run, TAG.Status],
                                 "subclasses": {
                                     "Run_Request_Status": {
-                                        BRICK.ofProcess: BRICK.Run,
                                         "tags": [
                                             TAG.Point,
                                             TAG.Request,
@@ -575,11 +561,11 @@ status_definitions = {
                 "parents": [BRICK.On_Status, BRICK.Off_Status],
             },
             "Off_Status": {
-                BRICK.hasEnumeration: BRICK["On_Off-Off"],
+                BRICK.hasEnumeration: BRICK["EnumerationKind-Off"],
                 "tags": [TAG.Point, TAG.Off, TAG.Status],
             },
             "On_Status": {
-                BRICK.hasEnumeration: BRICK["On_Off-On"],
+                BRICK.hasEnumeration: BRICK["EnumerationKind-On"],
                 "tags": [TAG.Point, TAG.On, TAG.Status],
             },
             "Overridden_Status": {
@@ -622,8 +608,8 @@ status_definitions = {
                 "tags": [TAG.Point, TAG.Stages, TAG.Status],
             },
             "System_Shutdown_Status": {
-                BRICK.hasEnumeration: BRICK["EnumerationKind-Shutdown"],
                 BRICK.ofSystem: BRICK.System,
+                BRICK.hasEnumeration: BRICK["EnumerationKind-Shutdown"],
                 "tags": [TAG.Point, TAG.System, TAG.Shutdown, TAG.Status],
                 "parents": [BRICK.System_Status],
             },
@@ -632,7 +618,6 @@ status_definitions = {
                 "tags": [TAG.Point, TAG.System, TAG.Status],
                 "subclasses": {
                     "Emergency_Air_Flow_System_Status": {
-                        BRICK.ofSystem: BRICK.Emergency_Air_Flow_System,
                         "tags": [
                             TAG.Point,
                             TAG.Emergency,
