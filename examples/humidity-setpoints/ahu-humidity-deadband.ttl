@@ -1,0 +1,38 @@
+# AHU with a cooling coil, a humidifier, a supply air humidity sensor, and
+# humidifying and dehumidifying supply air humidity setpoints.
+@prefix : <http://example.com/ahu-humidity-deadband#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+<http://example.com/ahu-humidity-deadband> a owl:Ontology ;
+    owl:imports <https://brickschema.org/schema/1.5/Brick> .
+
+:ahu a brick:Air_Handling_Unit ;
+    brick:hasPart :cooling-coil, :humidifier ;
+    brick:hasPoint
+        :supply-air-humidity,
+        :supply-air-humidifying-setpoint,
+        :supply-air-dehumidifying-setpoint .
+
+:cooling-coil a brick:Cooling_Coil ;
+    brick:hasPoint :dehumidify-command .
+
+:humidifier a brick:Humidifier ;
+    brick:hasPoint :humidify-command .
+
+:supply-air-humidity a brick:Supply_Air_Humidity_Sensor ;
+    brick:hasUnit unit:PERCENT_RH .
+
+:supply-air-humidifying-setpoint a brick:Humidifying_Supply_Air_Humidity_Setpoint ;
+    rdfs:label "Supply air humidity low limit (humidify below)" ;
+    brick:hasUnit unit:PERCENT_RH .
+
+:supply-air-dehumidifying-setpoint a brick:Dehumidifying_Supply_Air_Humidity_Setpoint ;
+    rdfs:label "Supply air humidity high limit (dehumidify above)" ;
+    brick:hasUnit unit:PERCENT_RH .
+
+:dehumidify-command a brick:Dehumidify_Command .
+
+:humidify-command a brick:Humidify_Command .
