@@ -627,16 +627,20 @@ bsh:AddDefaultEVSEChargerDirection a sh:NodeShape ;
         sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
         sh:construct """
         CONSTRUCT {
-            $this brick:electricVehicleChargerDirectionality [ brick:value "unidirectional"^^xsd:string ]
+            $this brick:electricVehicleChargerDirectionality ?value .
+            ?value brick:value "unidirectional"^^xsd:string .
         } WHERE {
             $this rdf:type brick:Electric_Vehicle_Charging_Station .
+            # a skolem IRI rather than a fresh blank node, which reasoners such as
+            # shifty reject because it can prevent fixpoint termination
+            BIND(IRI(CONCAT("urn:skolem:", STRUUID())) AS ?value)
             # the station has no directionality of its own...
             FILTER NOT EXISTS {
                 $this brick:electricVehicleChargerDirectionality ?direction .
             }
             # ...and none of its ports has one either
             FILTER NOT EXISTS {
-                $this brick:hasPart ?port .
+                $this (brick:hasPart|rec:includes) ?port .
                 ?port a brick:Electric_Vehicle_Charging_Port .
                 ?port brick:electricVehicleChargerDirectionality ?other_direction .
             }
@@ -645,7 +649,8 @@ bsh:AddDefaultEVSEChargerDirection a sh:NodeShape ;
     ] ;
 .
 
-# inherit the directionality of the EVSE charger to the ports
+# inherit the directionality of the EVSE charger to the ports, whether the ports
+# are attached with brick:hasPart or rec:includes
 bsh:InheritEVSEChargerDirection a sh:NodeShape ;
     sh:targetClass brick:Electric_Vehicle_Charging_Port ;
     sh:rule [
@@ -657,7 +662,7 @@ bsh:InheritEVSEChargerDirection a sh:NodeShape ;
         } WHERE {
             # the station this port is part of, and its directionality...
             $this rdf:type brick:Electric_Vehicle_Charging_Port .
-            $this brick:isPartOf ?charger .
+            $this (brick:isPartOf|^rec:includes) ?charger .
             ?charger a brick:Electric_Vehicle_Charging_Station .
             ?charger brick:electricVehicleChargerDirectionality ?direction .
             # ...unless the port declares its own
