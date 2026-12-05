@@ -789,6 +789,50 @@ setpoint_definitions = {
                             TAG.Supply,
                             TAG.Discharge,
                         ],
+                        "subclasses": {
+                            "Humidifying_Supply_Air_Humidity_Setpoint": {
+                                "parents": [BRICK.Humidifying_Humidity_Setpoint],
+                                "tags": [
+                                    TAG.Point,
+                                    TAG.Humidity,
+                                    TAG.Setpoint,
+                                    TAG.Air,
+                                    TAG.Supply,
+                                    TAG.Discharge,
+                                    TAG.Humidify,
+                                ],
+                            },
+                            "Dehumidifying_Supply_Air_Humidity_Setpoint": {
+                                "parents": [BRICK.Dehumidifying_Humidity_Setpoint],
+                                "tags": [
+                                    TAG.Point,
+                                    TAG.Humidity,
+                                    TAG.Setpoint,
+                                    TAG.Air,
+                                    TAG.Supply,
+                                    TAG.Discharge,
+                                    TAG.Dehumidify,
+                                ],
+                            },
+                        },
+                    },
+                    "Humidifying_Humidity_Setpoint": {
+                        BRICK.hasQuantity: QUDTQK.RelativeHumidity,
+                        "tags": [
+                            TAG.Point,
+                            TAG.Humidity,
+                            TAG.Setpoint,
+                            TAG.Humidify,
+                        ],
+                    },
+                    "Dehumidifying_Humidity_Setpoint": {
+                        BRICK.hasQuantity: QUDTQK.RelativeHumidity,
+                        "tags": [
+                            TAG.Point,
+                            TAG.Humidity,
+                            TAG.Setpoint,
+                            TAG.Dehumidify,
+                        ],
                     },
                 },
             },
