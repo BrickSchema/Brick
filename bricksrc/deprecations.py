@@ -1,4 +1,5 @@
 from .namespaces import BRICK, RDFS, SKOS, A, QUDTQK, REC
+from .quantities import SPEED_QUANTITY_KINDS
 
 deprecations = {
     BRICK.Speed_Status: {
@@ -699,6 +700,26 @@ deprecations = {
         "version": "1.6.0",
         "mitigation_message": "Brick-defined quantity 'Occupancy_Count' is deprecated. Use QUDT quantitykind:Population directly.",
         "replace_with": QUDTQK.Population,
+    },
+    BRICK.Speed: {
+        "version": "1.6.0",
+        "mitigation_message": "Use QUDT quantitykind:Speed or quantitykind:LinearVelocity for linear motion, quantitykind:AngularVelocity for angle per time, or quantitykind:RotationalFrequency for revolutions per time.",
+        "replace_with": SPEED_QUANTITY_KINDS,
+    },
+    BRICK.Linear_Speed: {
+        "version": "1.6.0",
+        "mitigation_message": "Brick-defined quantity 'Linear_Speed' is deprecated. Use QUDT quantitykind:LinearVelocity directly.",
+        "replace_with": QUDTQK.LinearVelocity,
+    },
+    BRICK.Rotational_Speed: {
+        "version": "1.6.0",
+        "mitigation_message": "Brick-defined quantity 'Rotational_Speed' is deprecated. Use QUDT quantitykind:AngularVelocity directly.",
+        "replace_with": QUDTQK.AngularVelocity,
+    },
+    BRICK.Volume: {
+        "version": "1.6.0",
+        "mitigation_message": "Brick-defined quantity 'Volume' is deprecated. Use QUDT quantitykind:Volume directly.",
+        "replace_with": QUDTQK.Volume,
     },
     BRICK.Time: {
         "version": "1.4.4",

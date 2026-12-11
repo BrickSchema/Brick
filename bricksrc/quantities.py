@@ -4,6 +4,13 @@ from .namespaces import SKOS, RDFS, BRICK, QUDTQK, QUDTDV, QUDT, UNIT, XSD
 from .env import env
 from .ontology import ontology_imports
 
+# QUDT lists complementary units on these kinds, such as Beaufort and knots
+# for linear speed, and radians per second and revolutions per minute for rotation.
+LINEAR_SPEED_QUANTITY_KINDS = [QUDTQK.Speed, QUDTQK.LinearVelocity]
+ROTATIONAL_SPEED_QUANTITY_KINDS = [QUDTQK.AngularVelocity, QUDTQK.RotationalFrequency]
+SPEED_QUANTITY_KINDS = LINEAR_SPEED_QUANTITY_KINDS + ROTATIONAL_SPEED_QUANTITY_KINDS
+SPEED_CONTROL_QUANTITY_KINDS = SPEED_QUANTITY_KINDS + [QUDTQK.SpeedRatio]
+
 g = Graph()
 env.import_graph(g, ontology_imports["unit"])
 env.import_graph(g, ontology_imports["quantitykind"])
@@ -389,43 +396,28 @@ quantity_definitions = {
         RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
         SKOS.broader: QUDTQK.Irradiance,
     },
+    # Retain the deprecated speed identifiers and their unit lookups for existing models.
     "Speed": {
-        BRICK.hasQUDTReference: QUDTQK["Speed"],
+        BRICK.hasQUDTReference: QUDTQK.Speed,
         QUDT.hasDimensionVector: QUDTDV["A0E0L1I0M0H0T-1D0"],
         SKOS.narrower: {
             "Linear_Speed": {
-                QUDT.applicableUnit: [
-                    UNIT["M-PER-HR"],
-                    UNIT["KiloM-PER-HR"],
-                    UNIT["FT-PER-HR"],
-                    UNIT["MI-PER-HR"],
-                    UNIT["M-PER-SEC"],
-                    UNIT["KiloM-PER-SEC"],
-                    UNIT["FT-PER-SEC"],
-                    UNIT["MI-PER-SEC"],
-                ],
+                BRICK.hasQUDTReference: QUDTQK.LinearVelocity,
                 SKOS.definition: Literal(
                     "Speed in one dimension (linear)",
                 ),
                 QUDT.hasDimensionVector: QUDTDV["A0E0L1I0M0H0T-1D0"],
                 RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-                SKOS.broader: QUDTQK.Speed,
+                SKOS.broader: QUDTQK.LinearVelocity,
             },
             "Rotational_Speed": {
-                QUDT.applicableUnit: [
-                    UNIT["RAD-PER-HR"],
-                    UNIT["RAD-PER-SEC"],
-                    UNIT["RAD-PER-MIN"],
-                    UNIT["DEG-PER-HR"],
-                    UNIT["DEG-PER-MIN"],
-                    UNIT["DEG-PER-SEC"],
-                ],
+                BRICK.hasQUDTReference: QUDTQK.AngularVelocity,
                 SKOS.definition: Literal(
                     "Rotational speed",
                 ),
-                QUDT.hasDimensionVector: QUDTDV["A0E0L1I0M0H0T-1D0"],
+                QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H0T-1D0"],
                 RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-                SKOS.broader: [QUDTQK.Speed, QUDTQK.Frequency],
+                SKOS.broader: [QUDTQK.AngularVelocity, QUDTQK.RotationalFrequency],
             },
         },
     },
@@ -459,8 +451,7 @@ quantity_definitions = {
     },
     # TODO: https://ci.mines-stetienne.fr/seas/WeatherOntology-0.9#AirTemperature ?
     "Volume": {
-        BRICK.hasQUDTReference: QUDTQK["Volume"],
-        QUDT.applicableUnit: [UNIT["M3"], UNIT["FT3"], UNIT["IN3"], UNIT["YD3"]],
+        BRICK.hasQUDTReference: QUDTQK.Volume,
         QUDT.hasDimensionVector: QUDTDV["A0E0L3I0M0H0T0D0"],
     },
 }

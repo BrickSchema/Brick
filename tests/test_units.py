@@ -151,6 +151,34 @@ def test_occupancy_count_uses_qudt_population(brick_with_imports):
     assert (BRICK.Occupancy_Count, OWL.deprecated, Literal(True)) in g
 
 
+def test_speed_and_volume_quantity_replacements(brick_with_imports):
+    g = brick_with_imports
+    expected_speed_kinds = {
+        QUDTQK.Speed,
+        QUDTQK.LinearVelocity,
+        QUDTQK.AngularVelocity,
+        QUDTQK.RotationalFrequency,
+    }
+    assert set(g.objects(BRICK.Speed_Sensor, BRICK.hasQuantity)) == expected_speed_kinds
+    assert set(g.objects(BRICK.Speed, BRICK.isReplacedBy)) == expected_speed_kinds
+    for quantity, replacement in {
+        BRICK.Linear_Speed: QUDTQK.LinearVelocity,
+        BRICK.Rotational_Speed: QUDTQK.AngularVelocity,
+        BRICK.Volume: QUDTQK.Volume,
+    }.items():
+        assert (quantity, OWL.deprecated, Literal(True)) in g
+        assert (quantity, BRICK.isReplacedBy, replacement) in g
+        assert set(g.objects(quantity, QUDT.hasDimensionVector)) == set(
+            g.objects(replacement, QUDT.hasDimensionVector)
+        )
+        assert set(g.objects(quantity, QUDT.applicableUnit)) == set(
+            g.objects(replacement, QUDT.applicableUnit)
+        )
+    assert {UNIT.BFT, UNIT["KiloM-PER-HR"], UNIT["RAD-PER-SEC"]} <= set(
+        g.objects(BRICK.Speed, QUDT.applicableUnit)
+    )
+
+
 def test_issue_758_point_quantity_updates(brick_with_imports):
     g = brick_with_imports
     expected = {

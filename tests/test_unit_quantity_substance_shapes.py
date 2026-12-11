@@ -36,6 +36,16 @@ VALID_CASES = {
         "a brick:Occupancy_Count_Sensor ; brick:hasQuantity brick:Occupancy_Count ; "
         "brick:hasUnit unit:COUNT"
     ),
+    "wind_speed_kph": "a brick:Wind_Speed_Sensor ; brick:hasUnit unit:KiloM-PER-HR",
+    "wind_speed_beaufort": "a brick:Wind_Speed_Sensor ; brick:hasUnit unit:BFT",
+    "motor_speed_rpm": "a brick:Motor_Speed_Sensor ; brick:hasUnit unit:REV-PER-MIN",
+    "motor_speed_rad_per_sec": "a brick:Motor_Speed_Sensor ; brick:hasUnit unit:RAD-PER-SEC",
+    "legacy_motor_speed": (
+        "a brick:Motor_Speed_Sensor ; brick:hasQuantity brick:Speed ; "
+        "brick:hasUnit unit:RAD-PER-SEC"
+    ),
+    "fan_speed_percent": "a brick:Fan_Speed_Command ; brick:hasUnit unit:PERCENT",
+    "speed_setpoint_percent": "a brick:Speed_Setpoint ; brick:hasUnit unit:PERCENT",
     "power_cycle_count_num": "a brick:Power_Cycle_Count_Sensor ; brick:hasUnit unit:NUM",
     "rh_percent_rh": "a brick:Relative_Humidity_Sensor ; brick:hasUnit unit:PERCENT_RH",
     # instance quantity kind refines/matches the one on the class
@@ -65,6 +75,18 @@ INVALID_CASES = {
     "occupancy_count_percent": (
         "a brick:Occupancy_Count_Sensor ; brick:hasUnit unit:PERCENT",
         "PointUnitIsCompatibleWithQuantityKind",
+    ),
+    "wind_speed_rpm": (
+        "a brick:Wind_Speed_Sensor ; brick:hasUnit unit:REV-PER-MIN",
+        "PointUnitIsCompatibleWithQuantityKind",
+    ),
+    "motor_speed_m_per_sec": (
+        "a brick:Motor_Speed_Sensor ; brick:hasUnit unit:M-PER-SEC",
+        "PointUnitIsCompatibleWithQuantityKind",
+    ),
+    "motor_speed_linear_quantity": (
+        "a brick:Motor_Speed_Sensor ; brick:hasQuantity qudtqk:LinearVelocity",
+        "PointAnnotationMatchesClassAnnotation",
     ),
     # Same-dimension mismatches: the shape accepts only applicable units, never
     # merely a shared dimension vector. unit:LUX measures illuminance, not

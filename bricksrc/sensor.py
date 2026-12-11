@@ -1,5 +1,10 @@
 from rdflib import Literal
 from .namespaces import BRICK, TAG, OWL, RDFS, QUDT, QUDTQK
+from .quantities import (
+    LINEAR_SPEED_QUANTITY_KINDS,
+    ROTATIONAL_SPEED_QUANTITY_KINDS,
+    SPEED_QUANTITY_KINDS,
+)
 
 sensor_definitions = {
     "Sensor": {
@@ -1537,17 +1542,18 @@ sensor_definitions = {
             },
             "Speed_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Speed],
-                BRICK.hasQuantity: BRICK.Speed,
+                BRICK.hasQuantity: SPEED_QUANTITY_KINDS,
                 "subclasses": {
                     "Differential_Speed_Sensor": {
                         "tags": [TAG.Point, TAG.Sensor, TAG.Speed, TAG.Differential],
                     },
                     "Motor_Speed_Sensor": {
                         "tags": [TAG.Point, TAG.Motor, TAG.Speed, TAG.Sensor],
+                        BRICK.hasQuantity: ROTATIONAL_SPEED_QUANTITY_KINDS,
                     },
                     "Wind_Speed_Sensor": {
                         "tags": [TAG.Point, TAG.Sensor, TAG.Speed, TAG.Wind],
-                        BRICK.hasQuantity: BRICK.Linear_Speed,
+                        BRICK.hasQuantity: LINEAR_SPEED_QUANTITY_KINDS,
                     },
                 },
             },

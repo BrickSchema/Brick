@@ -1,6 +1,7 @@
 from brickschema import Graph
 from rdflib import Namespace, Literal, XSD
 from brickschema.namespaces import BRICK, A, REF, REC
+from bricksrc.namespaces import UNIT
 
 EX = Namespace("urn:ex:")
 
@@ -67,6 +68,17 @@ def test_entity_property_type_inference(brick_with_imports):
     assert len(res) == 1
 
 
+def test_volume_property_accepts_qudt_units(brick_with_imports):
+    g = Graph()
+    g.add((EX.tank, A, BRICK.Tank))
+    g.add((EX.tank, BRICK.volume, EX.capacity))
+    g.add((EX.capacity, BRICK.value, Literal(450)))
+    g.add((EX.capacity, BRICK.hasUnit, UNIT.L))
+
+    valid, _, report = g.validate(extra_graphs=[brick_with_imports])
+    assert valid, report
+
+
 def test_last_known_value(brick_with_imports):
     g = Graph()
     EX = Namespace("urn:ex#")
@@ -100,6 +112,27 @@ def test_last_known_value(brick_with_imports):
     )
     valid, _, report = g.validate(extra_graphs=[brick_with_imports])
     assert not valid, report
+
+
+def test_motor_speed_angular_velocity_observation(brick_with_imports):
+    g = Graph()
+    g.add((EX.motor_speed, A, BRICK.Motor_Speed_Sensor))
+    g.add((EX.motor_speed, BRICK.lastKnownValue, EX.motor_reading))
+    g.add((EX.motor_reading, A, REC.AngularVelocityObservation))
+    g.add((EX.motor_reading, REC.sourcePoint, EX.motor_speed))
+    g.add(
+        (
+            EX.motor_reading,
+            BRICK.timestamp,
+            Literal("2020-01-01T00:00:00Z", datatype=XSD.dateTime),
+        )
+    )
+    value = Literal(12.0, datatype=XSD.double)
+    g.add((EX.motor_reading, BRICK.value, value))
+    g.add((EX.motor_reading, REC.value, value))
+
+    valid, _, report = g.validate(extra_graphs=[brick_with_imports])
+    assert valid, report
 
 
 def test_external_reference_rules(brick_with_imports):

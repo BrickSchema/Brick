@@ -503,7 +503,7 @@ shape_properties = {
             BRICK.value: {SH.minCount: Literal(1), SH.maxCount: Literal(1)},
         },
     },
-    BSH.VolumeShape: {"units": [UNIT.FT3, UNIT.M3], "datatype": BSH.NumericValue},
+    BSH.VolumeShape: {"unitsFromQuantity": QUDTQK.Volume, "datatype": BSH.NumericValue},
     BSH.ElectricalComplexPowerShape: {"values": ["real", "reactive", "apparent"]},
     BSH.ElectricalFlowShape: {"values": ["import", "export", "net", "absolute"]},
     BSH.PhasesShape: {"values": ["A", "B", "C", "AB", "BC", "AC", "ABC"]},
