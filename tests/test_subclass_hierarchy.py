@@ -38,3 +38,18 @@ def test_cycles():
         for s, o in res2:
             loops.add("%s -> subClassOf -> %s" % (minify(s), minify(o)))
     assert len(loops) == 0, f"Loops found in the class hierarchy! {loops}"
+
+
+def test_domestic_hot_water_circulator_is_distinct_from_hydronic_pumps():
+    domestic_parents = set(
+        g.transitive_objects(BRICK.Domestic_Hot_Water_Circulator_Pump, RDFS.subClassOf)
+    )
+    hydronic_parents = set(
+        g.transitive_objects(BRICK.Hot_Water_Circulator_Pump, RDFS.subClassOf)
+    )
+
+    assert BRICK.Circulator_Pump in domestic_parents & hydronic_parents
+    assert BRICK.Water_Pump in domestic_parents & hydronic_parents
+    assert BRICK.Hot_Water_Pump in hydronic_parents
+    assert BRICK.Hot_Water_Pump not in domestic_parents
+    assert BRICK.Hot_Water_Circulator_Pump not in domestic_parents
