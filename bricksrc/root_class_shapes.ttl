@@ -171,6 +171,148 @@ bsh:hasHotColdDeck
     ] ;
 .
 
+# Checks the ontology itself: the point attributes on every non-deprecated,
+# non-alias Point *class* follow the Brick 2.0 point attribute table
+# (bricksrc/points.csv). Each group of columns in that table allows at most one
+# value; Brick 1.x classes may carry several values for hasQuantity and
+# hasSubstance. These values must be compatible except for the explicit
+# linear and rotational alternatives on generic speed classes.
+bsh:PointClassAttributesShape a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
+        sh:select """
+            PREFIX brick: <https://brickschema.org/schema/Brick#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            PREFIX qudt: <http://qudt.org/schema/qudt/>
+            SELECT DISTINCT ?this WHERE {
+                ?this rdfs:subClassOf+ brick:Point .
+                FILTER NOT EXISTS { ?this owl:deprecated true }
+                FILTER NOT EXISTS { ?this brick:aliasOf ?canonical }
+            }
+        """
+    ] ;
+    sh:property [
+        sh:path brick:inMode ;
+        sh:maxCount 1 ;
+        sh:class brick:Mode ;
+        sh:message "A point class has at most one brick:inMode, which must be a brick:Mode." ;
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( brick:ofSystem brick:ofEquipment brick:ofProcess ) ] ;
+        sh:maxCount 1 ;
+        sh:message "A point class has at most one of brick:ofSystem, brick:ofEquipment and brick:ofProcess." ;
+    ] ;
+    sh:property [
+        sh:path brick:ofSystem ;
+        sh:node [ sh:property [ sh:path [ sh:zeroOrMorePath rdfs:subClassOf ] ; sh:hasValue brick:System ] ] ;
+        sh:message "The value of brick:ofSystem must be a brick:System class." ;
+    ] ;
+    sh:property [
+        sh:path brick:ofEquipment ;
+        sh:node [ sh:property [ sh:path [ sh:zeroOrMorePath rdfs:subClassOf ] ; sh:hasValue brick:Equipment ] ] ;
+        sh:message "The value of brick:ofEquipment must be a brick:Equipment class." ;
+    ] ;
+    sh:property [
+        sh:path brick:ofProcess ;
+        sh:class brick:Process ;
+        sh:message "The value of brick:ofProcess must be a brick:Process." ;
+    ] ;
+    sh:property [
+        sh:path brick:hasPhenomenon ;
+        sh:maxCount 1 ;
+        sh:class brick:Phenomenon ;
+        sh:message "A point class has at most one brick:hasPhenomenon, which must be a brick:Phenomenon." ;
+    ] ;
+    sh:property [
+        sh:path brick:ofConstituent ;
+        sh:maxCount 1 ;
+        sh:class brick:Substance ;
+        sh:message "A point class has at most one brick:ofConstituent, which must be a brick:Substance." ;
+    ] ;
+    sh:property [
+        sh:path brick:isDifferential ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+        sh:message "A point class has at most one brick:isDifferential, which must be a boolean." ;
+    ] ;
+    sh:property [
+        sh:path brick:hasEnumeration ;
+        sh:maxCount 1 ;
+        sh:class brick:EnumerationKind ;
+        sh:message "A point class has at most one brick:hasEnumeration, which must be a brick:EnumerationKind." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A point class has a brick:hasQuantity or a brick:hasEnumeration, not both." ;
+        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
+        sh:select """
+            PREFIX brick: <https://brickschema.org/schema/Brick#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            PREFIX qudt: <http://qudt.org/schema/qudt/>
+            SELECT $this ?value WHERE {
+                $this brick:hasEnumeration ?value .
+                $this brick:hasQuantity ?quantity .
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        # dimensionless quantities (ratios, counts) are not constrained
+        sh:message "Dimensioned brick:hasQuantity values of a point class must share a dimension vector, except for linear and rotational alternatives on generic speed classes." ;
+        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
+        sh:select """
+            PREFIX brick: <https://brickschema.org/schema/Brick#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            PREFIX qudt: <http://qudt.org/schema/qudt/>
+            PREFIX qk: <http://qudt.org/vocab/quantitykind/>
+            SELECT $this ?value WHERE {
+                $this brick:hasQuantity ?value, ?other .
+                ?value qudt:hasDimensionVector ?dim .
+                ?other qudt:hasDimensionVector ?otherdim .
+                FILTER (?dim != ?otherdim)
+                FILTER (?dim != <http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T0D1>)
+                FILTER (?otherdim != <http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T0D1>)
+                FILTER NOT EXISTS {
+                    $this rdfs:subClassOf* ?speedClass .
+                    FILTER (?speedClass IN (
+                        brick:Speed_Sensor, brick:Speed_Command, brick:Speed_Setpoint,
+                        brick:Speed_Reset_Command, brick:Differential_Speed_Setpoint
+                    ))
+                    FILTER (?value IN (qk:Speed, qk:LinearVelocity, qk:AngularVelocity, qk:RotationalFrequency))
+                    FILTER (?other IN (qk:Speed, qk:LinearVelocity, qk:AngularVelocity, qk:RotationalFrequency))
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "All brick:hasSubstance values of a non-differential point class must be broader or narrower than each other." ;
+        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
+        sh:select """
+            PREFIX brick: <https://brickschema.org/schema/Brick#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            PREFIX qudt: <http://qudt.org/schema/qudt/>
+            SELECT $this ?value WHERE {
+                $this brick:hasSubstance ?value, ?other .
+                FILTER (?value != ?other)
+                FILTER NOT EXISTS { $this brick:isDifferential true }
+                FILTER NOT EXISTS { ?value skos:broader+ ?other }
+                FILTER NOT EXISTS { ?other skos:broader+ ?value }
+                FILTER NOT EXISTS { ?value owl:sameAs|^owl:sameAs ?other }
+            }
+        """ ;
+    ] ;
+.
+
 # brick:Collection is being phased out in favor of rec:Collection, but we keep it for backward compatibility.
 # This is not deprecated because it is a 'root' class and we don't want to break existing data. It is not recommended to use this class in new data;
 # use rec:Collection instead and its subclasses for grouping.

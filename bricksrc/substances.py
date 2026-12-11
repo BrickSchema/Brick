@@ -52,6 +52,7 @@ substances = {
                     "Water": {
                         SKOS.narrower: {
                             "Deionized_Water": {},
+                            "Rain": {},
                             "Bypass_Water": {},
                             "Chilled_Water": {
                                 SKOS.narrower: {

@@ -55,6 +55,12 @@ from bricksrc.equipment import (
     safety_subclasses,
 )
 from bricksrc.substances import substances
+from bricksrc.point_attributes import (
+    phenomena,
+    processes,
+    modes,
+    enumeration_kinds,
+)
 from bricksrc.relationships import relationships
 from bricksrc.quantities import quantity_definitions, get_units
 from bricksrc.entity_properties import entity_properties, get_shapes
@@ -963,6 +969,20 @@ define_concept_hierarchy(substances, [BRICK.Substance])
 
 # this defines the SKOS-based concept hierarchy for BRICK Quantities
 define_concept_hierarchy(quantity_definitions, [BRICK.Quantity])
+
+# concepts used as values of the point attribute relationships
+# (hasPhenomenon, ofProcess, inMode, hasEnumeration)
+for typeclass, label, concepts in [
+    (BRICK.Phenomenon, "Phenomenon", phenomena),
+    (BRICK.Process, "Process", processes),
+    (BRICK.Mode, "Mode", modes),
+    (BRICK.EnumerationKind, "Enumeration Kind", enumeration_kinds),
+]:
+    G.add((typeclass, A, OWL.Class))
+    G.add((typeclass, A, SH.NodeShape))
+    G.add((typeclass, RDFS.subClassOf, SKOS.Concept))
+    G.add((typeclass, RDFS.label, Literal(label, lang="en")))
+    define_concept_hierarchy(concepts, [typeclass])
 
 # add any missing skos:narrower implied by skos:broader where the subject
 # is defined by the Brick ontology
