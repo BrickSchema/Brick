@@ -11,6 +11,7 @@ import brickschema
 prefixes = """
 @prefix brick: <https://brickschema.org/schema/Brick#> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix qudtqk: <http://qudt.org/vocab/quantitykind/> .
 @prefix : <http://example.com/test#> .
 """
@@ -43,6 +44,10 @@ VALID_CASES = {
     "legacy_motor_speed": (
         "a brick:Motor_Speed_Sensor ; brick:hasQuantity brick:Speed ; "
         "brick:hasUnit unit:RAD-PER-SEC"
+    ),
+    "motor_speed_one_quantity_two_predicates": (
+        "a brick:Motor_Speed_Sensor ; brick:hasQuantity qudtqk:AngularVelocity ; "
+        "qudt:hasQuantityKind qudtqk:AngularVelocity"
     ),
     "fan_speed_percent": "a brick:Fan_Speed_Command ; brick:hasUnit unit:PERCENT",
     "speed_setpoint_percent": "a brick:Speed_Setpoint ; brick:hasUnit unit:PERCENT",
@@ -87,6 +92,16 @@ INVALID_CASES = {
     "motor_speed_linear_quantity": (
         "a brick:Motor_Speed_Sensor ; brick:hasQuantity qudtqk:LinearVelocity",
         "PointAnnotationMatchesClassAnnotation",
+    ),
+    "motor_speed_two_quantities": (
+        "a brick:Motor_Speed_Sensor ; brick:hasQuantity "
+        "qudtqk:AngularVelocity, qudtqk:RotationalFrequency",
+        "PointHasAtMostOneQuantityKind",
+    ),
+    "motor_speed_two_quantities_across_predicates": (
+        "a brick:Motor_Speed_Sensor ; brick:hasQuantity brick:Speed ; "
+        "qudt:hasQuantityKind qudtqk:RotationalFrequency",
+        "PointHasAtMostOneQuantityKind",
     ),
     # Same-dimension mismatches: the shape accepts only applicable units, never
     # merely a shared dimension vector. unit:LUX measures illuminance, not
@@ -149,6 +164,7 @@ INVALID_CASES = {
 }
 
 SHAPE_NAMES = [
+    "PointHasAtMostOneQuantityKind",
     "PointUnitIsCompatibleWithQuantityKind",
     "PointAnnotationMatchesClassAnnotation",
 ]

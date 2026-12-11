@@ -27,6 +27,10 @@ relationships = {
             "Relates a deprecated Brick entity to the Brick entity or QUDT quantity kind that replaces it.",
             lang="en",
         ),
+        RDFS.comment: Literal(
+            "When a term has multiple replacements, the targets are alternatives. Use the model context to choose one before migrating data.",
+            lang="en",
+        ),
         "range": [BRICK.Entity, QUDT.QuantityKind],
         "domain": BRICK.Entity,
     },

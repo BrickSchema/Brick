@@ -268,7 +268,9 @@ bsh:DeprecationRule
     sh:targetSubjectsOf brick:deprecation ;
 .
 
-# An instance of a deprecated class also gets the class that replaces it
+# An instance of a deprecated class also gets its single replacement class.
+# TODO: Consumers that automatically migrate Brick data via brick:isReplacedBy
+# must resolve split terms using context before choosing a replacement.
 bsh:DeprecationInferenceForInstancesRule
     a  sh:NodeShape ;
 sh:rule [ a sh:SPARQLRule ;
@@ -280,8 +282,12 @@ WHERE {
 # the entity has a deprecated class...
 $this a ?class .
 ?class owl:deprecated true .
-# ...which names a replacement the entity does not already have
+# ...which names exactly one replacement the entity does not already have
 ?class brick:isReplacedBy ?newClass .
+FILTER NOT EXISTS {
+    ?class brick:isReplacedBy ?otherClass .
+    FILTER (?otherClass != ?newClass)
+}
 FILTER NOT EXISTS {$this a ?newClass}
 }""" ;
       sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
@@ -293,14 +299,14 @@ FILTER NOT EXISTS {$this a ?newClass}
 bsh:DeprecationRuleForInstances a sh:NodeShape ;
 sh:severity sh:Warning ;
 sh:sparql [ a sh:SPARQLConstraint ;
-sh:message "{$this} has type {?class} which was deprecated in version {?depver}. For now, it has been updated to also be of type {?newClass}." ;
+sh:message "{$this} has type {?class}, which was deprecated in version {?depver}. Review its brick:isReplacedBy links to select a replacement." ;
 sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
-sh:select """SELECT $this ?class ?newClass ?depver WHERE {
+sh:select """SELECT $this ?class ?depver WHERE {
 # the entity has a deprecated class, with its version and replacement
 $this a ?class .
 ?class owl:deprecated true .
 ?class brick:deprecatedInVersion ?depver .
-?class brick:isReplacedBy ?newClass .
+FILTER EXISTS { ?class brick:isReplacedBy ?replacement }
 }""" ] ;
 sh:targetClass brick:Entity .
 
@@ -778,6 +784,14 @@ bsh:InheritPointAnnotations a sh:NodeShape ;
         """ ;
         sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
     ] ;
+.
+
+# A point may declare one quantity kind. Class annotations list alternatives.
+bsh:PointHasAtMostOneQuantityKind a sh:PropertyShape ;
+    sh:targetClass brick:Point ;
+    sh:path [ sh:alternativePath ( brick:hasQuantity qudt:hasQuantityKind ) ] ;
+    sh:maxCount 1 ;
+    sh:message "A point can declare at most one quantity kind." ;
 .
 
 # A point's unit must be an applicable unit of one of the point's quantity
