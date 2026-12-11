@@ -29,8 +29,13 @@ VALID_CASES = {
     # its parent brick:Adjust_Sensor with brick:Differential_Temperature; only
     # the most specific annotation should be used
     "warmcool_degc": "a brick:Warm_Cool_Adjust_Sensor ; brick:hasUnit unit:DEG_C",
-    # brick:Occupancy_Count and qudtqk:Count list count units directly
+    # qudtqk:Population includes count units and units for counting individuals
     "occupancy_count_num": "a brick:Occupancy_Count_Sensor ; brick:hasUnit unit:NUM",
+    "occupancy_count_indiv": "a brick:Occupancy_Count_Sensor ; brick:hasUnit unit:INDIV",
+    "legacy_occupancy_count": (
+        "a brick:Occupancy_Count_Sensor ; brick:hasQuantity brick:Occupancy_Count ; "
+        "brick:hasUnit unit:COUNT"
+    ),
     "power_cycle_count_num": "a brick:Power_Cycle_Count_Sensor ; brick:hasUnit unit:NUM",
     "rh_percent_rh": "a brick:Relative_Humidity_Sensor ; brick:hasUnit unit:PERCENT_RH",
     # instance quantity kind refines/matches the one on the class
@@ -55,6 +60,10 @@ INVALID_CASES = {
     ),
     "co2_degc": (
         "a brick:CO2_Sensor ; brick:hasUnit unit:DEG_C",
+        "PointUnitIsCompatibleWithQuantityKind",
+    ),
+    "occupancy_count_percent": (
+        "a brick:Occupancy_Count_Sensor ; brick:hasUnit unit:PERCENT",
         "PointUnitIsCompatibleWithQuantityKind",
     ),
     # Same-dimension mismatches: the shape accepts only applicable units, never

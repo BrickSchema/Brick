@@ -1038,7 +1038,7 @@ sensor_definitions = {
             },
             "Occupancy_Count_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Occupancy, TAG.Count],
-                BRICK.hasQuantity: BRICK.Occupancy_Count,
+                BRICK.hasQuantity: QUDTQK.Population,
             },
             "Piezoelectric_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Piezoelectric],

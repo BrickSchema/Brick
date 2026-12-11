@@ -1,4 +1,4 @@
-from rdflib import Namespace
+from rdflib import Literal, Namespace
 import re
 import brickschema
 from collections import defaultdict
@@ -6,7 +6,7 @@ import warnings
 import sys
 
 sys.path.append("..")
-from bricksrc.namespaces import A, BRICK, QUDT, QUDTQK, SKOS, UNIT  # noqa: E402
+from bricksrc.namespaces import A, BRICK, OWL, QUDT, QUDTQK, SKOS, UNIT  # noqa: E402
 
 BLDG = Namespace("https://brickschema.org/schema/ExampleBuilding#")
 
@@ -137,6 +137,18 @@ def test_all_quantities_have_units(brick_with_imports):
         warnings.warn(
             f"The following quantities do not have associated units: {quantities_without_units}"
         )
+
+
+def test_occupancy_count_uses_qudt_population(brick_with_imports):
+    g = brick_with_imports
+    assert set(g.objects(BRICK.Occupancy_Count_Sensor, BRICK.hasQuantity)) == {
+        QUDTQK.Population
+    }
+    units = set(g.objects(QUDTQK.Population, QUDT.applicableUnit))
+    assert {UNIT.NUM, UNIT.COUNT, UNIT.INDIV, UNIT.KiloINDIV, UNIT.MegaINDIV} <= units
+    assert units == set(g.objects(BRICK.Occupancy_Count, QUDT.applicableUnit))
+    assert (BRICK.Occupancy_Count, BRICK.isReplacedBy, QUDTQK.Population) in g
+    assert (BRICK.Occupancy_Count, OWL.deprecated, Literal(True)) in g
 
 
 def test_issue_758_point_quantity_updates(brick_with_imports):

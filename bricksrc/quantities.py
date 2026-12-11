@@ -332,12 +332,13 @@ quantity_definitions = {
     "Occupancy": {
         QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H0T0D1"],
         SKOS.narrower: {
+            # Preserve the deprecated identifier and its units for existing models.
             "Occupancy_Count": {
-                QUDT.applicableUnit: [UNIT.NUM, UNIT.COUNT],
+                BRICK.hasQUDTReference: QUDTQK.Population,
                 QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H0T0D1"],
                 SKOS.definition: Literal("Number of people in an area"),
                 RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-                SKOS.broader: QUDTQK.Count,
+                SKOS.broader: QUDTQK.Population,
             },
             "Occupancy_Percentage": {
                 QUDT.applicableUnit: [UNIT["PERCENT"]],

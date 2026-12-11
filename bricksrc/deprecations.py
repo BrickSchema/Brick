@@ -695,6 +695,11 @@ deprecations = {
         "mitigation_message": "Brick-defined quantity 'Cloudage' is deprecated. Use QUDT quantitykind:AmountOfCloudCover directly.",
         "replace_with": QUDTQK.AmountOfCloudCover,
     },
+    BRICK.Occupancy_Count: {
+        "version": "1.6.0",
+        "mitigation_message": "Brick-defined quantity 'Occupancy_Count' is deprecated. Use QUDT quantitykind:Population directly.",
+        "replace_with": QUDTQK.Population,
+    },
     BRICK.Time: {
         "version": "1.4.4",
         "mitigation_message": "Brick-defined quantity 'Time' is deprecated. Use the equivalent QUDT quantity 'qudt:QuantityKind/Time' directly.",
