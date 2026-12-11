@@ -2,10 +2,11 @@ from brickschema.graph import Graph
 from rdflib import Literal, URIRef
 from .namespaces import SKOS, RDFS, BRICK, QUDTQK, QUDTDV, QUDT, UNIT, XSD
 from .env import env
+from .ontology import ontology_imports
 
 g = Graph()
-env.import_graph(g, "http://qudt.org/3.5.2/vocab/unit")
-env.import_graph(g, "http://qudt.org/3.5.2/vocab/quantitykind")
+env.import_graph(g, ontology_imports["unit"])
+env.import_graph(g, ontology_imports["quantitykind"])
 g.bind("qudt", QUDT)
 g.bind("qudtqk", QUDTQK)
 
