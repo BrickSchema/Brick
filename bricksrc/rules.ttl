@@ -563,21 +563,27 @@ bsh:PointsHaveQuantityKinds a sh:NodeShape ;
             ?this rdfs:subClassOf+ ?root .
             FILTER (?root IN (brick:Sensor, brick:Setpoint))
             FILTER NOT EXISTS { ?this owl:deprecated true }
-            # Keep leaf classes in scope when no active child matches.
+            # OPTIONAL gives us one row per active, non-alias child.
+            # With no matching child, the class still has a row with ?child unbound.
             OPTIONAL {
                 ?child rdfs:subClassOf ?this .
                 FILTER (?child != ?this)
                 FILTER NOT EXISTS { ?child owl:deprecated true }
                 FILTER NOT EXISTS { ?child brick:aliasOf ?canonical }
             }
-            # Validate declared quantities, leaves, and branches with any uncovered child.
+            # Select the class for SHACL if it already declares a quantity,
+            # has no active children, or has a child without an independent
+            # quantity-bearing parent. One such child is enough.
             FILTER (
                 EXISTS { ?this brick:hasQuantity ?ownQuantity } ||
                 !BOUND(?child) ||
                 NOT EXISTS {
+                    # For Average_Demand_Sensor under Average_Sensor,
+                    # Demand_Sensor supplies the power quantity on another branch.
                     ?child rdfs:subClassOf ?quantityParent .
                     ?quantityParent brick:hasQuantity ?parentQuantity .
-                    # A qualifying parent must sit outside this branch.
+                    # Exclude descendants of ?this. The zero-length path
+                    # also excludes ?this itself.
                     FILTER NOT EXISTS { ?quantityParent rdfs:subClassOf* ?this }
                 }
             )
