@@ -561,31 +561,37 @@ bsh:PointsHaveQuantityKinds a sh:NodeShape ;
         sh:select """
           SELECT DISTINCT ?this
           WHERE {
+            # Start with a sensor or setpoint class to check, such as Average_Sensor.
             ?this rdfs:subClassOf+ ?root .
             FILTER (?root IN (brick:Sensor, brick:Setpoint))
             FILTER NOT EXISTS { ?this owl:deprecated true }
-            # OPTIONAL gives us one row per active, non-alias child.
-            # With no matching child, the class still has a row with ?child unbound.
+
+            # Look at each active, non-alias child in turn. One row pairs
+            # Average_Sensor with Average_Demand_Sensor.
+            # For a leaf, OPTIONAL keeps the row with ?child unset.
             OPTIONAL {
                 ?child rdfs:subClassOf ?this .
                 FILTER (?child != ?this)
                 FILTER NOT EXISTS { ?child owl:deprecated true }
                 FILTER NOT EXISTS { ?child brick:aliasOf ?canonical }
             }
-            # Check for a quantity on leaves and on classes with at least
-            # one child without an independent quantity-bearing parent.
+
+            # The first test keeps that leaf row. For a row with a child,
+            # the second test keeps it only if the child has no way to get
+            # a quantity from a parent outside this branch.
             FILTER (
                 !BOUND(?child) ||
                 NOT EXISTS {
-                    # For Average_Demand_Sensor under Average_Sensor,
-                    # Demand_Sensor supplies the power quantity on another branch.
                     ?child rdfs:subClassOf ?quantityParent .
                     ?quantityParent brick:hasQuantity ?parentQuantity .
-                    # Exclude descendants of ?this. The zero-length path
-                    # also excludes ?this itself.
+                    # The path includes ?this and its descendants, so this
+                    # test only counts parents outside the branch.
                     FILTER NOT EXISTS { ?quantityParent rdfs:subClassOf* ?this }
                 }
             )
+            # Demand_Sensor supplies power, so the Average_Demand_Sensor row drops out.
+            # If all child rows drop out, SHACL lets ?this omit its own quantity.
+            # One surviving row is enough to check ?this.
           }
         """ ;
         sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
