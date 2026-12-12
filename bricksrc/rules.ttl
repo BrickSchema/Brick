@@ -552,9 +552,9 @@ bsh:TimeseriesReferenceOnPointsConstraint a sh:NodeShape ;
     ] ;
 .
 
-# Target sensor and setpoint classes that need to say what they measure or
-# control. That includes classes with no children and classes with a child
-# that gets no quantity from a parent on another branch.
+# A sensor or setpoint class with no children must declare its quantity.
+# A grouping class like Average_Sensor can omit its quantity when every
+# child has another parent outside the group that declares a quantity.
 # bsh:hasQuantity below checks the type of declared values.
 bsh:PointsHaveQuantityKinds a sh:NodeShape ;
     sh:target [
