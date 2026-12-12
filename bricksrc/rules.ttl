@@ -552,32 +552,32 @@ bsh:TimeseriesReferenceOnPointsConstraint a sh:NodeShape ;
     ] ;
 .
 
-# Sensor and Setpoint classes must declare a quantity kind. The generic
-# Average_Sensor and Effective_Setpoint group more specific point classes.
+# A sensor or setpoint class can leave its quantity unspecified if it groups
+# subclasses that each get a quantity from a parent on another branch.
 bsh:PointsHaveQuantityKinds a sh:NodeShape ;
-    # add more as needed
     sh:target [
         a sh:SPARQLTarget ;
         sh:select """
-          SELECT ?this
+          SELECT DISTINCT ?this
           WHERE {
-            # every Sensor subclass that is not deprecated
-            ?this rdfs:subClassOf+ brick:Sensor .
+            ?this rdfs:subClassOf+ ?root .
+            FILTER (?root IN (brick:Sensor, brick:Setpoint))
             FILTER NOT EXISTS { ?this owl:deprecated true }
-            FILTER (?this != brick:Average_Sensor)
-          }
-        """ ;
-        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
-      ] ;
-    sh:target [
-        a sh:SPARQLTarget ;
-        sh:select """
-          SELECT ?this
-          WHERE {
-            # every Setpoint subclass that is not deprecated
-            ?this rdfs:subClassOf+ brick:Setpoint .
-            FILTER NOT EXISTS { ?this owl:deprecated true }
-            FILTER (?this != brick:Effective_Setpoint)
+            OPTIONAL {
+                ?child rdfs:subClassOf ?this .
+                FILTER (?child != ?this)
+                FILTER NOT EXISTS { ?child owl:deprecated true }
+                FILTER NOT EXISTS { ?child brick:aliasOf ?canonical }
+            }
+            FILTER (
+                EXISTS { ?this brick:hasQuantity ?ownQuantity } ||
+                !BOUND(?child) ||
+                NOT EXISTS {
+                    ?child rdfs:subClassOf ?quantityParent .
+                    ?quantityParent brick:hasQuantity ?parentQuantity .
+                    FILTER NOT EXISTS { ?quantityParent rdfs:subClassOf* ?this }
+                }
+            )
           }
         """ ;
         sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
