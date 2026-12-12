@@ -563,18 +563,21 @@ bsh:PointsHaveQuantityKinds a sh:NodeShape ;
             ?this rdfs:subClassOf+ ?root .
             FILTER (?root IN (brick:Sensor, brick:Setpoint))
             FILTER NOT EXISTS { ?this owl:deprecated true }
+            # Keep leaf classes in scope when no active child matches.
             OPTIONAL {
                 ?child rdfs:subClassOf ?this .
                 FILTER (?child != ?this)
                 FILTER NOT EXISTS { ?child owl:deprecated true }
                 FILTER NOT EXISTS { ?child brick:aliasOf ?canonical }
             }
+            # Validate declared quantities, leaves, and branches with any uncovered child.
             FILTER (
                 EXISTS { ?this brick:hasQuantity ?ownQuantity } ||
                 !BOUND(?child) ||
                 NOT EXISTS {
                     ?child rdfs:subClassOf ?quantityParent .
                     ?quantityParent brick:hasQuantity ?parentQuantity .
+                    # A qualifying parent must sit outside this branch.
                     FILTER NOT EXISTS { ?quantityParent rdfs:subClassOf* ?this }
                 }
             )
