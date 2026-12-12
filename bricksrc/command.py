@@ -1,5 +1,6 @@
 from rdflib import Literal
 from .namespaces import TAG, BRICK, QUDTQK
+from .quantities import ROTATIONAL_SPEED_QUANTITY_KINDS, SPEED_CONTROL_QUANTITY_KINDS
 
 command_definitions = {
     "Command": {
@@ -21,6 +22,8 @@ command_definitions = {
                         BRICK.ofEquipment: BRICK.Fan,
                         BRICK.hasQuantity: QUDTQK.Speed,
                         "tags": [TAG.Fan, TAG.Command, TAG.Point, TAG.Speed],
+                        BRICK.hasQuantity: ROTATIONAL_SPEED_QUANTITY_KINDS
+                        + [QUDTQK.SpeedRatio],
                     }
                 },
             },
@@ -48,7 +51,7 @@ command_definitions = {
                 ],
             },
             "Speed_Command": {
-                BRICK.hasQuantity: QUDTQK.Speed,
+                BRICK.hasQuantity: SPEED_CONTROL_QUANTITY_KINDS,
                 "tags": [TAG.Point, TAG.Speed, TAG.Command],
             },
             "Cooling_Command": {
@@ -133,7 +136,7 @@ command_definitions = {
                         "tags": [TAG.Point, TAG.Filter, TAG.Reset, TAG.Command],
                     },
                     "Speed_Reset_Command": {
-                        BRICK.hasQuantity: BRICK.Speed,
+                        BRICK.hasQuantity: SPEED_CONTROL_QUANTITY_KINDS,
                         "tags": [TAG.Point, TAG.Speed, TAG.Reset, TAG.Command],
                     },
                 },

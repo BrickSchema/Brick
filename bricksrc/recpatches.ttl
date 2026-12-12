@@ -1185,7 +1185,10 @@ brick:Speed_Sensor
   sh:property [
       rdf:type sh:PropertyShape ;
       sh:path brick:lastKnownValue ;
-      sh:class rec:VelocityObservation ;
+      sh:or (
+        [ sh:class rec:VelocityObservation ]
+        [ sh:class rec:AngularVelocityObservation ]
+      ) ;
       sh:maxCount 1 ;
       sh:name "last known value" ;
       sh:nodeKind sh:IRI ;

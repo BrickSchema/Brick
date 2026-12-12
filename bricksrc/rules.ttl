@@ -268,7 +268,9 @@ bsh:DeprecationRule
     sh:targetSubjectsOf brick:deprecation ;
 .
 
-# An instance of a deprecated class also gets the class that replaces it
+# An instance of a deprecated class also gets its single replacement class.
+# TODO: Consumers that automatically migrate Brick data via brick:isReplacedBy
+# must resolve split terms using context before choosing a replacement.
 bsh:DeprecationInferenceForInstancesRule
     a  sh:NodeShape ;
 sh:rule [ a sh:SPARQLRule ;
@@ -280,8 +282,12 @@ WHERE {
 # the entity has a deprecated class...
 $this a ?class .
 ?class owl:deprecated true .
-# ...which names a replacement the entity does not already have
+# ...which names exactly one replacement the entity does not already have
 ?class brick:isReplacedBy ?newClass .
+FILTER NOT EXISTS {
+    ?class brick:isReplacedBy ?otherClass .
+    FILTER (?otherClass != ?newClass)
+}
 FILTER NOT EXISTS {$this a ?newClass}
 }""" ;
       sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
@@ -293,14 +299,14 @@ FILTER NOT EXISTS {$this a ?newClass}
 bsh:DeprecationRuleForInstances a sh:NodeShape ;
 sh:severity sh:Warning ;
 sh:sparql [ a sh:SPARQLConstraint ;
-sh:message "{$this} has type {?class} which was deprecated in version {?depver}. For now, it has been updated to also be of type {?newClass}." ;
+sh:message "{$this} has type {?class}, which was deprecated in version {?depver}. Review its brick:isReplacedBy links to select a replacement." ;
 sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
-sh:select """SELECT $this ?class ?newClass ?depver WHERE {
+sh:select """SELECT $this ?class ?depver WHERE {
 # the entity has a deprecated class, with its version and replacement
 $this a ?class .
 ?class owl:deprecated true .
 ?class brick:deprecatedInVersion ?depver .
-?class brick:isReplacedBy ?newClass .
+FILTER EXISTS { ?class brick:isReplacedBy ?replacement }
 }""" ] ;
 sh:targetClass brick:Entity .
 
@@ -546,36 +552,50 @@ bsh:TimeseriesReferenceOnPointsConstraint a sh:NodeShape ;
     ] ;
 .
 
-# Checks the ontology itself: every non-deprecated Sensor and Setpoint *class*
-# must declare a quantity kind
+# A sensor or setpoint class with no children must declare its quantity.
+# A grouping class like Average_Sensor can omit its quantity when every
+# child has another parent outside the group that declares a quantity.
+# bsh:hasQuantity below checks the type of declared values.
 bsh:PointsHaveQuantityKinds a sh:NodeShape ;
-    # add more as needed
     sh:target [
         a sh:SPARQLTarget ;
         sh:select """
-          SELECT ?this
+          SELECT DISTINCT ?this
           WHERE {
-            # every Sensor subclass that is not deprecated
-            ?this rdfs:subClassOf+ brick:Sensor .
-            FILTER NOT EXISTS { ?class owl:deprecated true }
-          }
-        """ ;
-        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
-      ] ;
-    sh:target [
-        a sh:SPARQLTarget ;
-        sh:select """
-          SELECT ?this
-          WHERE {
-            # every Setpoint subclass that is not deprecated
-            ?this rdfs:subClassOf+ brick:Setpoint .
-            FILTER NOT EXISTS { ?class owl:deprecated true }
+            # Take Average_Sensor as an example.
+            ?this rdfs:subClassOf+ ?root .
+            FILTER (?root IN (brick:Sensor, brick:Setpoint))
+            FILTER NOT EXISTS { ?this owl:deprecated true }
+
+            # Look at each kind of average sensor, such as Average_Demand_Sensor.
+            # If there are no more specific kinds, keep the class so we can
+            # still check what it measures.
+            OPTIONAL {
+                ?child rdfs:subClassOf ?this .
+                FILTER (?child != ?this)
+                FILTER NOT EXISTS { ?child owl:deprecated true }
+                FILTER NOT EXISTS { ?child brick:aliasOf ?canonical }
+            }
+
+            # Average_Demand_Sensor is also a Demand_Sensor, which tells us
+            # it measures power. Average_Sensor can leave that answer to
+            # Demand_Sensor. If a child has no such parent, or if there are
+            # no children at all, the class being checked must say what it measures.
+            FILTER (
+                !BOUND(?child) ||
+                NOT EXISTS {
+                    ?child rdfs:subClassOf ?quantityParent .
+                    ?quantityParent brick:hasQuantity ?parentQuantity .
+                    # Look for that answer elsewhere in the hierarchy.
+                    # Skip Average_Sensor itself and classes below it.
+                    FILTER NOT EXISTS { ?quantityParent rdfs:subClassOf* ?this }
+                }
+            )
           }
         """ ;
         sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
       ] ;
     sh:property [
-        sh:class qudt:QuantityKind ;
         sh:path brick:hasQuantity ;
         sh:minCount 1 ;
         sh:message "Brick Points should have associated quantity kinds" ;
@@ -721,5 +741,165 @@ bsh:AutomationCollectionPointsRequireIsPointOf a sh:NodeShape ;
         sh:path brick:isPointOf ;
         sh:minCount 1 ;
         sh:message "Points included in an Automation_Collection via rec:includes must have at least one brick:isPointOf relationship" ;
+    ] ;
+.
+
+##############################################################################
+# Unit / QuantityKind / Substance compatibility for Point instances
+#
+# Point classes are annotated with brick:hasQuantity and brick:hasSubstance.
+# bsh:InheritPointAnnotations copies those annotations down onto every Point
+# class from the nearest annotated ancestor, so a class's own annotations are
+# the whole answer and these shapes never walk the hierarchy. A class may carry several (brick:CO2_Sensor declares both
+# qudtqk:DimensionlessRatio and brick:CO2_Concentration), so an instance passes
+# if it is compatible with any of them, including any it asserts itself.
+#
+# The properties of the Brick data that let these path expressions stay this
+# short -- every Point class carrying its own effective annotations, skos:narrower
+# present on Brick quantities but never on QUDT ones, symmetric owl:sameAs -- are asserted
+# directly by tests/test_unit_quantity_substance_shapes.py, so a future change
+# cannot weaken these shapes silently.
+##############################################################################
+
+# A Point class with no hasQuantity/hasSubstance of its own inherits its
+# parents'; one level per rule iteration, so the nearest annotation wins.
+# An alias inherits only from the class it aliases.
+bsh:InheritPointAnnotations a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+        SELECT ?this WHERE { ?this rdfs:subClassOf+ brick:Point }
+        """ ;
+        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
+    ] ;
+    # an alias takes the annotations of the class it aliases...
+    sh:rule [
+        a sh:SPARQLRule ;
+        sh:construct """
+        CONSTRUCT { $this ?prop ?value }
+        WHERE {
+            VALUES ?prop { brick:hasQuantity brick:hasSubstance }
+            $this brick:aliasOf ?canonical .
+            ?canonical ?prop ?value .
+            FILTER NOT EXISTS { $this ?prop ?own }
+        }
+        """ ;
+        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
+    ] ;
+    # ...any other class takes its direct parents' (kept as two rules, not a
+    # UNION: rdflib evaluates the UNION form ~300x slower)
+    sh:rule [
+        a sh:SPARQLRule ;
+        sh:construct """
+        CONSTRUCT { $this ?prop ?value }
+        WHERE {
+            VALUES ?prop { brick:hasQuantity brick:hasSubstance }
+            $this rdfs:subClassOf ?parent .
+            ?parent ?prop ?value .
+            FILTER NOT EXISTS { $this brick:aliasOf ?canonical }
+            # only if this class has none of its own
+            FILTER NOT EXISTS { $this ?prop ?own }
+        }
+        """ ;
+        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
+    ] ;
+.
+
+# A point may declare one quantity kind. Class annotations list alternatives.
+bsh:PointHasAtMostOneQuantityKind a sh:PropertyShape ;
+    sh:targetClass brick:Point ;
+    sh:path [ sh:alternativePath ( brick:hasQuantity qudt:hasQuantityKind ) ] ;
+    sh:maxCount 1 ;
+    sh:message "A point can declare at most one quantity kind." ;
+.
+
+# A point's unit must be an applicable unit of one of the point's quantity
+# kinds, or of a kind narrower than it:
+#
+#   skos:narrower
+#       Brick's own quantity hierarchy, so a point annotated brick:Air_Quality
+#       may use unit:PPM from the narrower brick:CO2_Concentration. Only Brick
+#       publishes skos:narrower; QUDT publishes only skos:broader.
+#
+#   ^qudt:specializationOf | qudt:exactMatch | ^qudt:exactMatch
+#       QUDT's commensurability relations. QUDT's skos:broader also includes
+#       qudt:organizedUnder, a grouping that does not make units interchangeable
+#       (it would let unit:KiloVAR onto a qudtqk:ElectricPower point), so it is
+#       not walked.
+bsh:PointUnitIsCompatibleWithQuantityKind a sh:NodeShape ;
+    sh:targetClass brick:Point ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} has unit {?unit}, which is not an applicable unit of the quantity kind {?quantity} associated with the point" ;
+        sh:select """
+        PREFIX brick: <https://brickschema.org/schema/Brick#>
+        PREFIX qudt: <http://qudt.org/schema/qudt/>
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        SELECT DISTINCT $this ?unit ?quantity
+        WHERE {
+            # the point's unit...
+            $this brick:hasUnit ?unit .
+            # ...and each quantity kind on the point or on its class
+            $this (brick:hasQuantity|rdf:type/brick:hasQuantity) ?quantity .
+
+            # no quantity kind of the point accepts the unit
+            FILTER NOT EXISTS {
+                $this (brick:hasQuantity|rdf:type/brick:hasQuantity) ?altquantity .
+                # an applicable unit of the kind or a narrower kind
+                ?altquantity (skos:narrower|^qudt:specializationOf|qudt:exactMatch|^qudt:exactMatch)*/qudt:applicableUnit ?unit .
+            }
+        }
+        """ ;
+    ] ;
+.
+
+# A quantity kind or substance asserted on a point must be compatible with one
+# its class declares: the same value or a SKOS narrower one, a declared QUDT
+# replacement, or the same dimension vector. A broader value loses detail.
+# One query covers both annotations -- the owl:sameAs branch
+# only ever matters for substances (brick:Supply_Air / brick:Discharge_Air) and
+# the dimension-vector branch only ever for quantity kinds, so each is inert for
+# the other kind of value.
+bsh:PointAnnotationMatchesClassAnnotation a sh:NodeShape ;
+    sh:targetClass brick:Point ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} has {?annotation} {?value}, which is not compatible with {?classvalue} declared on class {?class}" ;
+        sh:select """
+        PREFIX brick: <https://brickschema.org/schema/Brick#>
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        PREFIX qudt: <http://qudt.org/schema/qudt/>
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        SELECT DISTINCT $this ?annotation ?value ?class ?classvalue
+        WHERE {
+            # checks hasQuantity and hasSubstance with the same logic
+            VALUES ?annotation { brick:hasQuantity brick:hasSubstance }
+            # a value asserted on the point itself...
+            $this ?annotation ?value .
+            # ...where the point's class also declares a value (for the message)
+            $this rdf:type ?class .
+            ?class ?annotation ?classvalue .
+
+            # no class of the point declares a compatible value
+            FILTER NOT EXISTS {
+                $this rdf:type ?altclass .
+                ?altclass ?annotation ?alt .
+                # the point's value is the class's value or narrower...
+                { ?value (skos:broader|owl:sameAs)* ?alt }
+                UNION
+                # ...or a legacy quantity with this declared replacement...
+                { ?value brick:isReplacedBy ?alt .
+                  ?alt rdf:type qudt:QuantityKind }
+                UNION
+                # ...or a quantity kind with the same dimension vector
+                { ?value qudt:hasDimensionVector ?dv .
+                  ?alt qudt:hasDimensionVector ?dv }
+            }
+        }
+        """ ;
     ] ;
 .

@@ -1,4 +1,5 @@
 from .namespaces import TAG, BRICK, RDFS, QUDTQK
+from .quantities import SPEED_CONTROL_QUANTITY_KINDS, SPEED_QUANTITY_KINDS
 from rdflib import Literal
 
 setpoint_definitions = {
@@ -245,7 +246,6 @@ setpoint_definitions = {
                                 ],
                                 "parents": [
                                     BRICK.Discharge_Air_Temperature_Setpoint,
-                                    BRICK.Air_Temperature_Setpoint,
                                 ],
                             },
                             "Entering_Water_Temperature_Deadband_Setpoint": {
@@ -1292,11 +1292,11 @@ setpoint_definitions = {
                 },
             },
             "Speed_Setpoint": {
-                BRICK.hasQuantity: BRICK.Speed,
+                BRICK.hasQuantity: SPEED_CONTROL_QUANTITY_KINDS,
                 "tags": [TAG.Point, TAG.Speed, TAG.Setpoint],
                 "subclasses": {
                     "Rated_Speed_Setpoint": {
-                        BRICK.hasQuantity: BRICK.Speed,
+                        BRICK.hasQuantity: SPEED_QUANTITY_KINDS,
                         "tags": [TAG.Point, TAG.Rated, TAG.Speed, TAG.Setpoint],
                     },
                 },
@@ -2440,7 +2440,7 @@ setpoint_definitions = {
                     },
                     "Differential_Speed_Setpoint": {
                         BRICK.isDifferential: Literal(True),
-                        BRICK.hasQuantity: BRICK.Speed,
+                        BRICK.hasQuantity: SPEED_QUANTITY_KINDS,
                         "tags": [TAG.Point, TAG.Differential, TAG.Speed, TAG.Setpoint],
                     },
                     "Temperature_Differential_Reset_Setpoint": {

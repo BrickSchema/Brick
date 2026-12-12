@@ -1,4 +1,4 @@
-.PHONY: format
+.PHONY: clean format
 .DEFAULT_GOAL := Brick.ttl
 
 # TEMPORARY: REC's checked-in SHACL Turtle (rec/Source/SHACL/RealEstateCore/rec.ttl) lags
@@ -22,8 +22,8 @@ Brick.ttl: bricksrc/*.py bricksrc/*.ttl bricksrc/definitions.csv generate_brick.
 	python handle_extensions.py
 
 clean:
-	rm -f $(REC_DTDL_SUPPLEMENT)
-	rm -r Brick.ttl Brick+extensions.ttl imports/ .ontoenv
+	rm -f $(REC_DTDL_SUPPLEMENT) Brick.ttl Brick+extensions.ttl Brick+imports.ttl Brick-only.ttl .ontoenv-snapshots.lock
+	rm -rf imports/ .ontoenv .ontoenv-snapshots
 
 format:
 	black generate_brick.py

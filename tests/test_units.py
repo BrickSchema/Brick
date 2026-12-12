@@ -1,4 +1,4 @@
-from rdflib import Namespace
+from rdflib import Literal, Namespace
 import re
 import brickschema
 from collections import defaultdict
@@ -6,7 +6,7 @@ import warnings
 import sys
 
 sys.path.append("..")
-from bricksrc.namespaces import A, BRICK, QUDT, QUDTQK, UNIT  # noqa: E402
+from bricksrc.namespaces import A, BRICK, OWL, QUDT, QUDTQK, SKOS, UNIT  # noqa: E402
 
 BLDG = Namespace("https://brickschema.org/schema/ExampleBuilding#")
 
@@ -139,6 +139,46 @@ def test_all_quantities_have_units(brick_with_imports):
         )
 
 
+def test_occupancy_count_uses_qudt_population(brick_with_imports):
+    g = brick_with_imports
+    assert set(g.objects(BRICK.Occupancy_Count_Sensor, BRICK.hasQuantity)) == {
+        QUDTQK.Population
+    }
+    units = set(g.objects(QUDTQK.Population, QUDT.applicableUnit))
+    assert {UNIT.NUM, UNIT.COUNT, UNIT.INDIV, UNIT.KiloINDIV, UNIT.MegaINDIV} <= units
+    assert units == set(g.objects(BRICK.Occupancy_Count, QUDT.applicableUnit))
+    assert (BRICK.Occupancy_Count, BRICK.isReplacedBy, QUDTQK.Population) in g
+    assert (BRICK.Occupancy_Count, OWL.deprecated, Literal(True)) in g
+
+
+def test_speed_and_volume_quantity_replacements(brick_with_imports):
+    g = brick_with_imports
+    expected_speed_kinds = {
+        QUDTQK.Speed,
+        QUDTQK.LinearVelocity,
+        QUDTQK.AngularVelocity,
+        QUDTQK.RotationalFrequency,
+    }
+    assert set(g.objects(BRICK.Speed_Sensor, BRICK.hasQuantity)) == expected_speed_kinds
+    assert set(g.objects(BRICK.Speed, BRICK.isReplacedBy)) == expected_speed_kinds
+    for quantity, replacement in {
+        BRICK.Linear_Speed: QUDTQK.LinearVelocity,
+        BRICK.Rotational_Speed: QUDTQK.AngularVelocity,
+        BRICK.Volume: QUDTQK.Volume,
+    }.items():
+        assert (quantity, OWL.deprecated, Literal(True)) in g
+        assert (quantity, BRICK.isReplacedBy, replacement) in g
+        assert set(g.objects(quantity, QUDT.hasDimensionVector)) == set(
+            g.objects(replacement, QUDT.hasDimensionVector)
+        )
+        assert set(g.objects(quantity, QUDT.applicableUnit)) == set(
+            g.objects(replacement, QUDT.applicableUnit)
+        )
+    assert {UNIT.BFT, UNIT["KiloM-PER-HR"], UNIT["RAD-PER-SEC"]} <= set(
+        g.objects(BRICK.Speed, QUDT.applicableUnit)
+    )
+
+
 def test_issue_758_point_quantity_updates(brick_with_imports):
     g = brick_with_imports
     expected = {
@@ -158,6 +198,12 @@ def test_issue_758_point_quantity_updates(brick_with_imports):
         BRICK.Refrigerant_Level_Sensor: QUDTQK.LiquidLevel,
         BRICK.Tint_Command: QUDTQK.Transmittance,
         BRICK.Tint_Status: QUDTQK.Transmittance,
+        BRICK.Air_Wet_Bulb_Temperature_Sensor: QUDTQK.WetBulbTemperature,
+        BRICK.Outside_Air_Wet_Bulb_Temperature_Sensor: QUDTQK.WetBulbTemperature,
+        BRICK.Conductivity_Sensor: QUDTQK.ElectricConductivity,
+        BRICK.Deionised_Water_Conductivity_Sensor: QUDTQK.ElectricConductivity,
+        BRICK.Rate_Of_Change_Of_Frequency_Sensor: QUDTQK.RateOfChangeOfFrequency,
+        BRICK.Capacity_Sensor: QUDTQK.DimensionlessRatio,
     }
 
     for klass, quantity in expected.items():
@@ -170,10 +216,29 @@ def test_issue_758_point_quantity_updates(brick_with_imports):
         QUDTQK.VoltageImbalance: UNIT.PERCENT,
         QUDTQK.ApparentEnergy: UNIT["KiloVA-HR"],
         QUDTQK.LiquidLevel: UNIT.M,
+        QUDTQK.WetBulbTemperature: UNIT.DEG_C,
+        QUDTQK.ElectricConductivity: UNIT["MicroS-PER-CentiM"],
+        QUDTQK.RateOfChangeOfFrequency: UNIT["HZ-PER-SEC"],
+        QUDTQK.AmountOfCloudCover: UNIT.OKTA,
     }
 
     for quantity, unit in expected_units.items():
         assert (quantity, QUDT.applicableUnit, unit) in g
+
+    replaced_quantities = {
+        BRICK.Dry_Bulb_Temperature: QUDTQK.DryBulbTemperature,
+        BRICK.Wet_Bulb_Temperature: QUDTQK.WetBulbTemperature,
+        BRICK.Cloudage: QUDTQK.AmountOfCloudCover,
+    }
+
+    for quantity, replacement in replaced_quantities.items():
+        assert (quantity, BRICK.isReplacedBy, replacement) in g
+        assert (quantity, QUDT.applicableUnit, None) not in g
+    assert (
+        BRICK.Differential_Dry_Bulb_Temperature,
+        SKOS.broader,
+        QUDTQK.DryBulbTemperature,
+    ) in g
 
 
 # Deleting this test because it requires RDFS semantics, which we are no longer

@@ -171,40 +171,12 @@ bsh:hasHotColdDeck
     ] ;
 .
 
-# sensors inherit hasQuantity from their parent class
-bsh:SensorInheritQuantityKind a sh:NodeShape ;
-    sh:target [
-        a sh:SPARQLTarget ;
-        sh:select """
-        PREFIX brick: <https://brickschema.org/schema/Brick#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-            SELECT DISTINCT ?this WHERE {
-              ?this rdfs:subClassOf+ brick:Sensor
-            }
-        """
-    ] ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
-        sh:construct """
-        CONSTRUCT {
-            $this brick:hasQuantity ?quantity .
-        } WHERE {
-            $this rdfs:subClassOf+ ?parent .
-            ?parent brick:hasQuantity ?quantity .
-            FILTER NOT EXISTS {
-                $this brick:hasQuantity ?quantity .
-            }
-        }
-        """ ;
-    ] ;
-.
-
 # Checks the ontology itself: the point attributes on every non-deprecated,
 # non-alias Point *class* follow the Brick 2.0 point attribute table
 # (bricksrc/points.csv). Each group of columns in that table allows at most one
 # value; Brick 1.x classes may carry several values for hasQuantity and
-# hasSubstance, but those values must describe the same thing.
+# hasSubstance. These values must be compatible except for the explicit
+# linear and rotational alternatives on generic speed classes.
 bsh:PointClassAttributesShape a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -291,7 +263,7 @@ bsh:PointClassAttributesShape a sh:NodeShape ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         # dimensionless quantities (ratios, counts) are not constrained
-        sh:message "All dimensioned brick:hasQuantity values of a point class must have the same dimension vector." ;
+        sh:message "Dimensioned brick:hasQuantity values of a point class must share a dimension vector, except for linear and rotational alternatives on generic speed classes." ;
         sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
         sh:select """
             PREFIX brick: <https://brickschema.org/schema/Brick#>
@@ -299,6 +271,7 @@ bsh:PointClassAttributesShape a sh:NodeShape ;
             PREFIX owl: <http://www.w3.org/2002/07/owl#>
             PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
             PREFIX qudt: <http://qudt.org/schema/qudt/>
+            PREFIX qk: <http://qudt.org/vocab/quantitykind/>
             SELECT $this ?value WHERE {
                 $this brick:hasQuantity ?value, ?other .
                 ?value qudt:hasDimensionVector ?dim .
@@ -306,6 +279,15 @@ bsh:PointClassAttributesShape a sh:NodeShape ;
                 FILTER (?dim != ?otherdim)
                 FILTER (?dim != <http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T0D1>)
                 FILTER (?otherdim != <http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T0D1>)
+                FILTER NOT EXISTS {
+                    $this rdfs:subClassOf* ?speedClass .
+                    FILTER (?speedClass IN (
+                        brick:Speed_Sensor, brick:Speed_Command, brick:Speed_Setpoint,
+                        brick:Speed_Reset_Command, brick:Differential_Speed_Setpoint
+                    ))
+                    FILTER (?value IN (qk:Speed, qk:LinearVelocity, qk:AngularVelocity, qk:RotationalFrequency))
+                    FILTER (?other IN (qk:Speed, qk:LinearVelocity, qk:AngularVelocity, qk:RotationalFrequency))
+                }
             }
         """ ;
     ] ;

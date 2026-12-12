@@ -1,5 +1,10 @@
 from rdflib import Literal
 from .namespaces import BRICK, TAG, OWL, RDFS, QUDT, QUDTQK
+from .quantities import (
+    LINEAR_SPEED_QUANTITY_KINDS,
+    ROTATIONAL_SPEED_QUANTITY_KINDS,
+    SPEED_QUANTITY_KINDS,
+)
 
 sensor_definitions = {
     "Sensor": {
@@ -440,7 +445,7 @@ sensor_definitions = {
             },
             "Capacity_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Capacity],
-                BRICK.hasQuantity: QUDTQK.Capacity,
+                BRICK.hasQuantity: QUDTQK.DimensionlessRatio,
             },
             "Contact_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Contact],
@@ -451,7 +456,7 @@ sensor_definitions = {
                 # TODO: pull from
                 # https://technical.buildingsmart.org/standards/ifc/ifc-schema-specifications/
                 "tags": [TAG.Point, TAG.Sensor, TAG.Conductivity],
-                BRICK.hasQuantity: QUDTQK.Conductivity,
+                BRICK.hasQuantity: QUDTQK.ElectricConductivity,
                 "subclasses": {
                     "Deionised_Water_Conductivity_Sensor": {
                         "tags": [
@@ -461,7 +466,7 @@ sensor_definitions = {
                             TAG.Water,
                             TAG.Deionised,
                         ],
-                        BRICK.hasQuantity: QUDTQK.Conductivity,
+                        BRICK.hasQuantity: QUDTQK.ElectricConductivity,
                         BRICK.hasSubstance: BRICK.Deionized_Water,
                     }
                 },
@@ -632,6 +637,7 @@ sensor_definitions = {
             },
             "Direction_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Direction],
+                BRICK.hasQuantity: BRICK.Direction,
                 "subclasses": {
                     "Wind_Direction_Sensor": {
                         BRICK.hasPhenomenon: BRICK.Wind,
@@ -999,7 +1005,10 @@ sensor_definitions = {
                     },
                 },
             },
-            "Waste_Amount_Sensor": {"tags": [TAG.Waste, TAG.Amount, TAG.Sensor]},
+            "Waste_Amount_Sensor": {
+                "tags": [TAG.Waste, TAG.Amount, TAG.Sensor],
+                BRICK.hasQuantity: QUDTQK.Mass,
+            },
             "Frequency_Sensor": {
                 BRICK.hasQuantity: QUDTQK.Frequency,
                 "tags": [TAG.Point, TAG.Sensor, TAG.Frequency],
@@ -1008,6 +1017,10 @@ sensor_definitions = {
                         "tags": [TAG.Point, TAG.Output, TAG.Frequency, TAG.Sensor],
                     }
                 },
+            },
+            "Rate_Of_Change_Of_Frequency_Sensor": {
+                BRICK.hasQuantity: QUDTQK.RateOfChangeOfFrequency,
+                "tags": [TAG.Point, TAG.Sensor, TAG.Rate, TAG.Change, TAG.Frequency],
             },
             "Frost_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Frost],
@@ -1176,7 +1189,7 @@ sensor_definitions = {
             },
             "Occupancy_Count_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Occupancy, TAG.Count],
-                BRICK.hasQuantity: [BRICK.Occupancy_Count, QUDTQK.Population],
+                BRICK.hasQuantity: QUDTQK.Population,
             },
             "Piezoelectric_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Piezoelectric],
@@ -1602,7 +1615,7 @@ sensor_definitions = {
                     TAG.Cycle,
                     TAG.Count,
                 ],
-                BRICK.hasQuantity: [QUDTQK.Dimensionless, QUDTQK.Count],
+                BRICK.hasQuantity: QUDTQK.Count,
                 "subclasses": {
                     "Power_Cycle_Count_Sensor": {
                         BRICK.ofProcess: BRICK.Power_Cycle,
@@ -1613,7 +1626,7 @@ sensor_definitions = {
                             TAG.Cycle,
                             TAG.Count,
                         ],
-                        BRICK.hasQuantity: [QUDTQK.Dimensionless, QUDTQK.Count],
+                        BRICK.hasQuantity: QUDTQK.Count,
                         "aliases": [BRICK.Start_Stop_Counter],
                     },
                 },
@@ -1720,7 +1733,7 @@ sensor_definitions = {
             },
             "Speed_Sensor": {
                 "tags": [TAG.Point, TAG.Sensor, TAG.Speed],
-                BRICK.hasQuantity: BRICK.Speed,
+                BRICK.hasQuantity: SPEED_QUANTITY_KINDS,
                 "subclasses": {
                     "Differential_Speed_Sensor": {
                         BRICK.isDifferential: Literal(True),
@@ -1729,11 +1742,12 @@ sensor_definitions = {
                     "Motor_Speed_Sensor": {
                         BRICK.ofEquipment: BRICK.Motor,
                         "tags": [TAG.Point, TAG.Motor, TAG.Speed, TAG.Sensor],
+                        BRICK.hasQuantity: ROTATIONAL_SPEED_QUANTITY_KINDS,
                     },
                     "Wind_Speed_Sensor": {
                         BRICK.hasPhenomenon: BRICK.Wind,
                         "tags": [TAG.Point, TAG.Sensor, TAG.Speed, TAG.Wind],
-                        BRICK.hasQuantity: BRICK.Linear_Speed,
+                        BRICK.hasQuantity: LINEAR_SPEED_QUANTITY_KINDS,
                     },
                 },
             },
@@ -2646,10 +2660,7 @@ sensor_definitions = {
                         },
                     },
                     "Air_Wet_Bulb_Temperature_Sensor": {
-                        BRICK.hasQuantity: [
-                            BRICK.Wet_Bulb_Temperature,
-                            QUDTQK.WetBulbTemperature,
-                        ],
+                        BRICK.hasQuantity: QUDTQK.WetBulbTemperature,
                         BRICK.hasSubstance: BRICK.Air,
                         "parents": [BRICK.Air_Temperature_Sensor],
                         "tags": [
@@ -2662,10 +2673,7 @@ sensor_definitions = {
                         ],
                         "subclasses": {
                             "Outside_Air_Wet_Bulb_Temperature_Sensor": {
-                                BRICK.hasQuantity: [
-                                    BRICK.Wet_Bulb_Temperature,
-                                    QUDTQK.WetBulbTemperature,
-                                ],
+                                BRICK.hasQuantity: QUDTQK.WetBulbTemperature,
                                 BRICK.hasSubstance: BRICK.Outside_Air,
                                 "parents": [BRICK.Outside_Air_Temperature_Sensor],
                                 "tags": [

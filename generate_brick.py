@@ -764,7 +764,7 @@ def add_definitions(graph=G):
             )
 
 
-def handle_deprecations(graph: Graph = G):
+def handle_deprecations(graph: Graph = G):  # noqa: C901
     for deprecated_term, md in deprecations.items():
         term_type = md.get(A)
         if term_type:
@@ -805,7 +805,9 @@ def handle_deprecations(graph: Graph = G):
             )
         )
         if "replace_with" in md:
-            graph.add((deprecated_term, BRICK.isReplacedBy, md["replace_with"]))
+            add_relationships(
+                deprecated_term, {BRICK.isReplacedBy: md["replace_with"]}, graph=graph
+            )
         if SKOS.definition in md:
             graph.add(
                 (
@@ -1003,8 +1005,8 @@ G.query(
 }"""
 )
 
-# for all Quantities, copy part of the QUDT unit definitions over
-res = G.query(
+# Copy applicable units for Brick quantities with a QUDT reference.
+quantity_references = G.query(
     """SELECT ?quantity ?qudtquant WHERE {
                 ?quantity rdf:type brick:Quantity .
                 ?quantity brick:hasQUDTReference ?qudtquant
@@ -1012,16 +1014,12 @@ res = G.query(
 )
 
 logger.info("Adding applicable units")
-# this requires two passes to associate the applicable units with
-# each of the quantities. The first pass associates Brick quantities
-# with QUDT units via the "hasQUDTReference" property; the second pass
-# traverses the SKOS broader/narrower hierarchy to inherit associated units
-# "up" into the broader concepts.
-for r in res:
-    brick_quant, qudt_quant = r
+for brick_quant, qudt_quant in quantity_references:
     for unit in get_units(qudt_quant):
         G.add((brick_quant, QUDT.applicableUnit, unit))
-    # the symbols, units, and labels are already defined in the previous pass
+
+# Inherit units after all narrower quantities have their own QUDT units.
+for brick_quant, _ in quantity_references:
     for unit, symb, label in get_units_brick(brick_quant):
         G.add((brick_quant, QUDT.applicableUnit, unit))
 # all QUDT units

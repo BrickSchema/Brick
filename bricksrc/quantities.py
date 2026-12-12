@@ -2,10 +2,18 @@ from brickschema.graph import Graph
 from rdflib import Literal, URIRef
 from .namespaces import SKOS, RDFS, BRICK, QUDTQK, QUDTDV, QUDT, UNIT, XSD
 from .env import env
+from .ontology import ontology_imports
+
+# QUDT lists complementary units on these kinds, such as Beaufort and knots
+# for linear speed, and radians per second and revolutions per minute for rotation.
+LINEAR_SPEED_QUANTITY_KINDS = [QUDTQK.Speed, QUDTQK.LinearVelocity]
+ROTATIONAL_SPEED_QUANTITY_KINDS = [QUDTQK.AngularVelocity, QUDTQK.RotationalFrequency]
+SPEED_QUANTITY_KINDS = LINEAR_SPEED_QUANTITY_KINDS + ROTATIONAL_SPEED_QUANTITY_KINDS
+SPEED_CONTROL_QUANTITY_KINDS = SPEED_QUANTITY_KINDS + [QUDTQK.SpeedRatio]
 
 g = Graph()
-env.import_graph(g, "http://qudt.org/3.3.0/vocab/unit")
-env.import_graph(g, "http://qudt.org/3.3.0/vocab/quantitykind")
+env.import_graph(g, ontology_imports["unit"])
+env.import_graph(g, ontology_imports["quantitykind"])
 g.bind("qudt", QUDT)
 g.bind("qudtqk", QUDTQK)
 
@@ -173,7 +181,7 @@ quantity_definitions = {
             UNIT.DEG,
             UNIT.GON,
             UNIT.GRAD,
-            UNIT.MIL,
+            UNIT.MIL_Angle,
             UNIT.RAD,
             UNIT.MicroRAD,
             UNIT.MilliRAD,
@@ -192,7 +200,7 @@ quantity_definitions = {
             UNIT.DEG,
             UNIT.GON,
             UNIT.GRAD,
-            UNIT.MIL,
+            UNIT.MIL_Angle,
             UNIT.RAD,
             UNIT.MicroRAD,
             UNIT.MilliRAD,
@@ -202,15 +210,6 @@ quantity_definitions = {
         QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H0T0D1"],
         SKOS.definition: Literal("Magnitude component of a phasor"),
         RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-    },
-    "Cloudage": {
-        QUDT.applicableUnit: [UNIT.OKTA],
-        QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H0T0D1"],
-        SKOS.definition: Literal(
-            "The fraction of the sky obscured by clouds when observed from a particular location"
-        ),
-        RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-        SKOS.broader: QUDTQK.Dimensionless,
     },
     "Current_Angle": {
         SKOS.definition: Literal(
@@ -222,7 +221,7 @@ quantity_definitions = {
             UNIT.DEG,
             UNIT.GON,
             UNIT.GRAD,
-            UNIT.MIL,
+            UNIT.MIL_Angle,
             UNIT.RAD,
             UNIT.MicroRAD,
             UNIT.MilliRAD,
@@ -262,7 +261,7 @@ quantity_definitions = {
             UNIT.DEG,
             UNIT.GON,
             UNIT.GRAD,
-            UNIT.MIL,
+            UNIT.MIL_Angle,
             UNIT.RAD,
             UNIT.MicroRAD,
             UNIT.MilliRAD,
@@ -284,7 +283,7 @@ quantity_definitions = {
                     UNIT.DEG,
                     UNIT.GON,
                     UNIT.GRAD,
-                    UNIT.MIL,
+                    UNIT.MIL_Angle,
                     UNIT.RAD,
                     UNIT.MicroRAD,
                     UNIT.MilliRAD,
@@ -340,12 +339,13 @@ quantity_definitions = {
     "Occupancy": {
         QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H0T0D1"],
         SKOS.narrower: {
+            # Preserve the deprecated identifier and its units for existing models.
             "Occupancy_Count": {
-                # QUDT.applicableUnit: [UNIT["People"]],
+                BRICK.hasQUDTReference: QUDTQK.Population,
                 QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H0T0D1"],
                 SKOS.definition: Literal("Number of people in an area"),
                 RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-                SKOS.broader: QUDTQK.Dimensionless,
+                SKOS.broader: QUDTQK.Population,
             },
             "Occupancy_Percentage": {
                 QUDT.applicableUnit: [UNIT["PERCENT"]],
@@ -396,43 +396,28 @@ quantity_definitions = {
         RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
         SKOS.broader: QUDTQK.Irradiance,
     },
+    # Retain the deprecated speed identifiers and their unit lookups for existing models.
     "Speed": {
-        BRICK.hasQUDTReference: QUDTQK["Speed"],
+        BRICK.hasQUDTReference: QUDTQK.Speed,
         QUDT.hasDimensionVector: QUDTDV["A0E0L1I0M0H0T-1D0"],
         SKOS.narrower: {
             "Linear_Speed": {
-                QUDT.applicableUnit: [
-                    UNIT["M-PER-HR"],
-                    UNIT["KiloM-PER-HR"],
-                    UNIT["FT-PER-HR"],
-                    UNIT["MI-PER-HR"],
-                    UNIT["M-PER-SEC"],
-                    UNIT["KiloM-PER-SEC"],
-                    UNIT["FT-PER-SEC"],
-                    UNIT["MI-PER-SEC"],
-                ],
+                BRICK.hasQUDTReference: QUDTQK.LinearVelocity,
                 SKOS.definition: Literal(
                     "Speed in one dimension (linear)",
                 ),
                 QUDT.hasDimensionVector: QUDTDV["A0E0L1I0M0H0T-1D0"],
                 RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-                SKOS.broader: QUDTQK.Speed,
+                SKOS.broader: QUDTQK.LinearVelocity,
             },
             "Rotational_Speed": {
-                QUDT.applicableUnit: [
-                    UNIT["RAD-PER-HR"],
-                    UNIT["RAD-PER-SEC"],
-                    UNIT["RAD-PER-MIN"],
-                    UNIT["DEG-PER-HR"],
-                    UNIT["DEG-PER-MIN"],
-                    UNIT["DEG-PER-SEC"],
-                ],
+                BRICK.hasQUDTReference: QUDTQK.AngularVelocity,
                 SKOS.definition: Literal(
                     "Rotational speed",
                 ),
-                QUDT.hasDimensionVector: QUDTDV["A0E0L1I0M0H0T-1D0"],
+                QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H0T-1D0"],
                 RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-                SKOS.broader: [QUDTQK.Speed, QUDTQK.Frequency],
+                SKOS.broader: [QUDTQK.AngularVelocity, QUDTQK.RotationalFrequency],
             },
         },
     },
@@ -459,34 +444,14 @@ quantity_definitions = {
         RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
         SKOS.broader: QUDTQK.Temperature,
     },
-    "Dry_Bulb_Temperature": {
-        QUDT.applicableUnit: [UNIT["DEG_F"], UNIT["DEG_C"], UNIT["K"]],
-        SKOS.definition: Literal(
-            "The temperature of air measured by a thermometer freely exposed to the air, but shielded from radiation and moisture. (https://en.wikipedia.org/wiki/Dry-bulb_temperature)"
-        ),
+    "Differential_Dry_Bulb_Temperature": {
         QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H1T0D0"],
-        RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-        SKOS.broader: QUDTQK.Temperature,
-        SKOS.narrower: {
-            "Differential_Dry_Bulb_Temperature": {
-                QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H1T0D0"],
-                QUDT.isDeltaQuantity: Literal(True),
-            },
-        },
-    },
-    "Wet_Bulb_Temperature": {
-        QUDT.applicableUnit: [UNIT["DEG_F"], UNIT["DEG_C"], UNIT["K"]],
-        SKOS.definition: Literal(
-            "The temperature read by a thermometer covered in water-soaked cloth (wet-bulb thermometer) over which air is passed. A wet-bulb thermometer indicates a temperature close to the true (thermodynamic) wet-bulb temperature. The wet-bulb temperature is the lowest temperature that can be reached under current ambient conditions by the evaporation of water only.  DBT is the temperature that is usually thought of as air temperature, and it is the true thermodynamic temperature. It indicates the amount of heat in the air and is directly proportional to the mean kinetic energy of the air molecule. (https://en.wikipedia.org/wiki/Wet-bulb_temperature)"
-        ),
-        QUDT.hasDimensionVector: QUDTDV["A0E0L0I0M0H1T0D0"],
-        RDFS.isDefinedBy: URIRef(str(BRICK).strip("#")),
-        SKOS.broader: QUDTQK.Temperature,
+        QUDT.isDeltaQuantity: Literal(True),
+        SKOS.broader: QUDTQK.DryBulbTemperature,
     },
     # TODO: https://ci.mines-stetienne.fr/seas/WeatherOntology-0.9#AirTemperature ?
     "Volume": {
-        BRICK.hasQUDTReference: QUDTQK["Volume"],
-        QUDT.applicableUnit: [UNIT["M3"], UNIT["FT3"], UNIT["IN3"], UNIT["YD3"]],
+        BRICK.hasQUDTReference: QUDTQK.Volume,
         QUDT.hasDimensionVector: QUDTDV["A0E0L3I0M0H0T0D0"],
     },
 }

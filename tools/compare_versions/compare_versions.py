@@ -6,14 +6,11 @@ import json
 import os
 from collections import defaultdict
 from pathlib import Path
-import sys
-
-dirname = Path(__file__).resolve().parent.parent.parent
-sys.path.append(str(dirname))
-
 import semver
 from rdflib import Graph, OWL, RDF, RDFS, Namespace, SKOS
 from tqdm import tqdm
+
+BRICK_SCHEMA_URL = "https://brickschema.org/schema"
 
 
 def get_short_version(version):
@@ -28,9 +25,9 @@ def get_root(version):
     if short_version == "1.3":
         return "https://brickschema.org/schema/Brick#Class"
     if semver.compare(version, "1.0.3") > 0:  # if current version is newer than 1.0.3
-        return f"https://brickschema.org/schema/{short_version}/Brick#Class"
+        return f"{BRICK_SCHEMA_URL}/{short_version}/Brick#Class"
     if semver.compare(version, "1.0.3") <= 0:  # if current version is older than 1.0.3
-        return f"https://brickschema.org/schema/{short_version}/BrickFrame#TagSet"
+        return f"{BRICK_SCHEMA_URL}/{short_version}/BrickFrame#TagSet"
     # 1.4 and later
     return "https://brickschema.org/schema/Brick#Entity"
 
@@ -71,8 +68,8 @@ old_ttl = args.oldbrick[1]
 new_ver = args.newbrick[0]
 new_ttl = args.newbrick[1]
 
-OLD_BRICK = Namespace(f"https://brickschema.org/schema/{old_ver}/Brick#")
-NEW_BRICK = Namespace(f"https://brickschema.org/schema/{new_ver}/Brick#")
+OLD_BRICK = Namespace(f"{BRICK_SCHEMA_URL}/{old_ver}/Brick#")
+NEW_BRICK = Namespace(f"{BRICK_SCHEMA_URL}/{new_ver}/Brick#")
 OLD_ROOT = get_root(old_ver)
 NEW_ROOT = get_root(new_ver)
 
@@ -185,12 +182,19 @@ SELECT ?s ?version ?message ?replacement WHERE {
     ?s brick:isReplacedBy ?replacement .
 }
 """
-for row in new_brick.query(qstr):
-    deprecations[row[0]] = {
-        "version": row[1],
-        "message": row[2],
-        "replacement": row[3],
-    }
+for term, version, message, replacement in new_brick.query(qstr):
+    entry = deprecations.setdefault(
+        term, {"version": version, "message": message, "replacement_candidates": set()}
+    )
+    entry["replacement_candidates"].add(replacement)
+
+for entry in deprecations.values():
+    candidates = sorted(entry.pop("replacement_candidates"))
+    if len(candidates) == 1:
+        entry["replacement"] = candidates[0]
+    else:
+        # Consumers must choose a single target based on model context.
+        entry["replacement_candidates"] = candidates
 
 mapping = {}
 for i, j in zip(row_ind, col_ind):

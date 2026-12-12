@@ -1,4 +1,5 @@
 from .namespaces import BRICK, RDFS, SKOS, A, QUDTQK, REC
+from .quantities import SPEED_QUANTITY_KINDS
 
 deprecations = {
     BRICK.Speed_Status: {
@@ -677,8 +678,48 @@ deprecations = {
     },
     BRICK.Temperature: {
         "version": "1.4.4",
-        "mitigation_message": "Brick-defined generic quantity 'Temperature' is deprecated for direct use. Use the equivalent QUDT quantity 'qudt:QuantityKind/Temperature' directly, or more specific Brick quantities like brick:Dry_Bulb_Temperature, brick:Wet_Bulb_Temperature, etc., which now subclass the QUDT quantity.",
+        "mitigation_message": "Brick-defined generic quantity 'Temperature' is deprecated for direct use. Use the equivalent QUDT quantity 'qudt:QuantityKind/Temperature' directly, or more specific quantities like QUDT quantitykind:DryBulbTemperature and quantitykind:WetBulbTemperature.",
         "replace_with": QUDTQK.Temperature,
+    },
+    BRICK.Dry_Bulb_Temperature: {
+        "version": "1.5.0",
+        "mitigation_message": "Brick-defined quantity 'Dry_Bulb_Temperature' is deprecated. Use QUDT quantitykind:DryBulbTemperature directly.",
+        "replace_with": QUDTQK.DryBulbTemperature,
+    },
+    BRICK.Wet_Bulb_Temperature: {
+        "version": "1.5.0",
+        "mitigation_message": "Brick-defined quantity 'Wet_Bulb_Temperature' is deprecated. Use QUDT quantitykind:WetBulbTemperature directly.",
+        "replace_with": QUDTQK.WetBulbTemperature,
+    },
+    BRICK.Cloudage: {
+        "version": "1.5.0",
+        "mitigation_message": "Brick-defined quantity 'Cloudage' is deprecated. Use QUDT quantitykind:AmountOfCloudCover directly.",
+        "replace_with": QUDTQK.AmountOfCloudCover,
+    },
+    BRICK.Occupancy_Count: {
+        "version": "1.6.0",
+        "mitigation_message": "Brick-defined quantity 'Occupancy_Count' is deprecated. Use QUDT quantitykind:Population directly.",
+        "replace_with": QUDTQK.Population,
+    },
+    BRICK.Speed: {
+        "version": "1.6.0",
+        "mitigation_message": "Use QUDT quantitykind:Speed or quantitykind:LinearVelocity for linear motion, quantitykind:AngularVelocity for angle per time, or quantitykind:RotationalFrequency for revolutions per time.",
+        "replace_with": SPEED_QUANTITY_KINDS,
+    },
+    BRICK.Linear_Speed: {
+        "version": "1.6.0",
+        "mitigation_message": "Brick-defined quantity 'Linear_Speed' is deprecated. Use QUDT quantitykind:LinearVelocity directly.",
+        "replace_with": QUDTQK.LinearVelocity,
+    },
+    BRICK.Rotational_Speed: {
+        "version": "1.6.0",
+        "mitigation_message": "Brick-defined quantity 'Rotational_Speed' is deprecated. Use QUDT quantitykind:AngularVelocity directly.",
+        "replace_with": QUDTQK.AngularVelocity,
+    },
+    BRICK.Volume: {
+        "version": "1.6.0",
+        "mitigation_message": "Brick-defined quantity 'Volume' is deprecated. Use QUDT quantitykind:Volume directly.",
+        "replace_with": QUDTQK.Volume,
     },
     BRICK.Time: {
         "version": "1.4.4",
