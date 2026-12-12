@@ -42,6 +42,13 @@ def test_deprecation(brick_with_imports):
 
 
 def test_freezer_location_compatibility(brick_with_imports):
+    """Check that adding freezer equipment keeps legacy location models valid.
+
+    A freezer unit is equipment and can use a space typed as the deprecated
+    brick:Freezer as its location. Compilation must still infer rec:Room for
+    that space through the existing deprecation rule. New walk-in storage
+    spaces can use rec:Storage directly, as shown in the freezer example.
+    """
     g = brick_with_imports
     ex = Namespace("urn:example:freezer#")
     g.add((ex.LegacyFreezer, RDF.type, BRICK.Freezer))

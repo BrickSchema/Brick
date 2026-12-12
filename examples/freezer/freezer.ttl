@@ -15,7 +15,7 @@
 
 :CabinetAirTemperature a brick:Air_Temperature_Sensor .
 
-# A walk-in storage room cooled by a packaged unit that supplies cold air.
+# Use rec:Storage for the walk-in enclosure. The packaged unit supplies cold air.
 :WalkInFreezer a rec:Storage .
 
 :WalkInRefrigerationUnit a brick:Freezer_Equipment ;
