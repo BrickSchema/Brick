@@ -1,6 +1,7 @@
 from rdflib import Namespace
+from rdflib.namespace import RDF, RDFS
 
-from bricksrc.namespaces import BRICK, QUDTQK
+from bricksrc.namespaces import BRICK, REC
 
 
 def test_deprecation(brick_with_imports):
@@ -38,3 +39,19 @@ def test_deprecation(brick_with_imports):
     }"""
     )
     assert len(set(res)) == 1, "Should have a warning for deprecation"
+
+
+def test_freezer_location_compatibility(brick_with_imports):
+    g = brick_with_imports
+    ex = Namespace("urn:example:freezer#")
+    g.add((ex.LegacyFreezer, RDF.type, BRICK.Freezer))
+    g.add((ex.FreezerUnit, RDF.type, BRICK.Freezer_Equipment))
+    g.add((ex.FreezerUnit, BRICK.hasLocation, ex.LegacyFreezer))
+    g.compile()
+
+    assert BRICK.Equipment in g.transitive_objects(
+        BRICK.Freezer_Equipment, RDFS.subClassOf
+    )
+    assert (ex.LegacyFreezer, RDF.type, REC.Room) in g
+    valid, _, report = g.validate()
+    assert valid, report
