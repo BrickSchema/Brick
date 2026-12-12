@@ -148,6 +148,7 @@ equipment_subclasses = {
             ],
             BRICK.feeds: [
                 BRICK.HVAC_Equipment,
+                BRICK.Domestic_Hot_Water_Storage_Tank,
                 BRICK.Valve,
                 BRICK.Location,
                 REC.Architecture,
@@ -467,7 +468,181 @@ equipment_subclasses = {
                     TAG.Heater,
                     TAG.Equipment,
                 ],
-            }
+            },
+            # Domestic (potable) water heaters are classified by storage
+            # configuration and heating method. Indirect heaters can also be
+            # storage or tankless heaters. Feeds identifies upstream sources of
+            # heat, and hasPart identifies components of a split heat pump heater.
+            "Domestic_Water_Heater": {
+                "tags": [TAG.Domestic, TAG.Water, TAG.Heater, TAG.Equipment],
+                "subclasses": {
+                    "Storage_Water_Heater": {
+                        "tags": [
+                            TAG.Domestic,
+                            TAG.Storage,
+                            TAG.Water,
+                            TAG.Heater,
+                            TAG.Equipment,
+                        ],
+                        "subclasses": {
+                            "Gas_Storage_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Gas,
+                                    TAG.Storage,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                                "subclasses": {
+                                    "Condensing_Gas_Storage_Water_Heater": {
+                                        "tags": [
+                                            TAG.Domestic,
+                                            TAG.Condensing,
+                                            TAG.Gas,
+                                            TAG.Storage,
+                                            TAG.Water,
+                                            TAG.Heater,
+                                            TAG.Equipment,
+                                        ],
+                                    },
+                                    "Noncondensing_Gas_Storage_Water_Heater": {
+                                        "tags": [
+                                            TAG.Domestic,
+                                            TAG.Noncondensing,
+                                            TAG.Gas,
+                                            TAG.Storage,
+                                            TAG.Water,
+                                            TAG.Heater,
+                                            TAG.Equipment,
+                                        ],
+                                    },
+                                },
+                            },
+                            "Electric_Storage_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Electric,
+                                    TAG.Storage,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                            },
+                            "Heat_Pump_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Heat,
+                                    TAG.Pump,
+                                    TAG.Storage,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                            },
+                        },
+                    },
+                    "Tankless_Water_Heater": {
+                        "tags": [
+                            TAG.Domestic,
+                            TAG.Tankless,
+                            TAG.Water,
+                            TAG.Heater,
+                            TAG.Equipment,
+                        ],
+                        "subclasses": {
+                            "Gas_Tankless_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Gas,
+                                    TAG.Tankless,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                                "subclasses": {
+                                    "Condensing_Gas_Tankless_Water_Heater": {
+                                        "tags": [
+                                            TAG.Domestic,
+                                            TAG.Condensing,
+                                            TAG.Gas,
+                                            TAG.Tankless,
+                                            TAG.Water,
+                                            TAG.Heater,
+                                            TAG.Equipment,
+                                        ],
+                                    },
+                                    "Noncondensing_Gas_Tankless_Water_Heater": {
+                                        "tags": [
+                                            TAG.Domestic,
+                                            TAG.Noncondensing,
+                                            TAG.Gas,
+                                            TAG.Tankless,
+                                            TAG.Water,
+                                            TAG.Heater,
+                                            TAG.Equipment,
+                                        ],
+                                    },
+                                },
+                            },
+                            "Electric_Tankless_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Electric,
+                                    TAG.Tankless,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                            },
+                        },
+                    },
+                    "Indirect_Water_Heater": {
+                        "tags": [
+                            TAG.Domestic,
+                            TAG.Indirect,
+                            TAG.Water,
+                            TAG.Heater,
+                            TAG.Equipment,
+                        ],
+                        "subclasses": {
+                            "Storage_Indirect_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Storage,
+                                    TAG.Indirect,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                                "parents": [BRICK.Storage_Water_Heater],
+                            },
+                            "Instantaneous_Indirect_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Instantaneous,
+                                    TAG.Tankless,
+                                    TAG.Indirect,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                                "parents": [BRICK.Tankless_Water_Heater],
+                            },
+                            "Semi-Instantaneous_Water_Heater": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG["Semi-Instantaneous"],
+                                    TAG.Indirect,
+                                    TAG.Water,
+                                    TAG.Heater,
+                                    TAG.Equipment,
+                                ],
+                            },
+                        },
+                    },
+                },
+            },
         },
     },
     "Tank": {
@@ -497,6 +672,15 @@ equipment_subclasses = {
                             },
                             "Hot_Water_Storage_Tank": {
                                 "tags": [TAG.Hot, TAG.Water, TAG.Storage, TAG.Equipment]
+                            },
+                            "Domestic_Hot_Water_Storage_Tank": {
+                                "tags": [
+                                    TAG.Domestic,
+                                    TAG.Hot,
+                                    TAG.Water,
+                                    TAG.Storage,
+                                    TAG.Equipment,
+                                ],
                             },
                             "Fire_Sprinkler_Water_Storage_Tank": {
                                 "tags": [
@@ -891,18 +1075,6 @@ hvac_subclasses = {
                                     TAG.Water,
                                 ],
                                 "parents": [BRICK.Circulator_Pump],
-                                "subclasses": {
-                                    "Domestic_Hot_Water_Circulator_Pump": {
-                                        "tags": [
-                                            TAG.Equipment,
-                                            TAG.Pump,
-                                            TAG.Circulator,
-                                            TAG.Hot,
-                                            TAG.Water,
-                                            TAG.Domestic,
-                                        ],
-                                    },
-                                },
                             },
                             "Hot_Water_Booster_Pump": {
                                 "tags": [
@@ -920,6 +1092,19 @@ hvac_subclasses = {
             },
             "Circulator_Pump": {
                 "tags": [TAG.Equipment, TAG.Pump, TAG.Circulator],
+                "subclasses": {
+                    "Domestic_Hot_Water_Circulator_Pump": {
+                        "tags": [
+                            TAG.Equipment,
+                            TAG.Pump,
+                            TAG.Circulator,
+                            TAG.Hot,
+                            TAG.Water,
+                            TAG.Domestic,
+                        ],
+                        "parents": [BRICK.Water_Pump],
+                    },
+                },
             },
             "Booster_Pump": {
                 "tags": [TAG.Equipment, TAG.Pump, TAG.Booster],

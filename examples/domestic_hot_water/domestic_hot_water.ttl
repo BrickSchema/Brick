@@ -1,0 +1,67 @@
+@prefix : <http://example.com/domestic-hot-water#> .
+@prefix rec: <https://w3id.org/rec#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.com/domestic-hot-water> a owl:Ontology ;
+    owl:imports <https://brickschema.org/schema/1.5/Brick> .
+
+# Domestic water heaters are classified by storage configuration and method of
+# heating. brick:feeds identifies upstream equipment that supplies heat or water.
+
+:mech-room a rec:Room .
+
+:dhw-system a brick:Domestic_Hot_Water_System ;
+    rec:includes :dhw-plant, :hpwh-1, :solar-collector-1 .
+
+# The central DHW plant includes two staged gas heaters, a boiler-fed indirect
+# heater, a shared buffer tank, and a pump on the domestic recirculation loop.
+:dhw-plant a brick:Domestic_Hot_Water_Plant ;
+    rec:locatedIn :mech-room ;
+    rec:includes :wh-1, :wh-2, :iwh-1, :dhw-buffer-tank, :dhw-circulator ;
+    brick:hasPoint :dhw-plant-supply-temp .
+
+:dhw-plant-supply-temp a brick:Leaving_Domestic_Hot_Water_Temperature_Sensor ;
+    brick:hasUnit unit:DEG_F .
+
+:wh-1 a brick:Condensing_Gas_Tankless_Water_Heater ;
+    brick:feeds :dhw-buffer-tank .
+
+:wh-2 a brick:Noncondensing_Gas_Storage_Water_Heater ;
+    brick:feeds :dhw-buffer-tank .
+
+:dhw-buffer-tank a brick:Domestic_Hot_Water_Storage_Tank .
+
+:dhw-circulator a brick:Domestic_Hot_Water_Circulator_Pump ;
+    brick:feeds :dhw-buffer-tank .
+
+# A semi-instantaneous heater supplied with heating hot water by the boiler
+# plant. A steam-fed heater would instead be fed by the steam source.
+:boiler-plant a brick:Boiler_Plant ;
+    brick:feeds :iwh-1 .
+
+:iwh-1 a brick:Semi-Instantaneous_Water_Heater ;
+    brick:feeds :dhw-buffer-tank ;
+    brick:hasPoint :iwh-1-leaving-temp, :iwh-1-setpoint .
+
+:iwh-1-leaving-temp a brick:Leaving_Domestic_Hot_Water_Temperature_Sensor ;
+    brick:hasUnit unit:DEG_F .
+
+:iwh-1-setpoint a brick:Domestic_Hot_Water_Temperature_Setpoint ;
+    brick:hasUnit unit:DEG_F .
+
+# The heat pump and storage tank are both parts of the split water heater.
+# The heat pump and solar thermal collector supply heat to the tank.
+:hpwh-1 a brick:Heat_Pump_Water_Heater ;
+    brick:hasPart :hpwh-1-heat-pump, :hpwh-1-tank .
+
+:hpwh-1-heat-pump a brick:Equipment ;
+    rdfs:label "Heat pump unit" ;
+    brick:feeds :hpwh-1-tank .
+
+:solar-collector-1 a brick:Solar_Thermal_Collector ;
+    brick:feeds :hpwh-1-tank .
+
+:hpwh-1-tank a brick:Domestic_Hot_Water_Storage_Tank .
