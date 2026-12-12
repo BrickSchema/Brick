@@ -19,9 +19,18 @@ substances = {
                             "Building_Air": {},
                             "Mixed_Air": {},
                             "Return_Air": {},
-                            "Exhaust_Air": {},
+                            "Exhaust_Air": {
+                                SKOS.narrower: {
+                                    "Entering_Exhaust_Air": {},
+                                    "Leaving_Exhaust_Air": {},
+                                },
+                            },
                             "Supply_Air": {
                                 OWL.sameAs: BRICK.Discharge_Air,
+                                SKOS.narrower: {
+                                    "Entering_Supply_Air": {},
+                                    "Leaving_Supply_Air": {},
+                                },
                             },
                             "Discharge_Air": {
                                 OWL.sameAs: BRICK.Supply_Air,

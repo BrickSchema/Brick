@@ -1721,6 +1721,30 @@ sensor_definitions = {
                                 ],
                                 "aliases": [BRICK["Discharge_Air_Temperature_Sensor"]],
                                 "subclasses": {
+                                    "Entering_Supply_Air_Temperature_Sensor": {
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
+                                        BRICK.hasSubstance: BRICK.Entering_Supply_Air,
+                                        "tags": [
+                                            TAG.Point,
+                                            TAG.Sensor,
+                                            TAG.Temperature,
+                                            TAG.Air,
+                                            TAG.Supply,
+                                            TAG.Entering,
+                                        ],
+                                    },
+                                    "Leaving_Supply_Air_Temperature_Sensor": {
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
+                                        BRICK.hasSubstance: BRICK.Leaving_Supply_Air,
+                                        "tags": [
+                                            TAG.Point,
+                                            TAG.Sensor,
+                                            TAG.Temperature,
+                                            TAG.Air,
+                                            TAG.Supply,
+                                            TAG.Leaving,
+                                        ],
+                                    },
                                     "Preheat_Supply_Air_Temperature_Sensor": {
                                         "aliases": [
                                             BRICK[
@@ -1736,7 +1760,7 @@ sensor_definitions = {
                                             TAG.Temperature,
                                             TAG.Sensor,
                                         ],
-                                    }
+                                    },
                                 },
                             },
                             "Underfloor_Air_Temperature_Sensor": {
@@ -1801,6 +1825,32 @@ sensor_definitions = {
                                     TAG.Air,
                                     TAG.Exhaust,
                                 ],
+                                "subclasses": {
+                                    "Entering_Exhaust_Air_Temperature_Sensor": {
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
+                                        BRICK.hasSubstance: BRICK.Entering_Exhaust_Air,
+                                        "tags": [
+                                            TAG.Point,
+                                            TAG.Sensor,
+                                            TAG.Temperature,
+                                            TAG.Air,
+                                            TAG.Exhaust,
+                                            TAG.Entering,
+                                        ],
+                                    },
+                                    "Leaving_Exhaust_Air_Temperature_Sensor": {
+                                        BRICK.hasQuantity: QUDTQK.Temperature,
+                                        BRICK.hasSubstance: BRICK.Leaving_Exhaust_Air,
+                                        "tags": [
+                                            TAG.Point,
+                                            TAG.Sensor,
+                                            TAG.Temperature,
+                                            TAG.Air,
+                                            TAG.Exhaust,
+                                            TAG.Leaving,
+                                        ],
+                                    },
+                                },
                             },
                             "Mixed_Air_Temperature_Sensor": {
                                 BRICK.hasQuantity: QUDTQK.Temperature,
