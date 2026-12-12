@@ -552,25 +552,22 @@ bsh:TimeseriesReferenceOnPointsConstraint a sh:NodeShape ;
     ] ;
 .
 
-# A sensor or setpoint class can leave its quantity unspecified if it groups
-# subclasses that each get a quantity from a parent on another branch.
-# bsh:hasQuantity below checks the type of every declared quantity.
+# Check whether a sensor or setpoint class needs to say what it measures
+# or controls. bsh:hasQuantity below checks the type of declared values.
 bsh:PointsHaveQuantityKinds a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
         sh:select """
           SELECT DISTINCT ?this
           WHERE {
-            # Start with a sensor or setpoint class to check, such as Average_Sensor.
+            # Take Average_Sensor as an example.
             ?this rdfs:subClassOf+ ?root .
             FILTER (?root IN (brick:Sensor, brick:Setpoint))
             FILTER NOT EXISTS { ?this owl:deprecated true }
 
-            # When ?this is brick:Average_Sensor, the child lookup matches:
-            #   brick:Average_Demand_Sensor rdfs:subClassOf brick:Average_Sensor .
-            # That match binds ?child to brick:Average_Demand_Sensor and keeps
-            # ?this bound to brick:Average_Sensor for the filter below.
-            # For a leaf, OPTIONAL keeps the row with ?child unset.
+            # Look at each kind of average sensor, such as Average_Demand_Sensor.
+            # If there are no more specific kinds, keep the class so we can
+            # still check what it measures.
             OPTIONAL {
                 ?child rdfs:subClassOf ?this .
                 FILTER (?child != ?this)
@@ -578,22 +575,20 @@ bsh:PointsHaveQuantityKinds a sh:NodeShape ;
                 FILTER NOT EXISTS { ?child brick:aliasOf ?canonical }
             }
 
-            # The first test keeps that leaf row. For a row with a child,
-            # the second test keeps it only if the child has no way to get
-            # a quantity from a parent outside this branch.
+            # Average_Demand_Sensor is also a Demand_Sensor, which tells us
+            # it measures power. Average_Sensor can leave that answer to
+            # Demand_Sensor. If a child has no such parent, or if there are
+            # no children at all, the class being checked must say what it measures.
             FILTER (
                 !BOUND(?child) ||
                 NOT EXISTS {
                     ?child rdfs:subClassOf ?quantityParent .
                     ?quantityParent brick:hasQuantity ?parentQuantity .
-                    # The path includes ?this and its descendants, so this
-                    # test only counts parents outside the branch.
+                    # Look for that answer elsewhere in the hierarchy.
+                    # Skip Average_Sensor itself and classes below it.
                     FILTER NOT EXISTS { ?quantityParent rdfs:subClassOf* ?this }
                 }
             )
-            # Demand_Sensor supplies power, so the Average_Demand_Sensor row drops out.
-            # If all child rows drop out, SHACL lets ?this omit its own quantity.
-            # One surviving row is enough to check ?this.
           }
         """ ;
         sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
