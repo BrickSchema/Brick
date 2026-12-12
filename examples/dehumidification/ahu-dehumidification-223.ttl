@@ -1,0 +1,35 @@
+@prefix : <urn:example:dehumidification:223#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+
+<urn:example:dehumidification:223> a owl:Ontology ;
+    owl:imports <https://brickschema.org/schema/1.5/Brick>,
+                <https://brickschema.org/extension/s223extension> .
+
+:ahu a brick:Air_Handling_Unit ;
+    brick:hasPart :cooling_coil, :reheat_coil ;
+    brick:hasPoint :dehumidify_command, :supply_air_temperature .
+
+:cooling_coil a brick:Cooling_Coil ;
+    s223:hasConnectionPoint :cooling_outlet .
+
+:cooling_outlet a s223:OutletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air ;
+    brick:hasPoint :interstage_temperature .
+
+:reheat_coil a brick:Heating_Coil ;
+    s223:hasConnectionPoint :reheat_inlet ;
+    brick:hasPoint :reheat_command .
+
+:reheat_inlet a s223:InletConnectionPoint ;
+    s223:hasMedium s223:Fluid-Air .
+
+:interstage_duct a s223:Duct ;
+    s223:hasMedium s223:Fluid-Air ;
+    s223:cnx :cooling_outlet, :reheat_inlet .
+
+:dehumidify_command a brick:Dehumidify_Command .
+:reheat_command a brick:Reheat_Command .
+:interstage_temperature a brick:Air_Temperature_Sensor .
+:supply_air_temperature a brick:Supply_Air_Temperature_Sensor .
