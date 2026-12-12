@@ -554,6 +554,7 @@ bsh:TimeseriesReferenceOnPointsConstraint a sh:NodeShape ;
 
 # A sensor or setpoint class can leave its quantity unspecified if it groups
 # subclasses that each get a quantity from a parent on another branch.
+# bsh:hasQuantity below checks the type of every declared quantity.
 bsh:PointsHaveQuantityKinds a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -571,11 +572,9 @@ bsh:PointsHaveQuantityKinds a sh:NodeShape ;
                 FILTER NOT EXISTS { ?child owl:deprecated true }
                 FILTER NOT EXISTS { ?child brick:aliasOf ?canonical }
             }
-            # Select the class for SHACL if it already declares a quantity,
-            # has no active children, or has a child without an independent
-            # quantity-bearing parent. One such child is enough.
+            # Check for a quantity on leaves and on classes with at least
+            # one child without an independent quantity-bearing parent.
             FILTER (
-                EXISTS { ?this brick:hasQuantity ?ownQuantity } ||
                 !BOUND(?child) ||
                 NOT EXISTS {
                     # For Average_Demand_Sensor under Average_Sensor,
@@ -592,7 +591,6 @@ bsh:PointsHaveQuantityKinds a sh:NodeShape ;
         sh:prefixes <https://brickschema.org/schema/1.5/Brick> ;
       ] ;
     sh:property [
-        sh:class qudt:QuantityKind ;
         sh:path brick:hasQuantity ;
         sh:minCount 1 ;
         sh:message "Brick Points should have associated quantity kinds" ;

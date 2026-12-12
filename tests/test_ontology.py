@@ -1,7 +1,7 @@
 import pytest
 import rdflib
 from rdflib.namespace import OWL, RDF, SH
-from bricksrc.namespaces import BRICK
+from bricksrc.namespaces import BRICK, BSH
 from bricksrc.version import BRICK_VERSION
 
 BRICK_ONTOLOGY = rdflib.URIRef(
@@ -57,6 +57,12 @@ def test_quantity_kind_required_unless_children_have_another_quantity_branch(
             ex:GroupedSensor, brick:Temperature_Sensor ;
             brick:hasQuantity qk:Temperature .
 
+        ex:InvalidQuantityGroup rdfs:subClassOf brick:Sensor ;
+            brick:hasQuantity ex:NotAQuantity .
+        ex:AnotherGroupedTemperatureSensor rdfs:subClassOf
+            ex:InvalidQuantityGroup, brick:Temperature_Sensor ;
+            brick:hasQuantity qk:Temperature .
+
         ex:IncompleteBranch rdfs:subClassOf brick:Sensor .
         ex:CoveredSensor rdfs:subClassOf
             ex:IncompleteBranch, brick:Temperature_Sensor ;
@@ -76,3 +82,7 @@ def test_quantity_kind_required_unless_children_have_another_quantity_branch(
         if focus.startswith(ex)
     }
     assert missing == {ex.IncompleteBranch, ex.UnqualifiedSensor}, text
+    assert any(
+        (result, SH.sourceShape, BSH.hasQuantity) in report
+        for result in report.subjects(SH.focusNode, ex.NotAQuantity)
+    ), text
