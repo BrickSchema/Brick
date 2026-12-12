@@ -118,6 +118,7 @@ https://brickschema.org/schema/Brick#Camera,A device that captures and (often) s
 https://brickschema.org/schema/Brick#Capacity_Sensor,,
 https://brickschema.org/schema/Brick#Capillary_Tube_Metering_Device,"A fixed orifice device in refrigeration systems that controls refrigerant flow based on its diameter and length, without moving parts",
 https://brickschema.org/schema/Brick#Cassette_Fan_Coil_Unit,"A type of fan coil unit installed within the ceiling void, typically using a cassette for air delivery",
+https://brickschema.org/schema/Brick#Ceiling_Damper,A ceiling radiation damper that limits heat transfer through an opening in the ceiling membrane of a fire-resistance-rated assembly.,https://code-authorities.ul.com/dampers-marking-and-application-guide/#DAMPER%20TYPES
 https://brickschema.org/schema/Brick#Ceiling_Fan,A fan installed on the ceiling of a room for the purpose of air circulation,
 https://brickschema.org/schema/Brick#Centrifugal_Chiller,A chiller that uses the vapor compression cycle to chill water. It throws off the heat collected from the chilled water plus the heat from the compressor to a water loop,https://bellomyims.com/your-definitive-guide-to-centrifugal-chillers/
 https://brickschema.org/schema/Brick#Change_Filter_Alarm,An alarm that indicates that a filter must be changed,
@@ -220,6 +221,7 @@ https://brickschema.org/schema/Brick#Cooling_Valve,A valve that controls air tem
 https://brickschema.org/schema/Brick#Cooling_Zone_Air_Temperature_Setpoint,The cooling setpoint for a specific zone in a building.,
 https://brickschema.org/schema/Brick#Core_Temperature_Sensor,Measures the internal temperature of the radiant layer at the heat source or sink level of the radiant heating and cooling HVAC system.,
 https://brickschema.org/schema/Brick#Core_Temperature_Setpoint,"Sets temperature for the core, i.e. the temperature at the heat source or sink level, of the radiant panel.",
+https://brickschema.org/schema/Brick#Corridor_Fire_Smoke_Damper,A combination fire-smoke damper evaluated for use in the ceiling of a fire-resistance-rated corridor.,https://code-authorities.ul.com/dampers-marking-and-application-guide/#DAMPER%20TYPES
 https://brickschema.org/schema/Brick#Current_Angle,Angle of current phasor,
 https://brickschema.org/schema/Brick#Current_Imbalance_Sensor,A sensor which measures the current difference (imbalance) between phases of an electrical system,
 https://brickschema.org/schema/Brick#Current_Limit,,
@@ -310,6 +312,7 @@ https://brickschema.org/schema/Brick#Dry_Cooler,"A dry cooler is a fluid cooler 
 https://brickschema.org/schema/Brick#Dual_Duct_Air_Handling_Unit,An air handling unit that contains hot and cold decks to supply heating and cooling to a building,
 https://brickschema.org/schema/Brick#Duct_Air_Static_Pressure_Setpoint,,
 https://brickschema.org/schema/Brick#Duct_Fan_Coil_Unit,"An inline HVAC component, the Duct Fan Coil Unit is integrated within the ductwork system, rather than within the served space, to distribute conditioned air through ducts to various areas or rooms.",
+https://brickschema.org/schema/Brick#Duct_Smoke_Detector,A smoke detector that monitors air in an air-handling duct for the presence of smoke.,
 https://brickschema.org/schema/Brick#Duration_Sensor,Measures the duration of a phenomenon or event,
 https://brickschema.org/schema/Brick#EconCycle_Start_Stop_Status,,
 https://brickschema.org/schema/Brick#Economizer,"Device that, on proper variable sensing, initiates control signals or actions to conserve energy. A control system that reduces the mechanical heating and cooling requirement.",
@@ -448,6 +451,7 @@ https://brickschema.org/schema/Brick#Exhaust_Air_Temperature_Sensor,Measures the
 https://brickschema.org/schema/Brick#Exhaust_Air_Velocity_Pressure_Sensor,,
 https://brickschema.org/schema/Brick#Exhaust_Damper,A damper that modulates the flow of exhaust air,
 https://brickschema.org/schema/Brick#Exhaust_Fan,Fan moving exhaust air -- air that must be removed from a space due to contaminants,
+https://brickschema.org/schema/Brick#Exit_Sign,A sign that marks an exit or indicates the direction to an exit.,
 https://brickschema.org/schema/Brick#Eye_Wash_Station,An emergency wash station that delivers a gentle stream of water to flush hazardous substances from the eyes,
 https://brickschema.org/schema/Brick#Failure_Alarm,"Alarms that indicate the failure of devices, equipment, systems and control loops",
 https://brickschema.org/schema/Brick#Fan,"Any device with two or more blades or vanes attached to a rotating shaft used to produce an airflow for the purpose of comfort, ventilation, exhaust, heating, cooling, or any other gaseous transport.",
@@ -471,9 +475,15 @@ https://brickschema.org/schema/Brick#Fire_Alarm_Control_Panel,Fire alarm panel i
 https://brickschema.org/schema/Brick#Fire_Alarm_Manual_Call_Point,Manual alarm call points are designed for the purpose of raising an alarm manually once verification of a fire or emergency condition exists. by operating the push button or break glass the alarm signal can be raised.,
 https://brickschema.org/schema/Brick#Fire_Alarm_Pull_Station,An active fire protection device (usually wall-mounted) that when activated initiates an alarm on a fire alarm system. In its simplest form the user activates the alarm by pulling the handle down.,https://en.wikipedia.org/wiki/Manual_fire_alarm_activation#Fire_alarm_pull_station
 https://brickschema.org/schema/Brick#Fire_Control_Panel,A panel-mounted device that provides status and control of a fire safety system,
+https://brickschema.org/schema/Brick#Fire_Damper,A damper that closes in response to heat to limit the spread of fire through a duct or air transfer opening.,https://code-authorities.ul.com/dampers-marking-and-application-guide/#DAMPER%20TYPES
+https://brickschema.org/schema/Brick#Fire_Extinguisher,A portable device that discharges an extinguishing agent to control or extinguish a fire.,
+https://brickschema.org/schema/Brick#Fire_Hydrant,A connection to a water supply that provides access to water for firefighting.,
 https://brickschema.org/schema/Brick#Fire_Safety_Equipment,"Equipment used to detect, warn about, contain, or suppress fires",
 https://brickschema.org/schema/Brick#Fire_Safety_System,"A system containing devices and equipment that monitor, detect and suppress fire hazards",
 https://brickschema.org/schema/Brick#Fire_Sensor,Measures the presence of fire,
+https://brickschema.org/schema/Brick#Fire_Smoke_Damper,A damper that limits the spread of both fire and smoke through a duct or air transfer opening.,https://code-authorities.ul.com/dampers-marking-and-application-guide/#DAMPER%20TYPES
+https://brickschema.org/schema/Brick#Fire_Sprinkler,A sprinkler head that discharges water when activated to control or suppress a fire.,
+https://brickschema.org/schema/Brick#Fire_Sprinkler_System,A fire suppression system that distributes water from a supply through piping to sprinkler heads.,
 https://brickschema.org/schema/Brick#Fire_Sprinkler_Thermal_Expansion_Tank,A specialized thermal expansion tank that is part of a building's fire suppression system.,
 https://brickschema.org/schema/Brick#Fire_Sprinkler_Water_Storage_Tank,A specialized tank intended to store water that can be quickly accessed for fire suppression.,
 https://brickschema.org/schema/Brick#First_Aid_Kit,A container of supplies and equipment for giving basic medical treatment,
@@ -1055,8 +1065,10 @@ https://brickschema.org/schema/Brick#Shading_Equipment,"Equipment that controls 
 https://brickschema.org/schema/Brick#Shading_System,Devices that can control daylighting through various means,
 https://brickschema.org/schema/Brick#Short_Cycle_Alarm,An alarm that indicates a short cycle occurred. A short cycle occurs when a cooling cycle is prevented from completing its full cycle,
 https://brickschema.org/schema/Brick#Smoke_Alarm,An alarm that indicates the off-normal conditions associated with smoke.,
+https://brickschema.org/schema/Brick#Smoke_Damper,A damper that limits the movement of smoke through a duct or air transfer opening.,https://code-authorities.ul.com/dampers-marking-and-application-guide/#DAMPER%20TYPES
 https://brickschema.org/schema/Brick#Smoke_Detection_Alarm,,
 https://brickschema.org/schema/Brick#Smoke_Detector,A fire safety device that detects smoke as an indicator of fire,
+https://brickschema.org/schema/Brick#Smoke_Zone,An area within a building bounded by smoke barriers to limit the spread of smoke.,
 https://brickschema.org/schema/Brick#Soil,,
 https://brickschema.org/schema/Brick#Soil_Temperature_Sensor,Measures the temperature of soil,
 https://brickschema.org/schema/Brick#Solar_Azimuth_Angle_Sensor,Measures the azimuth angle of the sun,
