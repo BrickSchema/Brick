@@ -552,8 +552,10 @@ bsh:TimeseriesReferenceOnPointsConstraint a sh:NodeShape ;
     ] ;
 .
 
-# Check whether a sensor or setpoint class needs to say what it measures
-# or controls. bsh:hasQuantity below checks the type of declared values.
+# Target sensor and setpoint classes that need to say what they measure or
+# control. That includes classes with no children and classes with a child
+# that gets no quantity from a parent on another branch.
+# bsh:hasQuantity below checks the type of declared values.
 bsh:PointsHaveQuantityKinds a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
