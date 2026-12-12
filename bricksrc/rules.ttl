@@ -566,8 +566,10 @@ bsh:PointsHaveQuantityKinds a sh:NodeShape ;
             FILTER (?root IN (brick:Sensor, brick:Setpoint))
             FILTER NOT EXISTS { ?this owl:deprecated true }
 
-            # Look at each active, non-alias child in turn. One row pairs
-            # Average_Sensor with Average_Demand_Sensor.
+            # When ?this is brick:Average_Sensor, the child lookup matches:
+            #   brick:Average_Demand_Sensor rdfs:subClassOf brick:Average_Sensor .
+            # That match binds ?child to brick:Average_Demand_Sensor and keeps
+            # ?this bound to brick:Average_Sensor for the filter below.
             # For a leaf, OPTIONAL keeps the row with ?child unset.
             OPTIONAL {
                 ?child rdfs:subClassOf ?this .
