@@ -129,7 +129,14 @@ system_subclasses = {
     "Safety_System": {
         "tags": [TAG.Safety, TAG.System],
         "subclasses": {
-            "Fire_Safety_System": {"tags": [TAG.Fire, TAG.Safety, TAG.System]},
+            "Fire_Safety_System": {
+                "tags": [TAG.Fire, TAG.Safety, TAG.System],
+                "subclasses": {
+                    "Fire_Sprinkler_System": {
+                        "tags": [TAG.Fire, TAG.Sprinkler, TAG.Water, TAG.System],
+                    },
+                },
+            },
             "Emergency_Power_Off_System": {
                 "tags": [TAG.Emergency, TAG.Power, TAG.Off, TAG.System],
             },

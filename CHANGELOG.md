@@ -6,6 +6,7 @@
 
 - Update RealEstateCore (REC) from v4.1 to [v4.2.0](https://github.com/RealEstateCore/rec/releases/tag/v4.2.0). REC 4.2 adds `rec:Wing` (a subclass of `rec:SubBuilding`) to its SHACL distribution, so Brick's local copy of `rec:Wing` in `bricksrc/recpatches.ttl` has been removed. The `brick:Wing` deprecation still points to `rec:Wing`.
 - Fix the REC class names in the deprecated ICT patches in `bricksrc/recpatches.ttl`, so `brick:isReplacedBy` is attached to classes that exist in REC: `rec:ICT_Equipment` -> `rec:ICTEquipment`, `rec:ICT_Hardware` -> `rec:ICTHardware`, `rec:ICTRack` -> `rec:ITRack`, `rec:Network_Router` -> `rec:NetworkRouter`.
+- Add fire and smoke safety classes for dampers, duct smoke detectors, smoke zones, sprinkler systems and heads, fire hydrants, fire extinguishers, and exit signs ([#601](https://github.com/BrickSchema/Brick/pull/601)).
 
 ## Brick v1.2.0
 ---------------
