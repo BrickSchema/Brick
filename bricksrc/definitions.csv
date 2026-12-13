@@ -484,6 +484,7 @@ https://brickschema.org/schema/Brick#Fluid,"substance, as a liquid or gas, that 
 https://brickschema.org/schema/Brick#Formaldehyde,Formaldehyde,
 https://brickschema.org/schema/Brick#Formaldehyde_Level_Sensor,Measures the concentration of formaldehyde in air,
 https://brickschema.org/schema/Brick#Freeze_Status,Indicates if a substance contained within a vessel has frozen,
+https://brickschema.org/schema/Brick#Freezer_Equipment,An appliance or equipment assembly designed to maintain an enclosed compartment below the freezing point of water.,
 https://brickschema.org/schema/Brick#Frequency_Command,Controls the frequency of a device's operation (e.g. rotational frequency),
 https://brickschema.org/schema/Brick#Frequency_Sensor,"Measures the frequency of a phenomenon or aspect of a phenomenon, e.g. the frequency of a fan turning",
 https://brickschema.org/schema/Brick#Frequency_Setpoint,Sets frequency,

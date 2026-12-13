@@ -57,9 +57,9 @@ brick:First_Aid_Room
 .
 brick:Freezer
   owl:deprecated "true"^^xsd:boolean ;
-  brick:isReplacedBy rec:Room ;
+  brick:isReplacedBy rec:Storage ;
   brick:deprecatedInVersion "1.4.0" ;
-  brick:deprecationMitigationMessage "Brick location classes are being phased out in favor of RealEstateCore classes. There is not yet a replacement in REC for Freezer" ;
+  brick:deprecationMitigationMessage "Brick location classes are being phased out in favor of RealEstateCore classes. For a replacement, consider rec:Storage" ;
   skos:definition "cold chamber usually kept at a temperature of 22°F to 31°F (–5°C to –1°C), with high-volume air circulation."@en ;
 .
 brick:Gatehouse

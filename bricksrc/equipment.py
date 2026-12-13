@@ -1225,6 +1225,7 @@ hvac_subclasses = {
             },
         },
     },
+    "Freezer_Equipment": {"tags": [TAG.Equipment, TAG.Freezer]},
     "Filter": {
         "tags": [TAG.Equipment, TAG.Filter],
         "subclasses": {
