@@ -2,11 +2,11 @@ import sys
 
 import pyshacl
 import pytest
-from rdflib import Graph
+from rdflib import Graph, URIRef
 
 sys.path.append("..")
 # Keeping import pattern consistent with existing tests
-from bricksrc.namespaces import BRICK, SH, OWL, A  # noqa: E402
+from bricksrc.namespaces import BRICK, SH, OWL, A, TAG  # noqa: E402
 
 
 def test_issue_719(brick_with_imports):
@@ -106,3 +106,65 @@ def test_issue_804(issue_804_shapes, issue_804_data):
     failures = set(results.objects(None, SH.focusNode))
     for point in sorted(points):
         assert point not in failures, f"{point} should validate"
+
+
+def test_issue_835(brick):
+    """
+    Ensure Brick issue #835 stays fixed:
+    Heat_Exchanger_Leaving_Water_Temperature_Sensor must carry Heat and
+    Exchanger tags rather than the Ice and Tank tags copied from
+    Ice_Tank_Leaving_Water_Temperature_Sensor, and tag inference must match.
+    """
+    hx_class = BRICK.Heat_Exchanger_Leaving_Water_Temperature_Sensor
+    ice_class = BRICK.Ice_Tank_Leaving_Water_Temperature_Sensor
+
+    expected_hx = {
+        TAG.Point,
+        TAG.Heat,
+        TAG.Exchanger,
+        TAG.Leaving,
+        TAG.Water,
+        TAG.Temperature,
+        TAG.Sensor,
+    }
+    hx_tags = set(brick.objects(hx_class, BRICK.hasAssociatedTag))
+    ice_tags = set(brick.objects(ice_class, BRICK.hasAssociatedTag))
+
+    assert hx_tags == expected_hx
+    assert {TAG.Ice, TAG.Tank}.isdisjoint(hx_tags)
+    # Positive control: Ice_Tank sibling retains its Ice and Tank tags
+    assert {TAG.Ice, TAG.Tank}.issubset(ice_tags)
+
+    # Check sh:rule tag assertions emitted on the class shape itself
+    hx_rule_tags = {
+        brick.value(r, SH.object)
+        for r in brick.objects(hx_class, SH.rule)
+        if brick.value(r, SH.predicate) == BRICK.hasTag
+    }
+    assert hx_rule_tags == expected_hx
+
+    # Verify TagInferenceRule infers Heat/Exchanger (not Ice/Tank) on instances
+    data = Graph()
+    data.parse(
+        data="""
+        @prefix brick: <https://brickschema.org/schema/Brick#> .
+        @prefix : <urn:issue835#> .
+
+        :hx_sensor a brick:Heat_Exchanger_Leaving_Water_Temperature_Sensor .
+        :ice_sensor a brick:Ice_Tank_Leaving_Water_Temperature_Sensor .
+        """,
+        format="turtle",
+    )
+    data += brick
+    pyshacl.validate(
+        data,
+        shacl_graph=brick,
+        advanced=True,
+        inplace=True,
+        inference="none",
+    )
+    hx_inferred = set(data.objects(URIRef("urn:issue835#hx_sensor"), BRICK.hasTag))
+    ice_inferred = set(data.objects(URIRef("urn:issue835#ice_sensor"), BRICK.hasTag))
+    assert {TAG.Heat, TAG.Exchanger}.issubset(hx_inferred)
+    assert {TAG.Ice, TAG.Tank}.isdisjoint(hx_inferred)
+    assert {TAG.Ice, TAG.Tank}.issubset(ice_inferred)
