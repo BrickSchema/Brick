@@ -2340,8 +2340,8 @@ sensor_definitions = {
                                     "Heat_Exchanger_Leaving_Water_Temperature_Sensor": {
                                         "tags": [
                                             TAG.Point,
-                                            TAG.Ice,
-                                            TAG.Tank,
+                                            TAG.Heat,
+                                            TAG.Exchanger,
                                             TAG.Leaving,
                                             TAG.Water,
                                             TAG.Temperature,
