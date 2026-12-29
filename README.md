@@ -14,6 +14,8 @@ The official Brick website, [http://brickschema.org/](http://brickschema.org/), 
 This repository tracks the main schema development of Brick.
 
 
+New here? The [overview](docs/overview/README.md) has a map of the main parts, a sample query and a graph you can browse.
+
 ## Discussion
 
 Discussion takes place primarily on the Brick User Forum: [https://groups.google.com/forum/#!forum/brickschema](https://groups.google.com/forum/#!forum/brickschema)
